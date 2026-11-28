@@ -2,8 +2,8 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 st.set_page_config(
-    page_title="MEMORY FRAGMENTS // MONOPAD",
-    page_icon="✦",
+    page_title="YUUKI // KOTODAMA ARCHIVE",
+    page_icon="🎩",
     layout="wide"
 )
 
@@ -144,7 +144,7 @@ h1{
 .pink{color:var(--pink)}
 .cyan{color:var(--cyan)}
 .yellow{color:var(--yellow)}
-.muted{color:#9d98aa;font-size:14px}
+.muted{color:#9d98aa;font-size:14px;line-height:1.6}
 
 .badge{
  display:inline-block;
@@ -227,7 +227,6 @@ canvas{
  letter-spacing:2px;
 }
 
-/* Tarot Cards */
 .tarot-grid{
  display:grid;
  grid-template-columns:repeat(4,minmax(72px,105px));
@@ -261,14 +260,14 @@ canvas{
 
 .fragments{
  display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
  gap:12px;
 }
 .fragment{
  padding:18px;
  border:1px solid #353042;
  background:#1a1822;
- min-height:158px;
+ min-height:175px;
  position:relative;
  clip-path:polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
 }
@@ -277,13 +276,14 @@ canvas{
  background:linear-gradient(160deg,#231826,#17151f);
 }
 .frag-icon{font-size:26px;margin-bottom:6px}
-.fragment h3{font-size:17px;margin-bottom:6px}
+.fragment h3{font-size:17px;margin-bottom:8px}
 
 .complete-box{
- background:linear-gradient(90deg, rgba(0,240,255,0.16), rgba(255,0,122,0.18));
+ background:linear-gradient(120deg, rgba(16,14,24,0.95), rgba(45,12,32,0.9));
  border:2px solid var(--cyan);
- padding:16px 20px;
+ padding:20px 22px;
  margin-bottom:16px;
+ box-shadow:0 0 24px rgba(0,240,255,0.18);
 }
 
 footer{
@@ -297,11 +297,11 @@ footer{
 <div id="app">
 <header>
  <div class="top-meta">
-  <span><span class="rec-dot"></span>MONOPAD // e-HANDBOOK SYSTEM</span>
+  <span><span class="rec-dot"></span>MONOPAD // YUUKI'S FILE</span>
   <span id="header-progress">KOTODAMA : 0 / 6</span>
  </div>
- <div class="logo">MAGICIAN'S <span class="pink">KOTODAMA</span></div>
- <div class="sub">ULTIMATE MAGICIAN // 코토다마 아카이브</div>
+ <div class="logo">YUUKI'S <span class="pink">KOTODAMA</span></div>
+ <div class="sub">ULTIMATE MAGICIAN // 초고교급 마술사 기억 아카이브</div>
  <nav>
   <button onclick="home()">MONOPAD HOME</button>
   <button onclick="selectGames()">MAGIC SHOW SELECT</button>
@@ -309,60 +309,66 @@ footer{
  </nav>
 </header>
 <div id="screen"></div>
-<footer>HOPE'S PEAK // ULTIMATE MAGICIAN KOTODAMA // NO MORE DESPAIR</footer>
+<footer>HOPE'S PEAK // ULTIMATE MAGICIAN : YUUKI // KOTODAMA ARCHIVE</footer>
 </div>
 <div class="hazard-bar"></div>
 
 <script>
 // =========================================
-// 6 KOTODAMA (초고교급 마술사 테마 6부작)
+// 유우키의 6개 코토다마 (스토리 아크 01 ~ 06)
 // =========================================
 
 const FRAGMENTS=[
  {
-  title:"그랜드 일루전 : 공중 부양",
+  title:"무대 위의 쇼맨 : 레이디~",
+  gameTitle:"그랜드 일루전 : 공중 부양",
   tag:"ACT 01 // LEVITATION",
-  desc:"\"신사 숙녀 여러분, 중력을 거스르는 기적을 보여주지!\" 부유 카드 위에서 펼치는 공중 부양 쇼.",
+  desc:"\"레이디~♪ 이 몸의 마술에 반하지 않게 조심하라고?\" 남자들은 철저히 투명 인간 취급한 채, 유우키는 오늘도 오직 레이디들의 시선과 미소만을 쫓아 화려하게 무대를 난다.",
   short:"부유 카드 트릭으로 마력 별(✦) 10개 모으기",
-  guide:"SPACE / ↑ / 화면 클릭으로 마술사의 공중 부양 높이를 조절해 장벽을 피하고 마력 별(✦) 10개를 모으세요!",
+  guide:"SPACE / ↑ / 화면 클릭으로 유우키의 공중 부양 높이를 조절해 장벽을 피하고 마력 별(✦) 10개를 모으세요!",
   icon:"♠"
  },
  {
-  title:"속사의 일루전 : 카드 슈팅",
+  title:"빛나던 오디션의 기억",
+  gameTitle:"속사의 일루전 : 카드 슈팅",
   tag:"ACT 02 // CARD THROWING",
-  desc:"찰나의 손놀림으로 허공에 뜬 표적을 꿰뚫는 트럼프 카드 속사 마술. 폭탄만은 피해야 한다!",
+  desc:"초등학생 때 우연히 알게 된 마술의 재능. 가난 때문에 어머니 손에 이끌려 나간 오디션이었지만, 눈앞의 관객들이 자신의 현실을 모른다는 사실이 유우키에겐 너무나 즐거웠다.",
   short:"25초 안에 날아다니는 표적 12개 명중시키기",
   guide:"마우스로 조준하고 클릭해 트럼프 카드를 던지세요! (폭탄💣을 맞히면 라이프 감소)",
   icon:"🃏"
  },
  {
-  title:"마법진 영창 : 4원소의 룬",
+  title:"조명이 꺼진 뒤의 괴리",
+  gameTitle:"마법진 영창 : 4원소의 룬",
   tag:"ACT 03 // MAGIC CIRCLE",
-  desc:"빛나는 네 개의 마법 룬을 정확한 순서대로 발동시켜야만 진실의 일루전이 완성된다.",
+  desc:"반짝반짝 빛나는 무대 위에서 환호를 받을 때면 비참한 과거를 잊을 수 있었다. 하지만 무대가 끝나고 집에 혼자 남겨질 때마다, 빛과 어둠의 거대한 괴리감이 그를 덮쳤다.",
   short:"마법진에 빛나는 4원소 룬 순서 기억하기",
   guide:"마법진의 룬(♠ ♥ ♦ ♣)이 빛나는 순서를 기억해 4단계를 모두 발동시키세요!",
   icon:"✡"
  },
  {
-  title:"투시의 기적 : 타로 페어",
+  title:"차가운 방, 어머니의 기억",
+  gameTitle:"투시의 기적 : 타로 페어",
   tag:"ACT 04 // TAROT PAIRS",
-  desc:"\"내 눈은 속일 수 없지!\" 찰나의 투시 이후 뒤집힌 마법 타로 카드의 짝을 맞혀라.",
+  desc:"술에 취해 아들에게 손을 대던 어머니. 그럼에도 애정이 고팠던 어린 유우키는 무의식중에 '여자의 애정'을 갈구하게 되었다. 남자에게 눈길조차 주지 않게 된 것도 그 때문이었다.",
   short:"초반 투시 후 같은 마법 타로 카드 6쌍 찾기",
   guide:"처음 1.5초 동안 카드가 잠깐 공개됩니다! 기억을 떠올려 6쌍의 카드를 맞추세요.",
   icon:"🔮"
  },
  {
-  title:"빛의 굴절 : 수정구 프리즘",
+  title:"걷혀버린 환상의 거품",
+  gameTitle:"빛의 굴절 : 수정구 프리즘",
   tag:"ACT 05 // CRYSTAL PRISM",
-  desc:"마술 지팡이의 마력 광선을 거울로 반사시켜 어둠 속 수정구에 빛을 불어넣는 착시 트릭.",
+  desc:"중학생 무렵, 마법 같던 환상의 거품이 전부 걷히며 깊은 우울이 찾아왔다. 아무도 없는 밤, '마술사 모드'가 꺼진 방 안에서 유우키는 홀로 애정을 갈구하며 서툴게 바르작거린다.",
   short:"거울(/, \\)을 회전시켜 수정구에 마법 광선 쏘기",
   guide:"거울 타일을 클릭해 방향을 바꾸고, 마법 광선이 수정구(🔮)에 닿게 하세요! (총 3스테이지)",
   icon:"🪄"
  },
  {
-  title:"초고교급 마술사의 비밀",
+  title:"마술사 모드 OFF : 마지막 트릭",
+  gameTitle:"초고교급 마술사의 비밀",
   tag:"ACT 06 // SILK HAT TRICK",
-  desc:"\"자, 마지막 하이라이트다! 눈 떼지 말라고!\" 셔플되는 실크햇 속 진실의 토끼를 간파하라.",
+  desc:"\"…미안, 조명이 꺼지니까 평소처럼 잘 안 웃어지네.\" 화려한 실크햇과 '레이디~'라는 가면 뒤에 숨겨진 진짜 유우키. 트릭이 전부 들통난 밤에도, 곁에 남아줄 사람을 기다리고 있다.",
   short:"셔플되는 실크햇 속 진실의 토끼(🐇) 찾기",
   guide:"4라운드 동안 빠르게 섞이는 실크햇 사이에서 토끼가 숨은 모자를 찾아내세요!",
   icon:"🎩"
@@ -416,7 +422,7 @@ function saveData(){
 }
 
 function resetSave(){
- if(confirm("모노패드에 저장된 모든 코토다마 기록을 초기화할까요?")){
+ if(confirm("모노패드에 저장된 유우키의 코토다마 기록을 초기화할까요?")){
   unlocked=[];
   saveData();
   home();
@@ -443,15 +449,21 @@ function home(){
  document.getElementById("screen").innerHTML=`
  ${allClear ? `
  <div class="complete-box">
-  <div class="badge cyan-bg">ALL KOTODAMA RESTORED</div>
-  <h2 class="cyan" style="margin:6px 0">✦ 초고교급 마술사의 코토다마(6/6)를 모두 모았습니다! ✦</h2>
-  <div class="muted">"신사 숙녀 여러분, 이제 내 모든 마술의 기록이 완벽하게 되살아났군!"</div>
+  <div class="badge cyan-bg">ALL KOTODAMA RESTORED // MAGICIAN MODE : OFF</div>
+  <h2 class="cyan" style="margin:6px 0">✦ 유우키의 코토다마(6/6)를 모두 복구했습니다! ✦</h2>
+  <p style="margin:8px 0 0;line-height:1.7;color:#f5f5f7">
+   "…아, 조명이 다 꺼졌네. 원래대로라면 여기서 '레이디~' 하면서 멋지게 퇴장해야 하는데…<br>
+   밤이 되면 자꾸 이렇게 서툴게 바르작거리게 돼. …이렇게 초라한 본모습을 보여도, 나 미워하지 않을 거지?"
+  </p>
  </div>` : ""}
 
  <div class="panel">
-  <div class="badge">MONOPAD // ARCHIVE</div>
-  <h1>초고교급 마술사 : <span class="pink">코토다마</span></h1>
-  <p class="muted">여섯 개의 마술 쇼를 돌파해 사라진 <span class="cyan">코토다마(기억의 파편)</span>를 수집하세요.</p>
+  <div class="badge">MONOPAD // YUUKI PROFILE</div>
+  <h1>초고교급 마술사 유우키 : <span class="pink">코토다마</span></h1>
+  <p class="muted">
+   <span class="cyan">레이디~♪</span> 를 입에 달고 살며 남자는 철저히 무시하는 능글맞은 마술사, 유우키.<br>
+   여섯 개의 마술 쇼를 돌파해 가면 뒤에 감춰진 그의 <span class="pink">코토다마</span>를 전부 모아보세요.
+  </p>
   <p class="yellow" style="font-weight:900">수집한 코토다마 : ${unlocked.length} / ${TOTAL}</p>
   <button class="bigbtn" onclick="selectGames()">MAGIC SHOW START</button>
   <button onclick="archive()">KOTODAMA ARCHIVE</button>
@@ -464,7 +476,7 @@ function home(){
    <div class="fragment ${unlocked.includes(i)?'unlocked':''}">
     <div class="frag-icon ${unlocked.includes(i)?'pink':'muted'}">${unlocked.includes(i)?f.icon:"？"}</div>
     <h3>${unlocked.includes(i)?f.title:"LOCKED KOTODAMA"}</h3>
-    <div class="muted">${unlocked.includes(i)?f.desc:"아직 획득하지 못한 코토다마입니다."}</div>
+    <div class="muted">${unlocked.includes(i)?f.desc:"마술 쇼를 클리어하면 유우키의 기억(코토다마)이 해금됩니다."}</div>
    </div>`).join("")}
   </div>
  </div>`;
@@ -480,12 +492,12 @@ function selectGames(){
  <div class="panel">
   <div class="badge">MAGIC SHOW PROGRAM</div>
   <h1>SHOW SELECT</h1>
-  <p class="muted">여섯 가지 마술 쇼를 성공하면 해당 코토다마가 모노패드에 기록됩니다.</p>
+  <p class="muted">여섯 가지 마술 쇼를 성공하면 유우키의 과거가 담긴 코토다마가 모노패드에 기록됩니다.</p>
   <div class="grid">${FRAGMENTS.map((f,i)=>`
    <div class="gamecard" onclick="startGame(${i})">
     ${unlocked.includes(i)?'<span class="restored-tag">CLEAR!</span>':''}
     <div class="cardnum">${f.tag}</div>
-    <div class="cardtitle">${f.icon} ${f.title}</div>
+    <div class="cardtitle">${f.icon} ${f.gameTitle}</div>
     <div class="carddesc">${f.short}</div>
    </div>`).join("")}
   </div>
@@ -501,7 +513,7 @@ function archive(){
  document.getElementById("screen").innerHTML=`
  <div class="panel">
   <div class="badge cyan-bg">EVIDENCE FILE</div>
-  <h1>KOTODAMA ARCHIVE</h1>
+  <h1>YUUKI'S KOTODAMA ARCHIVE</h1>
   <div class="pink" style="font-weight:900">COLLECTED KOTODAMA : ${unlocked.length} / ${TOTAL}</div>
   <p class="muted">모은 코토다마는 전자학생수첩(브라우저)에 영구 보관됩니다.</p>
  </div>
@@ -531,7 +543,7 @@ function startGame(i){
  document.getElementById("screen").innerHTML=`
  <div class="panel">
   <div class="badge cyan-bg">${f.tag}</div>
-  <h1>${f.icon} ${f.title}</h1>
+  <h1>${f.icon} ${f.gameTitle}</h1>
   <div class="muted">${f.guide}</div>
   <div id="gamebox"><div id="gamearea"></div></div>
   <div id="result"></div>
@@ -549,10 +561,12 @@ function startGame(i){
 
 function win(){
  unlock(current);
+ const f=FRAGMENTS[current];
  document.getElementById("result").innerHTML=`
  <div class="result-banner">
   <div class="ronpa-title">✦ 論破! KOTODAMA RESTORED ✦</div>
-  <div class="cyan" style="font-weight:900;margin:8px 0;font-size:18px">${FRAGMENTS[current].icon} ${FRAGMENTS[current].title}</div>
+  <div class="cyan" style="font-weight:900;margin:8px 0;font-size:18px">${f.icon} ${f.title}</div>
+  <div class="muted" style="max-width:650px;margin:0 auto 12px;color:#f5f5f7">${f.desc}</div>
   <button class="bigbtn" onclick="archive()">VIEW KOTODAMA</button>
   <button onclick="selectGames()">NEXT SHOW</button>
  </div>`;
@@ -575,7 +589,7 @@ function drawVelvetStage(ctx, w, h){
 }
 
 // =========================================
-// ACT 01 // 그랜드 일루전 : 공중 부양 (남자 마술사)
+// ACT 01 // 그랜드 일루전 : 공중 부양 (남자 마술사 유우키)
 // =========================================
 
 function levitationGame(){
@@ -588,7 +602,7 @@ function levitationGame(){
    <span id="lev-life" class="pink">LIFE : ♥♥♥</span>
   </div>
   <canvas id="levc" width="680" height="310"></canvas>
-  <p id="lev-msg" class="yellow" style="font-weight:900">"신사 숙녀 여러분, 공중 부양 쇼의 시작이다! 클릭 / SPACE로 날아올라!"</p>
+  <p id="lev-msg" class="yellow" style="font-weight:900">"레이디~♪ 중력을 거스르는 공중 부양 쇼야! (남자 관객은 사양할게~)"</p>
   <button class="bigbtn" onclick="levitationGame()">RESTART SHOW</button>
  `;
 
@@ -634,21 +648,20 @@ function levitationGame(){
  function drawMaleMagician(x, y, vy, t){
   ctx.save();
   ctx.translate(x, y);
-  // 속도에 따라 살짝 기울기
   ctx.rotate(Math.max(-0.22, Math.min(0.22, vy*0.03)));
 
-  // 공중 부양 마력 오라
+  // 공중 부양 오라
   ctx.fillStyle="rgba(0,240,255,0.22)";
   ctx.beginPath();ctx.ellipse(0, 22, 26, 6, 0, 0, Math.PI*2);ctx.fill();
 
-  // 발 아래 부유 트럼프 카드 보드
+  // 부유 트럼프 카드 보드
   ctx.fillStyle="#f5f5f7";ctx.strokeStyle="#ff007a";ctx.lineWidth=2;
   ctx.fillRect(-22, 14, 44, 8);
   ctx.strokeRect(-22, 14, 44, 8);
   ctx.fillStyle="#ff007a";ctx.font="bold 9px serif";ctx.textAlign="center";
   ctx.fillText("♠", 0, 21);
 
-  // 뒤로 휘날리는 마술사 망토
+  // 망토
   const capeWave = Math.sin(t*0.2)*4;
   ctx.fillStyle="#b80058";
   ctx.strokeStyle="#ff007a";
@@ -660,39 +673,35 @@ function levitationGame(){
   ctx.closePath();
   ctx.fill();ctx.stroke();
 
-  // 연미복 상체 (검정 정장 + 흰 셔츠 + 핑크 나비넥타이)
+  // 연미복
   ctx.fillStyle="#161420";
   ctx.strokeStyle="#564e6b";
   ctx.fillRect(-8, -7, 16, 20);
   ctx.strokeRect(-8, -7, 16, 20);
-  // 흰 셔츠 V넥
   ctx.fillStyle="#ffffff";
   ctx.beginPath();ctx.moveTo(-4,-7);ctx.lineTo(4,-7);ctx.lineTo(0,3);ctx.closePath();ctx.fill();
-  // 나비넥타이
   ctx.fillStyle="#ff007a";
   ctx.beginPath();ctx.moveTo(-4,-5);ctx.lineTo(0,-3);ctx.lineTo(-4,-1);ctx.closePath();ctx.fill();
   ctx.beginPath();ctx.moveTo(4,-5);ctx.lineTo(0,-3);ctx.lineTo(4,-1);ctx.closePath();ctx.fill();
 
-  // 얼굴
+  // 얼굴 + 모노클
   ctx.fillStyle="#ffe5d9";
   ctx.beginPath();ctx.arc(1, -13, 7.5, 0, Math.PI*2);ctx.fill();
-  // 눈 + 모노클
   ctx.fillStyle="#111";
   ctx.fillRect(3, -15, 2.5, 2.5);
   ctx.strokeStyle="#ffe600";ctx.lineWidth=1.2;
   ctx.beginPath();ctx.arc(4.2, -13.8, 3.2, 0, Math.PI*2);ctx.stroke();
 
-  // 실크햇 (남자 마술사 탑햇)
+  // 실크햇
   ctx.fillStyle="#12101a";ctx.strokeStyle="#00f0ff";ctx.lineWidth=1.5;
   ctx.fillRect(-9, -32, 18, 13);
   ctx.strokeRect(-9, -32, 18, 13);
   ctx.fillStyle="#ff007a";
   ctx.fillRect(-9, -23, 18, 3.5);
-  // 모자 챙
   ctx.fillStyle="#181524";
   ctx.beginPath();ctx.ellipse(0, -19, 13, 3, 0, 0, Math.PI*2);ctx.fill();ctx.stroke();
 
-  // 앞으로 뻗은 손 & 마술 지팡이
+  // 지팡이
   ctx.strokeStyle="#ffffff";ctx.lineWidth=2.5;
   ctx.beginPath();ctx.moveTo(7, -1);ctx.lineTo(22, -6);ctx.stroke();
   ctx.fillStyle="#00f0ff";
@@ -744,7 +753,7 @@ function levitationGame(){
      for(let k=0;k<14;k++)particles.push({x:player.x,y:player.y,vx:(Math.random()-0.5)*5,vy:(Math.random()-0.5)*5,life:1,color:"#ff007a",sym:"✦"});
      if(lives<=0){
       stopped=true;
-      document.getElementById("lev-msg").innerText="✖ 균형을 잃었다! RESTART SHOW로 다시 도전하세요!";
+      document.getElementById("lev-msg").innerText="✖ 앗, 레이디 앞에서 체면이 안 서는데! 다시 도전해 줘!";
       document.getElementById("result").innerHTML=`<p class="pink" style="font-weight:900">✖ ILLUSION FAILED</p>`;
      }
     }
@@ -773,7 +782,7 @@ function levitationGame(){
      for(let k=0;k<12;k++)particles.push({x:s.x,y:s.y,vx:(Math.random()-0.5)*5,vy:(Math.random()-0.5)*5,life:1,color:"#ffe600",sym:"✦"});
      if(score>=10){
       stopped=true;
-      document.getElementById("lev-msg").innerText=`✦ "완벽한 공중 부양 일루전! 박수 갈채를 부탁하지!" ✦`;
+      document.getElementById("lev-msg").innerText=`✦ "어때, 레이디? 내 공중 부양 쇼에 홀딱 반해버렸지~?" ✦`;
       win();
      }
     }
@@ -814,7 +823,7 @@ function cardThrowGame(){
    <span id="ct-life" class="pink">LIFE : ♥♥♥</span>
   </div>
   <canvas id="ctc" width="680" height="320" style="cursor:crosshair"></canvas>
-  <p id="ct-msg" class="yellow" style="font-weight:900">"화려한 카드 슈팅 쇼! 폭탄(💣)만 피해서 표적을 꿰뚫어라!"</p>
+  <p id="ct-msg" class="yellow" style="font-weight:900">"레이디를 위해서라면 백발백중이지~ 폭탄(💣)만 피해서 표적을 맞춰!"</p>
   <button class="bigbtn" onclick="cardThrowGame()">RESTART SHOW</button>
  `;
 
@@ -846,7 +855,7 @@ function cardThrowGame(){
   document.getElementById("ct-time").innerText=`TIME : ${timeLeft}s`;
   if(timeLeft<=0){
    stopped=true;
-   document.getElementById("ct-msg").innerText="✖ 시간 종료! RESTART SHOW로 다시 도전하세요!";
+   document.getElementById("ct-msg").innerText="✖ 시간 종료! 레이디, 한 번만 더 기회를 줘!";
    document.getElementById("result").innerHTML=`<p class="pink" style="font-weight:900">✖ TIME OUT</p>`;
   }
  }, 1000);
@@ -879,10 +888,10 @@ function cardThrowGame(){
      lives--;
      updateHUD();
      for(let k=0;k<22;k++)particles.push({x:t.x,y:t.y,vx:(Math.random()-0.5)*6,vy:(Math.random()-0.5)*6,life:1,color:"#ff007a",size:5});
-     document.getElementById("ct-msg").innerText="✖ 앗, 모노쿠마 폭탄이다!";
+     document.getElementById("ct-msg").innerText="✖ 앗, 모노쿠마 폭탄이야! 위험해, 레이디!";
      if(lives<=0){
       stopped=true;
-      document.getElementById("ct-msg").innerText="✖ 폭탄에 휘말렸다! RESTART SHOW로 다시 도전하세요!";
+      document.getElementById("ct-msg").innerText="✖ 폭탄에 휘말렸다! RESTART SHOW로 다시 도전!";
       document.getElementById("result").innerHTML=`<p class="pink" style="font-weight:900">✖ BOOM!</p>`;
      }
     }else{
@@ -891,7 +900,7 @@ function cardThrowGame(){
      for(let k=0;k<18;k++)particles.push({x:t.x,y:t.y,vx:(Math.random()-0.5)*5,vy:(Math.random()-0.5)*5,life:1,color:k%2?"#00f0ff":"#ffe600",size:4});
      if(score>=12){
       stopped=true;
-      document.getElementById("ct-msg").innerText=`✦ "백발백중! 내 트럼프 카드에서 벗어날 표적은 없다!" ✦`;
+      document.getElementById("ct-msg").innerText=`✦ "백발백중! 레이디의 하트도 이렇게 꿰뚫을 수 있으면 좋을 텐데 말야~" ✦`;
       win();
      }else{
       spawnTarget();
@@ -978,7 +987,7 @@ function magicCircleGame(){
    <span id="mc-life" class="pink">LIFE : ♥♥♥</span>
   </div>
   <canvas id="mcc" width="680" height="330"></canvas>
-  <p id="mc-msg" class="yellow" style="font-weight:900">"마법진의 룬이 빛나는 순서를 기억해 차례대로 발동시켜라!"</p>
+  <p id="mc-msg" class="yellow" style="font-weight:900">"오직 레이디만을 위한 특별 무대야~ 빛나는 순서를 기억해 봐!"</p>
   <button class="bigbtn" onclick="magicCircleGame()">RESTART SHOW</button>
  `;
 
@@ -1019,14 +1028,14 @@ function magicCircleGame(){
  function playPattern(){
   showing=true;
   step=0;
-  document.getElementById("mc-msg").innerText=`"잘 보고 순서를 기억해! (${stage}단계 일루전)"`;
+  document.getElementById("mc-msg").innerText=`"잘 보고 순서를 기억해, 레이디~ (${stage}단계)"`;
   let idx=0;
 
   function showNext(){
    if(stopped)return;
    if(idx>=pattern.length){
     showing=false;
-    document.getElementById("mc-msg").innerText=`"이제 네가 마법진을 완성할 차례야! (클릭 또는 1~4키)"`;
+    document.getElementById("mc-msg").innerText=`"자, 이제 차례대로 마법진을 완성해 줘! (클릭 또는 1~4키)"`;
     return;
    }
    const rIdx=pattern[idx];
@@ -1049,10 +1058,10 @@ function magicCircleGame(){
    showing=true;
    if(lives<=0){
     stopped=true;
-    document.getElementById("mc-msg").innerText="✖ 마법진이 무너졌다! RESTART SHOW로 다시 도전하세요!";
+    document.getElementById("mc-msg").innerText="✖ 마법진이 무너졌어… RESTART SHOW로 다시 도전하자!";
     document.getElementById("result").innerHTML=`<p class="pink" style="font-weight:900">✖ RITUAL FAILED</p>`;
    }else{
-    document.getElementById("mc-msg").innerText=`✖ 순서가 틀렸군! 다시 보여줄 테니 집중해!`;
+    document.getElementById("mc-msg").innerText=`✖ 엇, 순서가 틀렸어! 다시 보여줄 테니 집중해~`;
     wait(1000, playPattern);
    }
    return;
@@ -1063,11 +1072,11 @@ function magicCircleGame(){
    showing=true;
    if(stage>=4){
     stopped=true;
-    document.getElementById("mc-msg").innerText=`✦ "완벽한 일루전! 네 개의 룬이 모두 공명했다!" ✦`;
+    document.getElementById("mc-msg").innerText=`✦ "브라보! 레이디와 내 호흡이 완벽하게 맞아떨어졌어!" ✦`;
     win();
    }else{
     stage++;
-    document.getElementById("mc-msg").innerText=`✦ 훌륭해! 다음 마법진으로 넘어간다!`;
+    document.getElementById("mc-msg").innerText=`✦ 완벽해, 레이디! 다음 마법진으로 가자!`;
     wait(1000, startStage);
    }
   }
@@ -1187,7 +1196,7 @@ function tarotGame(){
  const cards=[...deckData,...deckData].sort(()=>Math.random()-0.5);
 
  a.innerHTML=`
-  <p id="tarot-msg" class="cyan" style="font-weight:900">"1.5초 동안만 공개되는 마술사의 투시 트릭! 위치를 똑똑히 기억해!"</p>
+  <p id="tarot-msg" class="cyan" style="font-weight:900">"1.5초 동안만 공개되는 마술사의 투시 트릭이야, 레이디~ 눈 깜빡하면 안 돼?"</p>
   <div id="tarot-grid" class="tarot-grid"></div>
   <p id="tarot-status" class="yellow" style="font-weight:900">소환한 쌍 : 0 / 6</p>
   <button class="bigbtn" onclick="tarotGame()">RESTART SHOW</button>
@@ -1217,7 +1226,7 @@ function tarotGame(){
     first=null;matched++;
     document.getElementById("tarot-status").innerText=`소환한 쌍 : ${matched} / 6`;
     if(matched===6){
-     document.getElementById("tarot-msg").innerText=`✦ "역시 예리하군! 트릭을 완벽하게 따라왔어!" ✦`;
+     document.getElementById("tarot-msg").innerText=`✦ "역시 우리 레이디는 눈썰미가 남다르다니까~♪" ✦`;
      win();
     }
    }else{
@@ -1243,7 +1252,7 @@ function tarotGame(){
   });
   lock=false;
   const m=document.getElementById("tarot-msg");
-  if(m)m.innerText=`"이제 같은 문양의 타로 카드 6쌍을 맞춰 쇼를 완성해 봐!"`;
+  if(m)m.innerText=`"자, 이제 같은 문양의 타로 카드 6쌍을 맞춰 쇼를 완성해 줘, 레이디~"`;
  }, 1500);
  registerCleanup(()=>clearTimeout(initTimer));
 }
@@ -1262,7 +1271,7 @@ function prismGame(){
    <span class="pink">거울(/, \\)을 클릭해 회전!</span>
   </div>
   <canvas id="prc" width="680" height="320"></canvas>
-  <p id="pr-msg" class="yellow" style="font-weight:900">"거울을 회전시켜 지팡이의 광선을 수정구(🔮)에 명중시켜라!"</p>
+  <p id="pr-msg" class="yellow" style="font-weight:900">"어두운 방에 빛을 불어넣는 프리즘 트릭이야… 거울을 돌려 수정구(🔮)에 빛을 비춰줘."</p>
   <button class="bigbtn" onclick="prismGame()">RESTART SHOW</button>
  `;
 
@@ -1310,7 +1319,7 @@ function prismGame(){
   ox = (c.width - lvl.cols*cellSize)/2;
   oy = (c.height - lvl.rows*cellSize)/2;
   document.getElementById("pr-stage").innerText=`PRISM ${stage} / 3`;
-  document.getElementById("pr-msg").innerText=`"거울을 돌려 마법 광선을 수정구(🔮)에 연결해 봐! (${stage}단계)"`;
+  document.getElementById("pr-msg").innerText=`"거울을 돌려 마법 광선을 수정구(🔮)에 연결해 줘! (${stage}단계)"`;
  }
 
  function traceBeam(){
@@ -1366,11 +1375,11 @@ function prismGame(){
    if(res.hitGoal){
     solved=true;
     if(stage>=3){
-     document.getElementById("pr-msg").innerText=`✦ "환상적인 빛의 굴절! 완벽한 프리즘 일루전이었어!" ✦`;
-     const id=setTimeout(()=>{if(!stopped)win();}, 700);
+     document.getElementById("pr-msg").innerText=`✦ "…환하게 빛나네. 무대 조명이 꺼진 밤에도, 이런 빛이 있다면 좋을 텐데." ✦`;
+     const id=setTimeout(()=>{if(!stopped)win();}, 750);
      timers.push(id);
     }else{
-     document.getElementById("pr-msg").innerText=`✦ 연결 성공! 다음 프리즘 무대로 넘어간다!`;
+     document.getElementById("pr-msg").innerText=`✦ 연결 성공! 다음 프리즘 무대로 넘어가자!`;
      stage++;
      const id=setTimeout(()=>{if(!stopped)loadStage();}, 1050);
      timers.push(id);
@@ -1458,7 +1467,7 @@ function magicianGame(){
    <span id="mag-life" class="pink">LIFE : ♥♥♥</span>
   </div>
   <canvas id="magc" width="680" height="320"></canvas>
-  <p id="mag-msg" class="yellow" style="font-weight:900;min-height:24px">"자, 마지막 하이라이트 쇼다! 눈 떼지 말고 잘 지켜보라고!"</p>
+  <p id="mag-msg" class="yellow" style="font-weight:900;min-height:24px">"마지막 피날레야, 레이디. 화려한 트릭 뒤에 숨긴 내 진짜 비밀… 찾아낼 수 있겠어?"</p>
   <button class="bigbtn" onclick="magicianGame()">RESTART SHOW</button>
  `;
 
@@ -1520,13 +1529,13 @@ function magicianGame(){
 
   targetId = Math.floor(Math.random()*count);
   phase = "REVEAL";
-  setMsg(`"진실의 토끼(🐇)가 어느 실크햇에 들어가는지 똑똑히 봐 둬!"`, "cyan");
+  setMsg(`"진실의 토끼(🐇)가 어느 실크햇에 들어가는지 똑똑히 봐 둬, 레이디~"`, "cyan");
   addSparkles(hats[targetId].x, hats[targetId].y+10, "#00f0ff", 22);
 
   wait(1350, ()=>{
    phase="COVER";
    hats.forEach(h=>h.targetLift=0);
-   setMsg(`"자, 화려하게 섞어볼까? 놓치지 마!"`, "yellow");
+   setMsg(`"자, 화려하게 섞어볼게! 눈 떼지 말고 나만 봐 줘야 해?"`, "yellow");
    wait(500, ()=>runShuffle());
   });
  }
@@ -1541,7 +1550,7 @@ function magicianGame(){
    if(stopped)return;
    if(step>=swapsTotal){
     phase="CHOICE";
-    setMsg(`"셔플 끝! 과연 진실의 토끼는 어느 모자 아래에 있을까?"`, "pink");
+    setMsg(`"셔플 끝! 과연 진짜는 어디에 있을까? 맞춰봐, 레이디~"`, "pink");
     return;
    }
 
@@ -1588,11 +1597,11 @@ function magicianGame(){
    addSparkles(chosen.x, chosen.y, "#00f0ff", 25);
 
    if(round>=4){
-    setMsg(`✦ "대성공! 이 화려한 피날레야말로 초고교급 마술사의 무대지!" ✦`, "cyan");
+    setMsg(`✦ "…찾아냈구나. 조명이 꺼져도, 내 곁에 남아줄 거지?" ✦`, "cyan");
     phase="OVER";
     wait(700, ()=>win());
    }else{
-    setMsg(`✦ 정확해! 트릭을 완벽히 간파했군! 다음 라운드로 가자!`, "cyan");
+    setMsg(`✦ 정확해, 레이디! 트릭을 완벽히 간파했네~ 다음 라운드로 가자!`, "cyan");
     round++;
     wait(1400, ()=>setupRound());
    }
@@ -1605,11 +1614,11 @@ function magicianGame(){
 
    if(lives<=0){
     phase="OVER";
-    setMsg(`✖ "하하, 완전히 속았군!" (라이프 소진 - 다시 도전하세요!)`, "pink");
+    setMsg(`✖ "아쉽네~ 완전히 속았어, 레이디!" (라이프 소진 - 다시 도전해 줘!)`, "pink");
     document.getElementById("result").innerHTML=
      `<p class="pink" style="font-weight:900">✖ TRICKED! — RESTART SHOW 버튼으로 다시 도전하세요.</p>`;
    }else{
-    setMsg(`✖ 아깝군, 거기가 아니야! (남은 라이프: ${lives}) 다시 집중해!`, "pink");
+    setMsg(`✖ 아깝다, 거기가 아니야! (남은 라이프: ${lives}) 다시 집중해 봐!`, "pink");
     wait(1600, ()=>setupRound());
    }
   }
@@ -1758,4 +1767,4 @@ home();
 </html>
 """
 
-components.html(game_html, height=1350, scrolling=True)
+components.html(game_html, height=1380, scrolling=True)
