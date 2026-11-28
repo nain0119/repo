@@ -315,15 +315,15 @@ footer{
 
 <script>
 // =========================================
-// 유우키의 6개 코토다마 (스토리 아크 01 ~ 06)
+// 유우키의 6개 코토다마 (3인칭 기록 / 이름·직접 고백 비노출)
 // =========================================
 
 const FRAGMENTS=[
  {
-  title:"무대 위의 쇼맨 : 레이디~",
+  title:"무대 위의 쇼맨 : 레이디!",
   gameTitle:"그랜드 일루전 : 공중 부양",
   tag:"ACT 01 // LEVITATION",
-  desc:"\"레이디! 마술이라도 보여드릴까요!? ♪\" 남자들은 철저히 투명 인간 취급한 채, 유우키는 오늘도 오직 레이디들의 시선과 미소만을 쫓아 화려하게 무대를 난다.",
+  desc:"\"레이디! 마술이라도 보여드릴까요!? ♪\" 남자들은 철저히 투명 인간 취급한 채, 유우키는 오늘도 오직 레이디들의 환심과 미소만을 쫓아 화려하게 무대를 누빈다.",
   short:"부유 카드 트릭으로 마력 별(✦) 10개 모으기",
   guide:"SPACE / ↑ / 화면 클릭으로 유우키의 공중 부양 높이를 조절해 장벽을 피하고 마력 별(✦) 10개를 모으세요!",
   icon:"♠"
@@ -332,7 +332,7 @@ const FRAGMENTS=[
   title:"빛나던 오디션의 기억",
   gameTitle:"속사의 일루전 : 카드 슈팅",
   tag:"ACT 02 // CARD THROWING",
-  desc:"초등학생 때 우연히 알게 된 마술의 재능. 가난 때문에 어머니 손에 이끌려 나간 오디션이었지만, 눈앞의 관객들이 자신의 현실을 모른다는 사실이 유우키에겐 너무나 즐거웠다.",
+  desc:"초등학생 때 알게 된 마술의 재능. 가난 때문에 어머니 손에 이끌려 나간 오디션이었지만, 눈앞의 관객들이 자신의 비참한 현실을 모른다는 사실이 유우키를 무척 즐겁게 했다.",
   short:"25초 안에 날아다니는 표적 12개 명중시키기",
   guide:"마우스로 조준하고 클릭해 트럼프 카드를 던지세요! (폭탄💣을 맞히면 라이프 감소)",
   icon:"🃏"
@@ -341,34 +341,34 @@ const FRAGMENTS=[
   title:"조명이 꺼진 뒤의 괴리",
   gameTitle:"마법진 영창 : 4원소의 룬",
   tag:"ACT 03 // MAGIC CIRCLE",
-  desc:"반짝반짝 빛나는 무대 위에서 환호를 받을 때면 비참한 과거를 잊을 수 있었다. 하지만 무대가 끝나고 집에 혼자 남겨질 때마다, 빛과 어둠의 거대한 괴리감이 그를 덮쳤다.",
+  desc:"반짝반짝 빛나는 무대 위에서라면 과거를 잊을 수 있었다. 하지만 무대가 끝나고 집에 혼자 남는 순간 찾아오는 괴리감은 서서히 그를 갉아먹어, 중학생 무렵 깊은 우울의 방아쇠가 되었다.",
   short:"마법진에 빛나는 4원소 룬 순서 기억하기",
   guide:"마법진의 룬(♠ ♥ ♦ ♣)이 빛나는 순서를 기억해 4단계를 모두 발동시키세요!",
   icon:"✡"
  },
  {
-  title:"차가운 방, 어머니의 기억",
+  title:"인정하지 않는 결핍",
   gameTitle:"투시의 기적 : 타로 페어",
   tag:"ACT 04 // TAROT PAIRS",
-  desc:"술에 취해 아들에게 손을 대던 어머니. 그럼에도 애정이 고팠던 어린 유우키는 무의식중에 '여자의 애정'을 갈구하게 되었다. 남자에게 눈길조차 주지 않게 된 것도 그 때문이었다.",
+  desc:"가난과 알코올 중독, 어머니의 학대 속에서도 애정이 고팠기에 무의식중에 '여자의 애정'에 매달리게 된 유우키. 그러나 그는 자신의 결핍을 결코 입 밖으로 꺼내지도, 스스로 인정하지도 않는다.",
   short:"초반 투시 후 같은 마법 타로 카드 6쌍 찾기",
   guide:"처음 1.5초 동안 카드가 잠깐 공개됩니다! 기억을 떠올려 6쌍의 카드를 맞추세요.",
   icon:"🔮"
  },
  {
-  title:"걷혀버린 환상의 거품",
+  title:"마술사 모드 OFF의 밤",
   gameTitle:"빛의 굴절 : 수정구 프리즘",
   tag:"ACT 05 // CRYSTAL PRISM",
-  desc:"중학생 무렵, 마법 같던 환상의 거품이 전부 걷히며 깊은 우울이 찾아왔다. 아무도 없는 밤, '마술사 모드'가 꺼진 방 안에서 유우키는 홀로 애정을 갈구하며 서툴게 바르작거린다.",
+  desc:"환상의 거품이 전부 걷힌 뒤, 홀로 남은 밤이면 '마술사 모드'가 꺼진 자리에서 애정을 갈구하듯 서툴게 바르작거리곤 한다. 물론 다음 날이면 언제 그랬냐는 듯 \"레이디!\" 하며 웃어 넘기지만.",
   short:"거울(/, \\)을 회전시켜 수정구에 마법 광선 쏘기",
   guide:"거울 타일을 클릭해 방향을 바꾸고, 마법 광선이 수정구(🔮)에 닿게 하세요! (총 3스테이지)",
   icon:"🪄"
  },
  {
-  title:"마술사 모드 OFF : 마지막 트릭",
+  title:"이름 없는 곁, 말없는 온기",
   gameTitle:"초고교급 마술사의 비밀",
   tag:"ACT 06 // SILK HAT TRICK",
-  desc:"\"…죄송해요, 조명이 꺼지니까 평소처럼 잘 안 웃어지네요.\" 화려한 실크햇과 '레이디!'라는 가면 뒤에 숨겨진 진짜 유우키. 트릭이 전부 들통난 밤에도, 곁에 남아줄 사람을 기다리고 있다.",
+  desc:"그가 절대 인정하려 들지 않는 결핍을 전부 알고도 곁에 남아 있는 건, 불미스럽게도 단 한 사람뿐이다. 고등학생이 된 지금도 입으로는 끝내 말하지 않는 대신, 그 사람의 품에 조용히 안겨 있을 뿐이다.",
   short:"셔플되는 실크햇 속 진실의 토끼(🐇) 찾기",
   guide:"4라운드 동안 빠르게 섞이는 실크햇 사이에서 토끼가 숨은 모자를 찾아내세요!",
   icon:"🎩"
@@ -449,12 +449,15 @@ function home(){
  document.getElementById("screen").innerHTML=`
  ${allClear ? `
  <div class="complete-box">
-  <div class="badge cyan-bg">ALL KOTODAMA RESTORED // MAGICIAN MODE : OFF</div>
+  <div class="badge cyan-bg">ALL KOTODAMA RESTORED // SECRET RECORD</div>
   <h2 class="cyan" style="margin:6px 0">✦ 유우키의 코토다마(6/6)를 모두 복구했습니다! ✦</h2>
-  <p style="margin:8px 0 0;line-height:1.7;color:#f5f5f7">
-   "…아, 무대 조명이 다 꺼졌네요. 원래대로라면 여기서 '레이디~!' 하면서 멋지게 퇴장해야 하는데…<br>
-   밤이 되면 자꾸 이렇게 서툴게 바르작거리게 돼요. …이렇게 초라한 본모습을 보여도, 저 미워하지 않으실 거죠?"
+  <p style="margin:8px 0 10px;line-height:1.7;color:#d6d0e4">
+   그의 결핍은 끝내 본인의 입으로 인정되는 법이 없다.<br>
+   다만 불미스럽게도 그 속내를 알고도 곁에 남아준 단 한 사람에게만, 고등학생이 된 유우키는 아무 말 없이 품에 꼬옥 안겨 있을 뿐이다.
   </p>
+  <div class="pink" style="font-weight:900">
+   "에이~ 모노패드 기록 같은 건 전부 마술의 착시 현상이에요, 레이디! 자, 다음 마술이라도 보여드릴까요!?"
+  </div>
  </div>` : ""}
 
  <div class="panel">
@@ -1264,7 +1267,7 @@ function prismGame(){
    <span class="pink">거울(/, \\)을 클릭해 회전!</span>
   </div>
   <canvas id="prc" width="680" height="320"></canvas>
-  <p id="pr-msg" class="yellow" style="font-weight:900">"어두운 방에 빛을 불어넣는 프리즘 트릭이에요… 거울을 돌려 수정구(🔮)에 빛을 비춰주세요."</p>
+  <p id="pr-msg" class="yellow" style="font-weight:900">"화려한 빛의 프리즘 마술을 보여드릴게요, 레이디! 거울을 돌려 수정구(🔮)에 빛을 모아 주세요!"</p>
   <button class="bigbtn" onclick="prismGame()">RESTART SHOW</button>
  `;
 
@@ -1312,7 +1315,7 @@ function prismGame(){
   ox = (c.width - lvl.cols*cellSize)/2;
   oy = (c.height - lvl.rows*cellSize)/2;
   document.getElementById("pr-stage").innerText=`PRISM ${stage} / 3`;
-  document.getElementById("pr-msg").innerText=`"거울을 돌려 마법 광선을 수정구(🔮)에 연결해 주세요! (${stage}단계)"`;
+  document.getElementById("pr-msg").innerText=`"거울을 돌려 마법 광선을 수정구(🔮)에 연결해 주세요, 레이디~ (${stage}단계)"`;
  }
 
  function traceBeam(){
@@ -1368,11 +1371,11 @@ function prismGame(){
    if(res.hitGoal){
     solved=true;
     if(stage>=3){
-     document.getElementById("pr-msg").innerText=`✦ "…환하게 빛나네요. 무대 조명이 꺼진 밤에도, 이런 빛이 있다면 좋을 텐데요." ✦`;
+     document.getElementById("pr-msg").innerText=`✦ "와아~ 완벽한 일루미네이션이죠? 제 무대는 언제나 이렇게 눈부셔야 하거든요~♪" ✦`;
      const id=setTimeout(()=>{if(!stopped)win();}, 750);
      timers.push(id);
     }else{
-     document.getElementById("pr-msg").innerText=`✦ 연결 성공! 다음 프리즘 무대로 넘어가 볼까요?`;
+     document.getElementById("pr-msg").innerText=`✦ 연결 성공이에요, 레이디! 다음 프리즘 무대로 넘어가 볼까요?`;
      stage++;
      const id=setTimeout(()=>{if(!stopped)loadStage();}, 1050);
      timers.push(id);
@@ -1460,7 +1463,7 @@ function magicianGame(){
    <span id="mag-life" class="pink">LIFE : ♥♥♥</span>
   </div>
   <canvas id="magc" width="680" height="320"></canvas>
-  <p id="mag-msg" class="yellow" style="font-weight:900;min-height:24px">"마지막 피날레예요, 레이디! 화려한 트릭 뒤에 숨긴 제 비밀… 찾아내실 수 있겠어요?"</p>
+  <p id="mag-msg" class="yellow" style="font-weight:900;min-height:24px">"마지막 하이라이트예요, 레이디! 이 완벽한 트릭, 과연 간파하실 수 있을까요~?"</p>
   <button class="bigbtn" onclick="magicianGame()">RESTART SHOW</button>
  `;
 
@@ -1590,7 +1593,7 @@ function magicianGame(){
    addSparkles(chosen.x, chosen.y, "#00f0ff", 25);
 
    if(round>=4){
-    setMsg(`✦ "…찾아내셨군요. 조명이 꺼져도, 제 곁에 남아주실 건가요?" ✦`, "cyan");
+    setMsg(`✦ "대단해요, 레이디! 하지만 진짜 속마음까지 간파당할 생각은 없답니다~♪" ✦`, "cyan");
     phase="OVER";
     wait(700, ()=>win());
    }else{
