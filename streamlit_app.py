@@ -27,12 +27,10 @@ game_html = r"""
 *{box-sizing:border-box}
 :root{
  --pink:#ff007a;
- --pink-dim:#a3004e;
  --cyan:#00f0ff;
  --yellow:#ffe600;
  --dark:#09090c;
  --panel:#14131a;
- --card:#1d1b24;
  --white:#f5f5f7;
 }
 body{
@@ -163,35 +161,27 @@ h1{
 
 .grid{
  display:grid;
- grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+ grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
  gap:14px;
 }
 .gamecard{
- background:linear-gradient(160deg,#201d29,#16141d);
- border:2px solid #383247;
+ background:linear-gradient(155deg,#251727,#15131d);
+ border:2px solid #522d4d;
  padding:18px;
  cursor:pointer;
- min-height:165px;
+ min-height:168px;
  position:relative;
  transition:.18s;
  clip-path:polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
 }
 .gamecard:hover{
- border-color:var(--pink);
+ border-color:var(--cyan);
  transform:translateY(-4px);
  box-shadow:0 6px 0 var(--pink);
 }
-.gamecard.special{
- border-color:#683358;
- background:linear-gradient(155deg,#2a1628,#17131f);
-}
-.gamecard.special:hover{
- border-color:var(--cyan);
- box-shadow:0 6px 0 var(--cyan);
-}
 .cardnum{font-size:11px;font-weight:900;color:var(--cyan);letter-spacing:2px}
 .cardtitle{font-size:20px;font-weight:900;margin:10px 0 8px}
-.carddesc{font-size:13px;color:#b2adc0;line-height:1.55}
+.carddesc{font-size:13px;color:#b8b2c6;line-height:1.55}
 .restored-tag{
  position:absolute;top:12px;right:14px;
  font-size:10px;font-weight:900;
@@ -202,12 +192,12 @@ h1{
 #gamebox{
  background:#0e0d12;
  border:2px solid var(--pink);
- min-height:300px;
+ min-height:320px;
  padding:20px;
  text-align:center;
  margin:16px 0;
  position:relative;
- box-shadow:inset 0 0 25px rgba(255,0,122,0.12);
+ box-shadow:inset 0 0 28px rgba(255,0,122,0.14);
 }
 canvas{
  background:#09090c;
@@ -237,32 +227,37 @@ canvas{
  letter-spacing:2px;
 }
 
-.card{
- display:inline-flex;justify-content:center;align-items:center;
- width:82px;height:102px;background:#221f2c;
- border:2px solid #4f4863;font-size:26px;margin:5px;
- cursor:pointer;user-select:none;transition:.15s;
- clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
+/* Tarot Cards */
+.tarot-grid{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(72px,105px));
+ justify-content:center;
+ gap:12px;
+ margin:16px auto;
 }
-.card:hover{border-color:var(--cyan)}
-.card.open{background:var(--pink);color:#09090c;border-color:var(--white);font-weight:900}
-.card.matched{background:#15252b;color:var(--cyan);border-color:var(--cyan)}
-
-.tile{
- width:72px;height:72px;
- background:linear-gradient(145deg,var(--pink),#c4005e);
- color:#fff;font-weight:900;font-size:24px;
- border:2px solid #09090c;
- display:flex;align-items:center;justify-content:center;
- cursor:pointer;
- text-shadow:1px 1px 0 #000;
+.tarot-card{
+ height:122px;
+ background:
+  repeating-linear-gradient(45deg, rgba(255,0,122,0.14) 0px, rgba(255,0,122,0.14) 4px, transparent 4px, transparent 10px),
+  linear-gradient(155deg,#25192e,#14111c);
+ border:2px solid #6b3860;
+ display:flex;flex-direction:column;justify-content:center;align-items:center;
+ font-size:28px;cursor:pointer;user-select:none;
+ transition:.18s;
+ clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
 }
-.tile:hover{filter:brightness(1.15)}
-.tile.empty{background:#181620;border:2px dashed #4a435c}
-#puzzle{
- display:grid;grid-template-columns:repeat(4,72px);
- justify-content:center;gap:4px;margin:20px auto;
+.tarot-card:hover{border-color:var(--cyan);transform:translateY(-3px)}
+.tarot-card.open{
+ background:linear-gradient(155deg,#ff007a,#b80058);
+ color:#fff;border-color:var(--yellow);
+ box-shadow:0 0 15px rgba(255,0,122,0.5);
 }
+.tarot-card.matched{
+ background:linear-gradient(155deg,#122932,#0e1b22);
+ color:var(--cyan);border-color:var(--cyan);
+ box-shadow:0 0 12px rgba(0,240,255,0.35);
+}
+.tarot-sub{font-size:10px;font-weight:900;letter-spacing:1px;margin-top:4px;opacity:.85}
 
 .fragments{
  display:grid;
@@ -273,7 +268,7 @@ canvas{
  padding:18px;
  border:1px solid #353042;
  background:#1a1822;
- min-height:155px;
+ min-height:158px;
  position:relative;
  clip-path:polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
 }
@@ -302,76 +297,75 @@ footer{
 <div id="app">
 <header>
  <div class="top-meta">
-  <span><span class="rec-dot"></span>MONOPAD OS // VER 2.6</span>
+  <span><span class="rec-dot"></span>MONOPAD // e-HANDBOOK SYSTEM</span>
   <span id="header-progress">KOTODAMA : 0 / 6</span>
  </div>
- <div class="logo">MEMORY <span class="pink">FRAGMENTS</span></div>
- <div class="sub">ULTIMATE RECOLLECTION // TRUTH ARCHIVE SYSTEM</div>
+ <div class="logo">MAGICIAN'S <span class="pink">KOTODAMA</span></div>
+ <div class="sub">ULTIMATE MAGICIAN // 코토다마 아카이브</div>
  <nav>
-  <button onclick="home()">HOME</button>
-  <button onclick="selectGames()">TRUTH SELECT</button>
+  <button onclick="home()">MONOPAD HOME</button>
+  <button onclick="selectGames()">MAGIC SHOW SELECT</button>
   <button onclick="archive()">KOTODAMA ARCHIVE</button>
  </nav>
 </header>
 <div id="screen"></div>
-<footer>MEMORY FRAGMENTS // RECORD NO. 06 // NO MORE DESPAIR</footer>
+<footer>HOPE'S PEAK // ULTIMATE MAGICIAN KOTODAMA // NO MORE DESPAIR</footer>
 </div>
 <div class="hazard-bar"></div>
 
 <script>
 // =========================================
-// MEMORY FRAGMENTS DATA (총 6개 : 01 ~ 06)
+// 6 KOTODAMA (초고교급 마술사 테마 6부작)
 // =========================================
 
 const FRAGMENTS=[
  {
-  title:"잔존 기록",
-  tag:"RECORD 01 // RUNNER",
-  desc:"멈추지 않는 발걸음. 절망의 장애물을 뛰어넘은 자만이 기록을 손에 넣는다.",
-  short:"장애물 피하기",
-  guide:"장애물을 피해 기록(150점)을 유지하세요.",
-  icon:"▰"
+  title:"그랜드 일루전 : 공중 부양",
+  tag:"ACT 01 // LEVITATION",
+  desc:"\"신사 숙녀 여러분, 중력을 거스르는 기적을 보여주지!\" 부유 카드 위에서 펼치는 공중 부양 쇼.",
+  short:"부유 카드 트릭으로 마력 별(✦) 10개 모으기",
+  guide:"SPACE / ↑ / 화면 클릭으로 마술사의 공중 부양 높이를 조절해 장벽을 피하고 마력 별(✦) 10개를 모으세요!",
+  icon:"♠"
  },
  {
-  title:"순간 포착",
-  tag:"RECORD 02 // REACTION",
-  desc:"찰나의 모순을 꿰뚫는다! 놓친 진실은 두 번 다시 돌아오지 않는다.",
-  short:"표적 격파하기",
-  guide:"15초 동안 나타나는 코토다마 표적을 10개 쏘아 맞히세요.",
-  icon:"◉"
+  title:"속사의 일루전 : 카드 슈팅",
+  tag:"ACT 02 // CARD THROWING",
+  desc:"찰나의 손놀림으로 허공에 뜬 표적을 꿰뚫는 트럼프 카드 속사 마술. 폭탄만은 피해야 한다!",
+  short:"25초 안에 날아다니는 표적 12개 명중시키기",
+  guide:"마우스로 조준하고 클릭해 트럼프 카드를 던지세요! (폭탄💣을 맞히면 라이프 감소)",
+  icon:"🃏"
  },
  {
-  title:"순서의 잔상",
-  tag:"RECORD 03 // SEQUENCE",
-  desc:"익숙한 순서, 낯선 기억. 네 눈이 본 장면을 거짓 없이 재현하라.",
-  short:"순서 기억하기",
-  guide:"점등되는 신호의 순서를 기억해 5단계를 돌파하세요.",
-  icon:"▣"
+  title:"마법진 영창 : 4원소의 룬",
+  tag:"ACT 03 // MAGIC CIRCLE",
+  desc:"빛나는 네 개의 마법 룬을 정확한 순서대로 발동시켜야만 진실의 일루전이 완성된다.",
+  short:"마법진에 빛나는 4원소 룬 순서 기억하기",
+  guide:"마법진의 룬(♠ ♥ ♦ ♣)이 빛나는 순서를 기억해 4단계를 모두 발동시키세요!",
+  icon:"✡"
  },
  {
-  title:"잃어버린 짝",
-  tag:"RECORD 04 // MEMORY",
-  desc:"거짓 속에 감춰진 진실의 페어. 같은 문양의 기억이 두 개씩 존재한다.",
-  short:"카드 짝맞추기",
-  guide:"뒤집힌 카드 중 같은 문양 6쌍을 모두 찾으세요.",
-  icon:"▤"
+  title:"투시의 기적 : 타로 페어",
+  tag:"ACT 04 // TAROT PAIRS",
+  desc:"\"내 눈은 속일 수 없지!\" 찰나의 투시 이후 뒤집힌 마법 타로 카드의 짝을 맞혀라.",
+  short:"초반 투시 후 같은 마법 타로 카드 6쌍 찾기",
+  guide:"처음 1.5초 동안 카드가 잠깐 공개됩니다! 기억을 떠올려 6쌍의 카드를 맞추세요.",
+  icon:"🔮"
  },
  {
-  title:"오류 정정",
-  tag:"RECORD 05 // PUZZLE",
-  desc:"뒤틀린 아카이브 데이터를 올바른 순서로 복원하여 진실에 도달한다.",
-  short:"숫자 정렬하기",
-  guide:"숫자 타일을 1부터 15까지 순서대로 정렬하세요.",
-  icon:"⌘"
+  title:"빛의 굴절 : 수정구 프리즘",
+  tag:"ACT 05 // CRYSTAL PRISM",
+  desc:"마술 지팡이의 마력 광선을 거울로 반사시켜 어둠 속 수정구에 빛을 불어넣는 착시 트릭.",
+  short:"거울(/, \\)을 회전시켜 수정구에 마법 광선 쏘기",
+  guide:"거울 타일을 클릭해 방향을 바꾸고, 마법 광선이 수정구(🔮)에 닿게 하세요! (총 3스테이지)",
+  icon:"🪄"
  },
  {
   title:"초고교급 마술사의 비밀",
-  tag:"RECORD 06 // ULTIMATE MAGICIAN",
-  desc:"\"트릭 따위가 아니야, 진짜 마법이라고!\" 화려한 실크햇 속에 숨겨진 진실의 토끼를 찾아내라.",
-  short:"마술사의 모자 트릭 간파하기",
-  guide:"셔플되는 실크햇 사이에서 마법의 토끼(🐇)가 숨은 모자를 4라운드 동안 간파하세요!",
-  icon:"🎩",
-  special:true
+  tag:"ACT 06 // SILK HAT TRICK",
+  desc:"\"자, 마지막 하이라이트다! 눈 떼지 말라고!\" 셔플되는 실크햇 속 진실의 토끼를 간파하라.",
+  short:"셔플되는 실크햇 속 진실의 토끼(🐇) 찾기",
+  guide:"4라운드 동안 빠르게 섞이는 실크햇 사이에서 토끼가 숨은 모자를 찾아내세요!",
+  icon:"🎩"
  }
 ];
 
@@ -422,7 +416,7 @@ function saveData(){
 }
 
 function resetSave(){
- if(confirm("모든 말탄환(기억의 파편) 기록을 초기화할까요?")){
+ if(confirm("모노패드에 저장된 모든 코토다마 기록을 초기화할까요?")){
   unlocked=[];
   saveData();
   home();
@@ -449,28 +443,28 @@ function home(){
  document.getElementById("screen").innerHTML=`
  ${allClear ? `
  <div class="complete-box">
-  <div class="badge cyan-bg">ALL TRUTH RESTORED</div>
-  <h2 class="cyan" style="margin:6px 0">✦ 모든 기억의 파편(6/6)을 복구했습니다! ✦</h2>
-  <div class="muted">초고교급 마술사의 비밀을 포함한 여섯 개의 아카이브가 모두 완성되었습니다.</div>
+  <div class="badge cyan-bg">ALL KOTODAMA RESTORED</div>
+  <h2 class="cyan" style="margin:6px 0">✦ 초고교급 마술사의 코토다마(6/6)를 모두 모았습니다! ✦</h2>
+  <div class="muted">"신사 숙녀 여러분, 이제 내 모든 마술의 기록이 완벽하게 되살아났군!"</div>
  </div>` : ""}
 
  <div class="panel">
-  <div class="badge">WELCOME TO MONOPAD</div>
-  <h1>기억의 파편 : <span class="pink">재구축</span></h1>
-  <p class="muted">여섯 개의 게임을 돌파하여 사라진 <span class="cyan">말탄환(KOTODAMA)</span>을 수집하세요.</p>
-  <p class="yellow" style="font-weight:900">현재 복구된 기록 : ${unlocked.length} / ${TOTAL}</p>
-  <button class="bigbtn" onclick="selectGames()">GAME START</button>
-  <button onclick="archive()">ARCHIVE</button>
+  <div class="badge">MONOPAD // ARCHIVE</div>
+  <h1>초고교급 마술사 : <span class="pink">코토다마</span></h1>
+  <p class="muted">여섯 개의 마술 쇼를 돌파해 사라진 <span class="cyan">코토다마(기억의 파편)</span>를 수집하세요.</p>
+  <p class="yellow" style="font-weight:900">수집한 코토다마 : ${unlocked.length} / ${TOTAL}</p>
+  <button class="bigbtn" onclick="selectGames()">MAGIC SHOW START</button>
+  <button onclick="archive()">KOTODAMA ARCHIVE</button>
  </div>
 
  <div class="panel">
-  <div class="badge cyan-bg">KOTODAMA LIST</div>
-  <h2>RECOVERED DATA</h2>
+  <div class="badge cyan-bg">EVIDENCE // KOTODAMA</div>
+  <h2>COLLECTED KOTODAMA</h2>
   <div class="fragments">${FRAGMENTS.map((f,i)=>`
    <div class="fragment ${unlocked.includes(i)?'unlocked':''}">
     <div class="frag-icon ${unlocked.includes(i)?'pink':'muted'}">${unlocked.includes(i)?f.icon:"？"}</div>
-    <h3>${unlocked.includes(i)?f.title:"LOCKED DATA"}</h3>
-    <div class="muted">${unlocked.includes(i)?f.desc:"아직 복구되지 않은 기억입니다."}</div>
+    <h3>${unlocked.includes(i)?f.title:"LOCKED KOTODAMA"}</h3>
+    <div class="muted">${unlocked.includes(i)?f.desc:"아직 획득하지 못한 코토다마입니다."}</div>
    </div>`).join("")}
   </div>
  </div>`;
@@ -484,12 +478,12 @@ function selectGames(){
  cleanupGame();
  document.getElementById("screen").innerHTML=`
  <div class="panel">
-  <div class="badge">TRUTH SELECTION</div>
-  <h1>GAME SELECT</h1>
-  <p class="muted">각 게임을 클리어하면 기억의 파편(총 6개)이 복구됩니다.</p>
+  <div class="badge">MAGIC SHOW PROGRAM</div>
+  <h1>SHOW SELECT</h1>
+  <p class="muted">여섯 가지 마술 쇼를 성공하면 해당 코토다마가 모노패드에 기록됩니다.</p>
   <div class="grid">${FRAGMENTS.map((f,i)=>`
-   <div class="gamecard ${f.special?'special':''}" onclick="startGame(${i})">
-    ${unlocked.includes(i)?'<span class="restored-tag">RESTORED</span>':''}
+   <div class="gamecard" onclick="startGame(${i})">
+    ${unlocked.includes(i)?'<span class="restored-tag">CLEAR!</span>':''}
     <div class="cardnum">${f.tag}</div>
     <div class="cardtitle">${f.icon} ${f.title}</div>
     <div class="carddesc">${f.short}</div>
@@ -508,20 +502,20 @@ function archive(){
  <div class="panel">
   <div class="badge cyan-bg">EVIDENCE FILE</div>
   <h1>KOTODAMA ARCHIVE</h1>
-  <div class="pink" style="font-weight:900">RESTORED DATA : ${unlocked.length} / ${TOTAL}</div>
-  <p class="muted">획득한 기억의 파편은 브라우저에 영구 보관됩니다.</p>
+  <div class="pink" style="font-weight:900">COLLECTED KOTODAMA : ${unlocked.length} / ${TOTAL}</div>
+  <p class="muted">모은 코토다마는 전자학생수첩(브라우저)에 영구 보관됩니다.</p>
  </div>
  <div class="fragments">${FRAGMENTS.map((f,i)=>`
   <div class="fragment ${unlocked.includes(i)?'unlocked':''}">
-   <div class="frag-icon ${unlocked.includes(i)?'pink':'muted'}">${unlocked.includes(i)?f.icon:"[ DATA LOST ]"}</div>
-   <h3>${unlocked.includes(i)?f.title:"기록 미복구"}</h3>
-   <p class="muted">${unlocked.includes(i)?f.desc:"이 기억은 아직 잠겨 있습니다."}</p>
-   ${unlocked.includes(i)?'<div class="yellow" style="font-weight:900">✦ RESTORED</div>':'<div class="muted">LOCKED</div>'}
+   <div class="frag-icon ${unlocked.includes(i)?'pink':'muted'}">${unlocked.includes(i)?f.icon:"[ LOCKED ]"}</div>
+   <h3>${unlocked.includes(i)?f.title:"미획득 코토다마"}</h3>
+   <p class="muted">${unlocked.includes(i)?f.desc:"마술 쇼를 클리어하면 코토다마가 해금됩니다."}</p>
+   ${unlocked.includes(i)?'<div class="yellow" style="font-weight:900">✦ KOTODAMA GET</div>':'<div class="muted">LOCKED</div>'}
   </div>`).join("")}
  </div>
  <br>
- <button class="bigbtn" onclick="selectGames()">GAME SELECT</button>
- <button onclick="home()">HOME</button>
+ <button class="bigbtn" onclick="selectGames()">SHOW SELECT</button>
+ <button onclick="home()">MONOPAD HOME</button>
  <button onclick="resetSave()" style="background:#901634;border-color:#ff004c;color:#fff">DATA RESET</button>`;
 }
 
@@ -536,20 +530,20 @@ function startGame(i){
  const f=FRAGMENTS[i];
  document.getElementById("screen").innerHTML=`
  <div class="panel">
-  <div class="badge ${f.special?'cyan-bg':''}">${f.tag}</div>
+  <div class="badge cyan-bg">${f.tag}</div>
   <h1>${f.icon} ${f.title}</h1>
   <div class="muted">${f.guide}</div>
   <div id="gamebox"><div id="gamearea"></div></div>
   <div id="result"></div>
-  <button onclick="selectGames()">GAME SELECT</button>
-  <button onclick="archive()">ARCHIVE</button>
+  <button onclick="selectGames()">SHOW SELECT</button>
+  <button onclick="archive()">KOTODAMA ARCHIVE</button>
  </div>`;
 
- if(i===0)runner();
- if(i===1)reaction();
- if(i===2)sequence();
- if(i===3)memory();
- if(i===4)puzzle();
+ if(i===0)levitationGame();
+ if(i===1)cardThrowGame();
+ if(i===2)magicCircleGame();
+ if(i===3)tarotGame();
+ if(i===4)prismGame();
  if(i===5)magicianGame();
 }
 
@@ -557,289 +551,901 @@ function win(){
  unlock(current);
  document.getElementById("result").innerHTML=`
  <div class="result-banner">
-  <div class="ronpa-title">✦ 論破! MEMORY RESTORED ✦</div>
+  <div class="ronpa-title">✦ 論破! KOTODAMA RESTORED ✦</div>
   <div class="cyan" style="font-weight:900;margin:8px 0;font-size:18px">${FRAGMENTS[current].icon} ${FRAGMENTS[current].title}</div>
-  <button class="bigbtn" onclick="archive()">VIEW ARCHIVE</button>
-  <button onclick="selectGames()">NEXT GAME</button>
+  <button class="bigbtn" onclick="archive()">VIEW KOTODAMA</button>
+  <button onclick="selectGames()">NEXT SHOW</button>
  </div>`;
 }
 
+// 공용 무대 배경(커튼 & 별빛)
+function drawVelvetStage(ctx, w, h){
+ const g=ctx.createRadialGradient(w/2, h*0.35, 30, w/2, h*0.5, w*0.6);
+ g.addColorStop(0,"rgba(255,0,122,0.20)");
+ g.addColorStop(1,"rgba(9,9,12,1)");
+ ctx.fillStyle=g;
+ ctx.fillRect(0,0,w,h);
+
+ ctx.fillStyle="#35071f";
+ ctx.fillRect(0,0,26,h);
+ ctx.fillRect(w-26,0,26,h);
+ ctx.fillStyle="#ff007a";
+ ctx.fillRect(26,0,2.5,h);
+ ctx.fillRect(w-28.5,0,2.5,h);
+}
+
 // =========================================
-// 01 RUNNER
+// ACT 01 // 그랜드 일루전 : 공중 부양 (남자 마술사)
 // =========================================
 
-function runner(){
+function levitationGame(){
  cleanupGame();
  document.getElementById("result").innerHTML="";
  const a=document.getElementById("gamearea");
- a.innerHTML=`<p class="cyan">SPACE / ↑ / 화면 클릭 : 점프</p>
- <canvas id="c" width="700" height="220"></canvas>
- <p id="score" class="yellow" style="font-weight:900">SCORE : 0 / 150</p>
- <button class="bigbtn" onclick="runner()">RESTART</button>`;
+ a.innerHTML=`
+  <div style="display:flex;justify-content:space-between;max-width:680px;margin:0 auto 6px;font-weight:900;font-size:14px">
+   <span id="lev-score" class="cyan">MAGIC STARS : 0 / 10</span>
+   <span id="lev-life" class="pink">LIFE : ♥♥♥</span>
+  </div>
+  <canvas id="levc" width="680" height="310"></canvas>
+  <p id="lev-msg" class="yellow" style="font-weight:900">"신사 숙녀 여러분, 공중 부양 쇼의 시작이다! 클릭 / SPACE로 날아올라!"</p>
+  <button class="bigbtn" onclick="levitationGame()">RESTART SHOW</button>
+ `;
 
- const c=document.getElementById("c"),ctx=c.getContext("2d");
- let player={x:60,y:170,w:26,h:30,vy:0};
- let obs=[],score=0,dead=false,ground=170,rafId=0;
+ const c=document.getElementById("levc"), ctx=c.getContext("2d");
+ let player={x:120,y:155,vy:0,invul:0};
+ let pillars=[], stars=[], particles=[];
+ let score=0, lives=3, stopped=false, rafId=0, frame=0;
 
- function jump(){if(!dead&&player.y>=ground)player.vy=-10.5;}
- c.addEventListener("click",jump);
- function key(e){
-  if(e.code==="Space"||e.code==="ArrowUp"){e.preventDefault();jump();}
+ function flap(){
+  if(stopped)return;
+  player.vy = -5.5;
+  const suits=["♠","♥","♦","♣"];
+  for(let i=0;i<6;i++){
+   particles.push({
+    x:player.x-16, y:player.y+12,
+    vx:-2.2-Math.random()*2, vy:(Math.random()-0.5)*2.2,
+    life:1, color:i%2?"#00f0ff":"#ff007a",
+    sym:suits[i%4]
+   });
+  }
  }
- window.addEventListener("keydown",key);
- registerCleanup(()=>{
-  dead=true;
-  cancelAnimationFrame(rafId);
-  window.removeEventListener("keydown",key);
+
+ c.addEventListener("mousedown",flap);
+ c.addEventListener("touchstart",e=>{e.preventDefault();flap();});
+ function onKey(e){
+  if(e.code==="Space"||e.code==="ArrowUp"){e.preventDefault();flap();}
+ }
+ window.addEventListener("keydown",onKey);
+ registerCleanup(()=>{stopped=true;cancelAnimationFrame(rafId);window.removeEventListener("keydown",onKey);});
+
+ function spawnPair(){
+  const gapY = 75 + Math.random()*135;
+  const gapH = 114;
+  pillars.push({x:700, w:36, gapY, gapH});
+  stars.push({x:718, y:gapY + gapH/2, taken:false, pulse:0});
+ }
+
+ function updateHUD(){
+  document.getElementById("lev-score").innerText=`MAGIC STARS : ${score} / 10`;
+  document.getElementById("lev-life").innerText=`LIFE : ${"♥".repeat(lives)}${"♡".repeat(3-lives)}`;
+ }
+
+ function drawMaleMagician(x, y, vy, t){
+  ctx.save();
+  ctx.translate(x, y);
+  // 속도에 따라 살짝 기울기
+  ctx.rotate(Math.max(-0.22, Math.min(0.22, vy*0.03)));
+
+  // 공중 부양 마력 오라
+  ctx.fillStyle="rgba(0,240,255,0.22)";
+  ctx.beginPath();ctx.ellipse(0, 22, 26, 6, 0, 0, Math.PI*2);ctx.fill();
+
+  // 발 아래 부유 트럼프 카드 보드
+  ctx.fillStyle="#f5f5f7";ctx.strokeStyle="#ff007a";ctx.lineWidth=2;
+  ctx.fillRect(-22, 14, 44, 8);
+  ctx.strokeRect(-22, 14, 44, 8);
+  ctx.fillStyle="#ff007a";ctx.font="bold 9px serif";ctx.textAlign="center";
+  ctx.fillText("♠", 0, 21);
+
+  // 뒤로 휘날리는 마술사 망토
+  const capeWave = Math.sin(t*0.2)*4;
+  ctx.fillStyle="#b80058";
+  ctx.strokeStyle="#ff007a";
+  ctx.lineWidth=1.5;
+  ctx.beginPath();
+  ctx.moveTo(-4, -6);
+  ctx.quadraticCurveTo(-24, -2+capeWave, -34, 10+capeWave);
+  ctx.lineTo(-14, 12);
+  ctx.closePath();
+  ctx.fill();ctx.stroke();
+
+  // 연미복 상체 (검정 정장 + 흰 셔츠 + 핑크 나비넥타이)
+  ctx.fillStyle="#161420";
+  ctx.strokeStyle="#564e6b";
+  ctx.fillRect(-8, -7, 16, 20);
+  ctx.strokeRect(-8, -7, 16, 20);
+  // 흰 셔츠 V넥
+  ctx.fillStyle="#ffffff";
+  ctx.beginPath();ctx.moveTo(-4,-7);ctx.lineTo(4,-7);ctx.lineTo(0,3);ctx.closePath();ctx.fill();
+  // 나비넥타이
+  ctx.fillStyle="#ff007a";
+  ctx.beginPath();ctx.moveTo(-4,-5);ctx.lineTo(0,-3);ctx.lineTo(-4,-1);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(4,-5);ctx.lineTo(0,-3);ctx.lineTo(4,-1);ctx.closePath();ctx.fill();
+
+  // 얼굴
+  ctx.fillStyle="#ffe5d9";
+  ctx.beginPath();ctx.arc(1, -13, 7.5, 0, Math.PI*2);ctx.fill();
+  // 눈 + 모노클
+  ctx.fillStyle="#111";
+  ctx.fillRect(3, -15, 2.5, 2.5);
+  ctx.strokeStyle="#ffe600";ctx.lineWidth=1.2;
+  ctx.beginPath();ctx.arc(4.2, -13.8, 3.2, 0, Math.PI*2);ctx.stroke();
+
+  // 실크햇 (남자 마술사 탑햇)
+  ctx.fillStyle="#12101a";ctx.strokeStyle="#00f0ff";ctx.lineWidth=1.5;
+  ctx.fillRect(-9, -32, 18, 13);
+  ctx.strokeRect(-9, -32, 18, 13);
+  ctx.fillStyle="#ff007a";
+  ctx.fillRect(-9, -23, 18, 3.5);
+  // 모자 챙
+  ctx.fillStyle="#181524";
+  ctx.beginPath();ctx.ellipse(0, -19, 13, 3, 0, 0, Math.PI*2);ctx.fill();ctx.stroke();
+
+  // 앞으로 뻗은 손 & 마술 지팡이
+  ctx.strokeStyle="#ffffff";ctx.lineWidth=2.5;
+  ctx.beginPath();ctx.moveTo(7, -1);ctx.lineTo(22, -6);ctx.stroke();
+  ctx.fillStyle="#00f0ff";
+  ctx.beginPath();ctx.arc(23, -6, 3, 0, Math.PI*2);ctx.fill();
+
+  ctx.restore();
+ }
+
+ function tick(){
+  if(stopped)return;
+  frame++;
+  ctx.clearRect(0,0,c.width,c.height);
+  drawVelvetStage(ctx, c.width, c.height);
+
+  ctx.fillStyle="#ff007a";
+  ctx.fillRect(28,0,c.width-56,3);
+  ctx.fillRect(28,c.height-3,c.width-56,3);
+
+  player.vy += 0.24;
+  player.y += player.vy;
+  if(player.y<36){player.y=36;player.vy=0;}
+  if(player.y>c.height-28){player.y=c.height-28;player.vy=-4;}
+  if(player.invul>0)player.invul--;
+
+  if(frame % 82 === 20)spawnPair();
+
+  pillars.forEach(p=>{
+   p.x -= 3.2;
+   ctx.fillStyle="#1f1829";
+   ctx.strokeStyle="#ff007a";
+   ctx.lineWidth=2;
+   ctx.fillRect(p.x, 3, p.w, p.gapY-3);
+   ctx.strokeRect(p.x, 3, p.w, p.gapY-3);
+
+   const botY = p.gapY + p.gapH;
+   ctx.fillRect(p.x, botY, p.w, c.height-botY-3);
+   ctx.strokeRect(p.x, botY, p.w, c.height-botY-3);
+
+   ctx.fillStyle="#ff007a";
+   ctx.font="bold 16px serif";ctx.textAlign="center";
+   ctx.fillText("♠", p.x+p.w/2, p.gapY-12);
+   ctx.fillText("♦", p.x+p.w/2, botY+22);
+
+   if(player.invul===0 && player.x+16>p.x && player.x-16<p.x+p.w){
+    if(player.y-18<p.gapY || player.y+18>botY){
+     lives--;
+     player.invul=65;
+     updateHUD();
+     for(let k=0;k<14;k++)particles.push({x:player.x,y:player.y,vx:(Math.random()-0.5)*5,vy:(Math.random()-0.5)*5,life:1,color:"#ff007a",sym:"✦"});
+     if(lives<=0){
+      stopped=true;
+      document.getElementById("lev-msg").innerText="✖ 균형을 잃었다! RESTART SHOW로 다시 도전하세요!";
+      document.getElementById("result").innerHTML=`<p class="pink" style="font-weight:900">✖ ILLUSION FAILED</p>`;
+     }
+    }
+   }
+  });
+  pillars = pillars.filter(p=>p.x>-60);
+
+  stars.forEach(s=>{
+   s.x -= 3.2;
+   s.pulse += 0.12;
+   if(!s.taken){
+    const r = 13 + Math.sin(s.pulse)*2;
+    ctx.save();
+    ctx.fillStyle="rgba(0,240,255,0.25)";
+    ctx.beginPath();ctx.arc(s.x,s.y,r+5,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#ffe600";
+    ctx.font="bold 24px sans-serif";
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.fillText("✦", s.x, s.y);
+    ctx.restore();
+
+    if(Math.hypot(player.x-s.x, player.y-s.y)<28){
+     s.taken=true;
+     score++;
+     updateHUD();
+     for(let k=0;k<12;k++)particles.push({x:s.x,y:s.y,vx:(Math.random()-0.5)*5,vy:(Math.random()-0.5)*5,life:1,color:"#ffe600",sym:"✦"});
+     if(score>=10){
+      stopped=true;
+      document.getElementById("lev-msg").innerText=`✦ "완벽한 공중 부양 일루전! 박수 갈채를 부탁하지!" ✦`;
+      win();
+     }
+    }
+   }
+  });
+  stars = stars.filter(s=>s.x>-40 && !s.taken);
+
+  if(player.invul%8 < 5){
+   drawMaleMagician(player.x, player.y, player.vy, frame);
+  }
+
+  particles.forEach(pt=>{
+   pt.x+=pt.vx; pt.y+=pt.vy; pt.life-=0.03;
+   ctx.save();ctx.globalAlpha=Math.max(0,pt.life);ctx.fillStyle=pt.color;
+   ctx.font="bold 12px serif";ctx.textAlign="center";
+   ctx.fillText(pt.sym||"✦", pt.x, pt.y);
+   ctx.restore();
+  });
+  particles=particles.filter(pt=>pt.life>0);
+
+  if(!stopped)rafId=requestAnimationFrame(tick);
+ }
+ rafId=requestAnimationFrame(tick);
+}
+
+// =========================================
+// ACT 02 // 속사의 일루전 : 카드 슈팅
+// =========================================
+
+function cardThrowGame(){
+ cleanupGame();
+ document.getElementById("result").innerHTML="";
+ const a=document.getElementById("gamearea");
+ a.innerHTML=`
+  <div style="display:flex;justify-content:space-between;max-width:680px;margin:0 auto 6px;font-weight:900;font-size:14px">
+   <span id="ct-score" class="cyan">TARGET : 0 / 12</span>
+   <span id="ct-time" class="yellow">TIME : 25s</span>
+   <span id="ct-life" class="pink">LIFE : ♥♥♥</span>
+  </div>
+  <canvas id="ctc" width="680" height="320" style="cursor:crosshair"></canvas>
+  <p id="ct-msg" class="yellow" style="font-weight:900">"화려한 카드 슈팅 쇼! 폭탄(💣)만 피해서 표적을 꿰뚫어라!"</p>
+  <button class="bigbtn" onclick="cardThrowGame()">RESTART SHOW</button>
+ `;
+
+ const c=document.getElementById("ctc"), ctx=c.getContext("2d");
+ let targets=[], thrownCards=[], particles=[];
+ let score=0, timeLeft=25, lives=3, stopped=false, rafId=0;
+ let mouse={x:340,y:160};
+
+ function spawnTarget(){
+  if(stopped)return;
+  const isBomb = Math.random() < 0.25 && targets.filter(t=>!t.isBomb).length >= 2;
+  targets.push({
+   x:70+Math.random()*540,
+   y:55+Math.random()*165,
+   vx:(Math.random()-0.5)*2.4,
+   vy:(Math.random()-0.5)*1.6,
+   r:isBomb?22:25,
+   isBomb,
+   suit:["♠","♥","♦","♣"][Math.floor(Math.random()*4)],
+   life:isBomb?3.2:4.5
+  });
+ }
+ for(let i=0;i<3;i++)spawnTarget();
+
+ const spawner=setInterval(()=>{if(targets.length<5)spawnTarget();}, 750);
+ const timer=setInterval(()=>{
+  if(stopped)return;
+  timeLeft--;
+  document.getElementById("ct-time").innerText=`TIME : ${timeLeft}s`;
+  if(timeLeft<=0){
+   stopped=true;
+   document.getElementById("ct-msg").innerText="✖ 시간 종료! RESTART SHOW로 다시 도전하세요!";
+   document.getElementById("result").innerHTML=`<p class="pink" style="font-weight:900">✖ TIME OUT</p>`;
+  }
+ }, 1000);
+ registerCleanup(()=>{stopped=true;clearInterval(spawner);clearInterval(timer);cancelAnimationFrame(rafId);});
+
+ function updateHUD(){
+  document.getElementById("ct-score").innerText=`TARGET : ${score} / 12`;
+  document.getElementById("ct-life").innerText=`LIFE : ${"♥".repeat(lives)}${"♡".repeat(3-lives)}`;
+ }
+
+ c.addEventListener("mousemove",e=>{
+  const r=c.getBoundingClientRect();
+  mouse.x=(e.clientX-r.left)*(c.width/r.width);
+  mouse.y=(e.clientY-r.top)*(c.height/r.height);
+ });
+
+ c.addEventListener("click",e=>{
+  if(stopped)return;
+  const r=c.getBoundingClientRect();
+  const mx=(e.clientX-r.left)*(c.width/r.width);
+  const my=(e.clientY-r.top)*(c.height/r.height);
+
+  thrownCards.push({x:340, y:305, tx:mx, ty:my, p:0});
+
+  for(let i=targets.length-1;i>=0;i--){
+   const t=targets[i];
+   if(Math.hypot(mx-t.x, my-t.y) <= t.r + 8){
+    targets.splice(i,1);
+    if(t.isBomb){
+     lives--;
+     updateHUD();
+     for(let k=0;k<22;k++)particles.push({x:t.x,y:t.y,vx:(Math.random()-0.5)*6,vy:(Math.random()-0.5)*6,life:1,color:"#ff007a",size:5});
+     document.getElementById("ct-msg").innerText="✖ 앗, 모노쿠마 폭탄이다!";
+     if(lives<=0){
+      stopped=true;
+      document.getElementById("ct-msg").innerText="✖ 폭탄에 휘말렸다! RESTART SHOW로 다시 도전하세요!";
+      document.getElementById("result").innerHTML=`<p class="pink" style="font-weight:900">✖ BOOM!</p>`;
+     }
+    }else{
+     score++;
+     updateHUD();
+     for(let k=0;k<18;k++)particles.push({x:t.x,y:t.y,vx:(Math.random()-0.5)*5,vy:(Math.random()-0.5)*5,life:1,color:k%2?"#00f0ff":"#ffe600",size:4});
+     if(score>=12){
+      stopped=true;
+      document.getElementById("ct-msg").innerText=`✦ "백발백중! 내 트럼프 카드에서 벗어날 표적은 없다!" ✦`;
+      win();
+     }else{
+      spawnTarget();
+     }
+    }
+    break;
+   }
+  }
  });
 
  function tick(){
-  if(dead)return;
+  if(stopped)return;
   ctx.clearRect(0,0,c.width,c.height);
+  drawVelvetStage(ctx, c.width, c.height);
 
-  ctx.strokeStyle="rgba(255,0,122,0.12)";
-  for(let gx=0;gx<c.width;gx+=40){ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,c.height);ctx.stroke();}
+  targets.forEach(t=>{
+   t.x += t.vx; t.y += t.vy;
+   if(t.x<60||t.x>c.width-60)t.vx*=-1;
+   if(t.y<45||t.y>245)t.vy*=-1;
+   t.life -= 0.016;
 
-  ctx.fillStyle="#ff007a";
-  ctx.fillRect(0,ground+30,c.width,3);
-
-  player.vy+=0.52;
-  player.y+=player.vy;
-  if(player.y>ground){player.y=ground;player.vy=0;}
-
-  ctx.fillStyle="#00f0ff";
-  ctx.fillRect(player.x,player.y,player.w,player.h);
-  ctx.fillStyle="#09090c";
-  ctx.fillRect(player.x+16,player.y+6,6,6);
-
-  if(Math.random()<0.025 && (obs.length===0 || obs[obs.length-1].x < 540))
-   obs.push({x:700,w:18,h:24+Math.random()*28});
-
-  obs.forEach(o=>o.x-=5.2);
-  obs=obs.filter(o=>o.x>-30);
-
-  ctx.fillStyle="#ff007a";
-  obs.forEach(o=>{
-   ctx.fillRect(o.x,ground+30-o.h,o.w,o.h);
-   if(player.x+player.w-2>o.x&&player.x+2<o.x+o.w&&
-      player.y+player.h>ground+30-o.h){
-    dead=true;
-    document.getElementById("score").innerText="GAME OVER : "+score;
-    if(score>=150)win();
-    else document.getElementById("result").innerHTML=`<p class="pink" style="font-weight:900">✖ FAILED — 다시 도전하세요!</p>`;
+   ctx.save();
+   if(t.isBomb){
+    ctx.fillStyle="#18151f";ctx.strokeStyle="#ff007a";ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.arc(t.x,t.y,t.r,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.font="22px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.fillText("💣", t.x, t.y+1);
+   }else{
+    ctx.fillStyle="rgba(0,240,255,0.16)";
+    ctx.beginPath();ctx.arc(t.x,t.y,t.r+5,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#21182c";ctx.strokeStyle="#00f0ff";ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.arc(t.x,t.y,t.r,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.fillStyle="#ff007a";
+    ctx.beginPath();ctx.arc(t.x,t.y,t.r*0.55,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#fff";ctx.font="bold 16px serif";ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.fillText(t.suit, t.x, t.y);
    }
+   ctx.restore();
   });
-  if(dead)return;
+  targets=targets.filter(t=>t.life>0);
 
-  score++;
-  document.getElementById("score").innerText="SCORE : "+score+" / 150";
-  if(score>=150){dead=true;win();return;}
+  thrownCards.forEach(cd=>{
+   cd.p += 0.18;
+   const cx = cd.x + (cd.tx-cd.x)*cd.p;
+   const cy = cd.y + (cd.ty-cd.y)*cd.p;
+   ctx.save();
+   ctx.translate(cx,cy);ctx.rotate(cd.p*12);
+   ctx.fillStyle="#fff";ctx.strokeStyle="#ff007a";ctx.lineWidth=2;
+   ctx.fillRect(-7,-10,14,20);ctx.strokeRect(-7,-10,14,20);
+   ctx.restore();
+  });
+  thrownCards=thrownCards.filter(cd=>cd.p<1);
+
+  ctx.save();
+  ctx.strokeStyle="rgba(0,240,255,0.6)";ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.arc(mouse.x,mouse.y,15,0,Math.PI*2);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(mouse.x-22,mouse.y);ctx.lineTo(mouse.x+22,mouse.y);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(mouse.x,mouse.y-22);ctx.lineTo(mouse.x,mouse.y+22);ctx.stroke();
+  ctx.restore();
+
+  particles.forEach(pt=>{
+   pt.x+=pt.vx;pt.y+=pt.vy;pt.life-=0.03;
+   ctx.save();ctx.globalAlpha=Math.max(0,pt.life);ctx.fillStyle=pt.color;
+   ctx.fillRect(pt.x,pt.y,pt.size,pt.size);ctx.restore();
+  });
+  particles=particles.filter(pt=>pt.life>0);
+
   rafId=requestAnimationFrame(tick);
  }
  rafId=requestAnimationFrame(tick);
 }
 
 // =========================================
-// 02 REACTION
+// ACT 03 // 마법진 영창 : 4원소의 룬
 // =========================================
 
-function reaction(){
+function magicCircleGame(){
  cleanupGame();
  document.getElementById("result").innerHTML="";
- let a=document.getElementById("gamearea");
- a.innerHTML=`<p class="cyan">15초 동안 나타나는 코토다마 표적을 10개 명중시키세요.</p>
- <div id="reactbox" style="height:240px;position:relative;background:#191722;border:1px solid #3c364b;overflow:hidden"></div>
- <p id="rscore" class="yellow" style="font-weight:900">0 / 10</p>
- <p id="rtime">TIME : 15</p>
- <button onclick="reaction()" class="bigbtn">RESTART</button>`;
+ const a=document.getElementById("gamearea");
+ a.innerHTML=`
+  <div style="display:flex;justify-content:space-between;max-width:680px;margin:0 auto 6px;font-weight:900;font-size:14px">
+   <span id="mc-stage" class="cyan">RITUAL 1 / 4</span>
+   <span id="mc-life" class="pink">LIFE : ♥♥♥</span>
+  </div>
+  <canvas id="mcc" width="680" height="330"></canvas>
+  <p id="mc-msg" class="yellow" style="font-weight:900">"마법진의 룬이 빛나는 순서를 기억해 차례대로 발동시켜라!"</p>
+  <button class="bigbtn" onclick="magicCircleGame()">RESTART SHOW</button>
+ `;
 
- let box=document.getElementById("reactbox"),score=0,time=15,target=null,ended=false;
+ const c=document.getElementById("mcc"), ctx=c.getContext("2d");
+ const cx=340, cy=165;
+ const runes=[
+  {sym:"♠", name:"[1]", x:cx, y:62, color:"#00f0ff", glow:0},
+  {sym:"♥", name:"[2]", x:cx+115, y:cy, color:"#ff007a", glow:0},
+  {sym:"♦", name:"[3]", x:cx, y:268, color:"#ffe600", glow:0},
+  {sym:"♣", name:"[4]", x:cx-115, y:cy, color:"#b46cff", glow:0}
+ ];
 
- function spawn(){
-  if(ended)return;
-  if(target)target.remove();
-  target=document.createElement("button");
-  target.innerText="◎";
-  target.style.cssText=
-   `position:absolute;left:${Math.random()*78+6}%;top:${Math.random()*68+6}%;background:#ff007a;color:#fff;border:2px solid #00f0ff;font-size:22px;width:48px;height:48px;border-radius:50%;padding:0;clip-path:none`;
-  target.onclick=()=>{
-   if(ended)return;
-   score++;
-   document.getElementById("rscore").innerText=score+" / 10";
-   if(score>=10){ended=true;clearInterval(timer);if(target)target.remove();win();}
-   else spawn();
-  };
-  box.appendChild(target);
+ let stage=1, lives=3, pattern=[], step=0, showing=true, stopped=false, hover=-1;
+ let angle=0, particles=[], rafId=0, timers=[];
+
+ function wait(ms,fn){const id=setTimeout(()=>{if(!stopped)fn();},ms);timers.push(id);}
+ registerCleanup(()=>{stopped=true;cancelAnimationFrame(rafId);timers.forEach(clearTimeout);});
+
+ function updateHUD(){
+  document.getElementById("mc-stage").innerText=`RITUAL ${stage} / 4`;
+  document.getElementById("mc-life").innerText=`LIFE : ${"♥".repeat(lives)}${"♡".repeat(3-lives)}`;
  }
- spawn();
 
- let timer=setInterval(()=>{
-  time--;
-  const rt=document.getElementById("rtime");
-  if(rt)rt.innerText="TIME : "+time;
-  if(time<=0){
-   ended=true;
-   clearInterval(timer);
-   if(target)target.remove();
-   if(score>=10)win();
-   else document.getElementById("result").innerHTML=`<p class="pink" style="font-weight:900">✖ TIME OUT — 다시 도전하세요!</p>`;
+ function burst(x,y,col){
+  for(let i=0;i<16;i++){
+   const ang=Math.random()*Math.PI*2, spd=1.5+Math.random()*3.5;
+   particles.push({x,y,vx:Math.cos(ang)*spd,vy:Math.sin(ang)*spd,life:1,color:col,size:4});
   }
- },1000);
- registerCleanup(()=>clearInterval(timer));
-}
+ }
 
-// =========================================
-// 03 SEQUENCE
-// =========================================
+ function startStage(){
+  updateHUD();
+  const len = stage + 2;
+  pattern = Array.from({length:len}, ()=>Math.floor(Math.random()*4));
+  playPattern();
+ }
 
-function sequence(){
- cleanupGame();
- document.getElementById("result").innerHTML="";
- let a=document.getElementById("gamearea");
- a.innerHTML=`<p class="cyan">점등되는 순서를 기억하세요. 5단계를 성공하면 클리어!</p>
- <div id="seq" class="grid" style="grid-template-columns:repeat(2,1fr);max-width:300px;margin:14px auto">
- ${["A","B","C","D"].map(x=>`<button style="height:88px;font-size:26px" onclick="seqClick('${x}')">${x}</button>`).join("")}
- </div>
- <p id="seqstatus" class="yellow" style="font-weight:900">준비...</p>
- <button onclick="sequence()" class="bigbtn">RESTART</button>`;
-
- let pattern=[],step=0,level=1,showing=false,timers=[];
- function addTimer(id){timers.push(id);}
- registerCleanup(()=>{timers.forEach(id=>{clearInterval(id);clearTimeout(id);});});
-
- window.seqClick=(x)=>{
-  if(showing)return;
-  if(x!==pattern[step]){
-   showing=true;
-   document.getElementById("seqstatus").innerText="✖ 오답! 다시 시작합니다...";
-   addTimer(setTimeout(sequence,800));
-   return;
-  }
-  step++;
-  if(step===pattern.length){
-   if(level===5){showing=true;win();return;}
-   level++;step=0;
-   document.getElementById("seqstatus").innerText="✦ 성공! 다음 단계...";
-   addTimer(setTimeout(next,700));
-  }
- };
-
- function next(){
-  pattern.push(["A","B","C","D"][Math.floor(Math.random()*4)]);
+ function playPattern(){
   showing=true;
-  const st=document.getElementById("seqstatus");
-  if(st)st.innerText="순서를 확인하세요!";
-
-  let buttons=[...document.querySelectorAll("#seq button")];
+  step=0;
+  document.getElementById("mc-msg").innerText=`"잘 보고 순서를 기억해! (${stage}단계 일루전)"`;
   let idx=0;
-  let t=setInterval(()=>{
-   buttons.forEach(b=>{b.style.background="#211e2b";b.style.color="#f5f5f7";});
+
+  function showNext(){
+   if(stopped)return;
    if(idx>=pattern.length){
-    clearInterval(t);
     showing=false;
-    if(st)st.innerText="입력하세요! ("+level+" / 5)";
+    document.getElementById("mc-msg").innerText=`"이제 네가 마법진을 완성할 차례야! (클릭 또는 1~4키)"`;
     return;
    }
-   let b=buttons.find(b=>b.innerText===pattern[idx]);
-   if(b){b.style.background="#ff007a";b.style.color="#09090c";}
+   const rIdx=pattern[idx];
+   runes[rIdx].glow=1;
+   burst(runes[rIdx].x, runes[rIdx].y, runes[rIdx].color);
    idx++;
-  },600);
-  addTimer(t);
+   wait(620, showNext);
+  }
+  wait(550, showNext);
  }
- next();
+
+ function clickRune(idx){
+  if(showing||stopped)return;
+  runes[idx].glow=1;
+  burst(runes[idx].x, runes[idx].y, runes[idx].color);
+
+  if(idx !== pattern[step]){
+   lives--;
+   updateHUD();
+   showing=true;
+   if(lives<=0){
+    stopped=true;
+    document.getElementById("mc-msg").innerText="✖ 마법진이 무너졌다! RESTART SHOW로 다시 도전하세요!";
+    document.getElementById("result").innerHTML=`<p class="pink" style="font-weight:900">✖ RITUAL FAILED</p>`;
+   }else{
+    document.getElementById("mc-msg").innerText=`✖ 순서가 틀렸군! 다시 보여줄 테니 집중해!`;
+    wait(1000, playPattern);
+   }
+   return;
+  }
+
+  step++;
+  if(step>=pattern.length){
+   showing=true;
+   if(stage>=4){
+    stopped=true;
+    document.getElementById("mc-msg").innerText=`✦ "완벽한 일루전! 네 개의 룬이 모두 공명했다!" ✦`;
+    win();
+   }else{
+    stage++;
+    document.getElementById("mc-msg").innerText=`✦ 훌륭해! 다음 마법진으로 넘어간다!`;
+    wait(1000, startStage);
+   }
+  }
+ }
+
+ c.addEventListener("mousemove",e=>{
+  const r=c.getBoundingClientRect();
+  const mx=(e.clientX-r.left)*(c.width/r.width);
+  const my=(e.clientY-r.top)*(c.height/r.height);
+  hover=-1;
+  if(!showing){
+   runes.forEach((rn,i)=>{if(Math.hypot(mx-rn.x,my-rn.y)<36)hover=i;});
+  }
+  c.style.cursor=hover!==-1?"pointer":"default";
+ });
+
+ c.addEventListener("click",e=>{
+  if(showing||stopped)return;
+  const r=c.getBoundingClientRect();
+  const mx=(e.clientX-r.left)*(c.width/r.width);
+  const my=(e.clientY-r.top)*(c.height/r.height);
+  runes.forEach((rn,i)=>{if(Math.hypot(mx-rn.x,my-rn.y)<38)clickRune(i);});
+ });
+
+ function onKey(e){
+  if(showing||stopped)return;
+  const k=parseInt(e.key,10);
+  if(k>=1&&k<=4)clickRune(k-1);
+ }
+ window.addEventListener("keydown",onKey);
+ registerCleanup(()=>window.removeEventListener("keydown",onKey));
+
+ function render(){
+  if(stopped)return;
+  angle += 0.008;
+  ctx.clearRect(0,0,c.width,c.height);
+  drawVelvetStage(ctx, c.width, c.height);
+
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(angle);
+  ctx.strokeStyle="rgba(255,0,122,0.45)";
+  ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(0,0,118,0,Math.PI*2);ctx.stroke();
+  ctx.beginPath();ctx.arc(0,0,94,0,Math.PI*2);ctx.stroke();
+  ctx.strokeStyle="rgba(0,240,255,0.28)";
+  for(let i=0;i<2;i++){
+   ctx.beginPath();
+   for(let j=0;j<3;j++){
+    const a1=(j*2*Math.PI/3)+(i*Math.PI/3);
+    const px=Math.cos(a1)*92, py=Math.sin(a1)*92;
+    if(j===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+   }
+   ctx.closePath();ctx.stroke();
+  }
+  ctx.restore();
+
+  ctx.fillStyle="#f5f5f7";ctx.font="bold 13px sans-serif";ctx.textAlign="center";
+  ctx.fillText(showing?"WATCH":"CAST", cx, cy+4);
+
+  runes.forEach((rn,i)=>{
+   rn.glow = Math.max(0, rn.glow - 0.035);
+   const isHov = (!showing && hover===i);
+   const rad = 32 + rn.glow*7;
+
+   ctx.save();
+   if(rn.glow>0 || isHov){
+    ctx.fillStyle=rn.color;
+    ctx.globalAlpha=0.28 + rn.glow*0.45;
+    ctx.beginPath();ctx.arc(rn.x,rn.y,rad+10,0,Math.PI*2);ctx.fill();
+   }
+   ctx.globalAlpha=1;
+   ctx.fillStyle=rn.glow>0.3 ? rn.color : "#1c1726";
+   ctx.strokeStyle=(isHov||rn.glow>0.1) ? "#ffffff" : rn.color;
+   ctx.lineWidth=3;
+   ctx.beginPath();ctx.arc(rn.x,rn.y,rad,0,Math.PI*2);ctx.fill();ctx.stroke();
+
+   ctx.fillStyle=rn.glow>0.3 ? "#09090c" : rn.color;
+   ctx.font="bold 26px serif";ctx.textAlign="center";ctx.textBaseline="middle";
+   ctx.fillText(rn.sym, rn.x, rn.y);
+
+   ctx.fillStyle="#b8b2c6";ctx.font="bold 11px sans-serif";
+   ctx.fillText(rn.name, rn.x, rn.y+(i===2?45:-43));
+   ctx.restore();
+  });
+
+  particles.forEach(pt=>{
+   pt.x+=pt.vx;pt.y+=pt.vy;pt.life-=0.03;
+   ctx.save();ctx.globalAlpha=Math.max(0,pt.life);ctx.fillStyle=pt.color;
+   ctx.fillRect(pt.x,pt.y,pt.size,pt.size);ctx.restore();
+  });
+  particles=particles.filter(pt=>pt.life>0);
+
+  rafId=requestAnimationFrame(render);
+ }
+
+ startStage();
+ rafId=requestAnimationFrame(render);
 }
 
 // =========================================
-// 04 MEMORY
+// ACT 04 // 투시의 기적 : 타로 페어
 // =========================================
 
-function memory(){
+function tarotGame(){
  cleanupGame();
  document.getElementById("result").innerHTML="";
- let a=document.getElementById("gamearea");
- let symbols=["✦","♣","♥","♠","◎","♛"];
- let cards=[...symbols,...symbols].sort(()=>Math.random()-0.5);
+ const a=document.getElementById("gamearea");
+ const deckData=[
+  {icon:"🎩", name:"SILK HAT"},
+  {icon:"🐇", name:"RABBIT"},
+  {icon:"🕊️", name:"DOVE"},
+  {icon:"🪄", name:"WAND"},
+  {icon:"🔮", name:"CRYSTAL"},
+  {icon:"🌹", name:"ROSE"}
+ ];
+ const cards=[...deckData,...deckData].sort(()=>Math.random()-0.5);
 
- a.innerHTML=`<p class="cyan">짝이 맞는 카드 6쌍을 모두 찾아주세요.</p>
- <div id="memgrid" class="grid" style="grid-template-columns:repeat(4,minmax(70px,95px));justify-content:center"></div>
- <p id="memstatus" class="yellow" style="font-weight:900">짝 : 0 / 6</p>
- <button class="bigbtn" onclick="memory()">RESTART</button>`;
+ a.innerHTML=`
+  <p id="tarot-msg" class="cyan" style="font-weight:900">"1.5초 동안만 공개되는 마술사의 투시 트릭! 위치를 똑똑히 기억해!"</p>
+  <div id="tarot-grid" class="tarot-grid"></div>
+  <p id="tarot-status" class="yellow" style="font-weight:900">소환한 쌍 : 0 / 6</p>
+  <button class="bigbtn" onclick="tarotGame()">RESTART SHOW</button>
+ `;
 
- let grid=document.getElementById("memgrid"),first=null,lock=false,matched=0;
- cards.forEach(x=>{
-  let b=document.createElement("div");
-  b.className="card";b.innerText="?";
-  b.onclick=()=>{
-   if(lock||b.classList.contains("matched")||b===first)return;
-   b.innerText=x;b.classList.add("open");
-   if(!first){first=b;return;}
-   if(first.innerText===b.innerText){
-    first.classList.add("matched");b.classList.add("matched");
+ const grid=document.getElementById("tarot-grid");
+ let first=null, lock=true, matched=0;
+ const cardEls=[];
+
+ cards.forEach(item=>{
+  const el=document.createElement("div");
+  el.className="tarot-card open";
+  el.innerHTML=`<div>${item.icon}</div><div class="tarot-sub">${item.name}</div>`;
+  el.dataset.name=item.name;
+  el.dataset.icon=item.icon;
+
+  el.onclick=()=>{
+   if(lock || el.classList.contains("matched") || el===first)return;
+   el.classList.add("open");
+   el.innerHTML=`<div>${item.icon}</div><div class="tarot-sub">${item.name}</div>`;
+
+   if(!first){first=el;return;}
+
+   if(first.dataset.name===el.dataset.name){
+    first.classList.remove("open");el.classList.remove("open");
+    first.classList.add("matched");el.classList.add("matched");
     first=null;matched++;
-    document.getElementById("memstatus").innerText="짝 : "+matched+" / 6";
-    if(matched===6)win();
+    document.getElementById("tarot-status").innerText=`소환한 쌍 : ${matched} / 6`;
+    if(matched===6){
+     document.getElementById("tarot-msg").innerText=`✦ "역시 예리하군! 트릭을 완벽하게 따라왔어!" ✦`;
+     win();
+    }
    }else{
-    lock=true;let f=first;first=null;
+    lock=true;
+    const f=first; first=null;
     const t=setTimeout(()=>{
-     f.innerText="?";b.innerText="?";
-     f.classList.remove("open");b.classList.remove("open");
+     f.classList.remove("open"); el.classList.remove("open");
+     f.innerHTML=`<div class="pink">✦</div><div class="tarot-sub muted">MAGIC</div>`;
+     el.innerHTML=`<div class="pink">✦</div><div class="tarot-sub muted">MAGIC</div>`;
      lock=false;
-    },650);
+    }, 650);
     registerCleanup(()=>clearTimeout(t));
    }
   };
-  grid.appendChild(b);
+  grid.appendChild(el);
+  cardEls.push(el);
  });
+
+ const initTimer=setTimeout(()=>{
+  cardEls.forEach(el=>{
+   el.classList.remove("open");
+   el.innerHTML=`<div class="pink">✦</div><div class="tarot-sub muted">MAGIC</div>`;
+  });
+  lock=false;
+  const m=document.getElementById("tarot-msg");
+  if(m)m.innerText=`"이제 같은 문양의 타로 카드 6쌍을 맞춰 쇼를 완성해 봐!"`;
+ }, 1500);
+ registerCleanup(()=>clearTimeout(initTimer));
 }
 
 // =========================================
-// 05 PUZZLE
+// ACT 05 // 빛의 굴절 : 수정구 프리즘
 // =========================================
 
-function puzzle(){
+function prismGame(){
  cleanupGame();
  document.getElementById("result").innerHTML="";
- let a=document.getElementById("gamearea");
- a.innerHTML=`<p class="cyan">숫자 타일을 1부터 15까지 순서대로 정렬하세요.</p>
- <div id="puzzle"></div>
- <p id="pstatus" class="yellow" style="font-weight:900">정렬하세요!</p>
- <button class="bigbtn" onclick="puzzle()">RESTART</button>`;
+ const a=document.getElementById("gamearea");
+ a.innerHTML=`
+  <div style="display:flex;justify-content:space-between;max-width:680px;margin:0 auto 6px;font-weight:900;font-size:14px">
+   <span id="pr-stage" class="cyan">PRISM 1 / 3</span>
+   <span class="pink">거울(/, \\)을 클릭해 회전!</span>
+  </div>
+  <canvas id="prc" width="680" height="320"></canvas>
+  <p id="pr-msg" class="yellow" style="font-weight:900">"거울을 회전시켜 지팡이의 광선을 수정구(🔮)에 명중시켜라!"</p>
+  <button class="bigbtn" onclick="prismGame()">RESTART SHOW</button>
+ `;
 
- let arr=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,0];
- for(let n=0;n<1000;n++){
-  let z=arr.indexOf(0),opts=[];
-  if(z%4>0)opts.push(z-1);
-  if(z%4<3)opts.push(z+1);
-  if(z>3)opts.push(z-4);
-  if(z<12)opts.push(z+4);
-  let k=opts[Math.floor(Math.random()*opts.length)];
-  [arr[z],arr[k]]=[arr[k],arr[z]];
- }
+ const c=document.getElementById("prc"), ctx=c.getContext("2d");
+ let stage=1, stopped=false, solved=false, rafId=0, pulse=0, timers=[];
 
- function draw(){
-  let p=document.getElementById("puzzle");
-  p.innerHTML="";
-  arr.forEach((x,i)=>{
-   let b=document.createElement("div");
-   b.className="tile"+(x===0?" empty":"");
-   b.innerText=x===0?"":x;
-   b.onclick=()=>move(i);
-   p.appendChild(b);
-  });
- }
- function move(i){
-  let z=arr.indexOf(0);
-  if((Math.abs(z-i)===1&&Math.floor(z/4)===Math.floor(i/4))||Math.abs(z-i)===4){
-   [arr[z],arr[i]]=[arr[i],arr[z]];
-   draw();
-   if(arr.every((x,j)=>x===((j+1)%16)))win();
+ registerCleanup(()=>{stopped=true;cancelAnimationFrame(rafId);timers.forEach(clearTimeout);});
+
+ const LEVELS=[
+  {
+   rows:3, cols:4, startR:0, startC:0, startDir:[0,1], goalR:2, goalC:3,
+   grid:[
+    [".","/",".","/"],
+    [".","/",".","/"],
+    [".","\\",".","G"]
+   ]
+  },
+  {
+   rows:3, cols:5, startR:2, startC:0, startDir:[0,1], goalR:0, goalC:4,
+   grid:[
+    [".","#","#","\\","G"],
+    [".","\\",".","\\","/"],
+    [".","\\",".","#","."]
+   ]
+  },
+  {
+   rows:4, cols:5, startR:1, startC:0, startDir:[0,1], goalR:3, goalC:4,
+   grid:[
+    [".","\\",".","/","#"],
+    [".","\\","#",".","."],
+    [".","#","\\","\\","\\"],
+    ["#","/","/",".","G"]
+   ]
   }
+ ];
+
+ let lvl, grid;
+ const cellSize=64;
+ let ox=0, oy=0;
+
+ function loadStage(){
+  solved=false;
+  lvl=LEVELS[stage-1];
+  grid=lvl.grid.map(row=>[...row]);
+  ox = (c.width - lvl.cols*cellSize)/2;
+  oy = (c.height - lvl.rows*cellSize)/2;
+  document.getElementById("pr-stage").innerText=`PRISM ${stage} / 3`;
+  document.getElementById("pr-msg").innerText=`"거울을 돌려 마법 광선을 수정구(🔮)에 연결해 봐! (${stage}단계)"`;
  }
- draw();
+
+ function traceBeam(){
+  let r=lvl.startR, cPos=lvl.startC;
+  let dr=lvl.startDir[0], dc=lvl.startDir[1];
+  const points=[{x:ox-28, y:oy+r*cellSize+cellSize/2}];
+  const visited=new Set();
+  let hitGoal=false;
+
+  while(r>=0 && r<lvl.rows && cPos>=0 && cPos<lvl.cols){
+   const key=`${r},${cPos},${dr},${dc}`;
+   if(visited.has(key))break;
+   visited.add(key);
+
+   const cx=ox+cPos*cellSize+cellSize/2;
+   const cy=oy+r*cellSize+cellSize/2;
+   points.push({x:cx, y:cy});
+
+   const cell=grid[r][cPos];
+   if(cell==="G"){hitGoal=true;break;}
+   if(cell==="#"){break;}
+   if(cell==="/"){
+    const ndr=-dc, ndc=-dr;
+    dr=ndr; dc=ndc;
+   }else if(cell==="\\"){
+    const ndr=dc, ndc=dr;
+    dr=ndr; dc=ndc;
+   }
+   r+=dr; cPos+=dc;
+  }
+
+  if(!hitGoal && (r<0||r>=lvl.rows||cPos<0||cPos>=lvl.cols)){
+   points.push({
+    x:ox+cPos*cellSize+cellSize/2 - dc*16,
+    y:oy+r*cellSize+cellSize/2 - dr*16
+   });
+  }
+  return {points, hitGoal};
+ }
+
+ c.addEventListener("click",e=>{
+  if(stopped||solved)return;
+  const rect=c.getBoundingClientRect();
+  const mx=(e.clientX-rect.left)*(c.width/rect.width);
+  const my=(e.clientY-rect.top)*(c.height/rect.height);
+  const col=Math.floor((mx-ox)/cellSize);
+  const row=Math.floor((my-oy)/cellSize);
+  if(row>=0&&row<lvl.rows&&col>=0&&col<lvl.cols){
+   if(grid[row][col]==="/")grid[row][col]="\\";
+   else if(grid[row][col]==="\\")grid[row][col]="/";
+
+   const res=traceBeam();
+   if(res.hitGoal){
+    solved=true;
+    if(stage>=3){
+     document.getElementById("pr-msg").innerText=`✦ "환상적인 빛의 굴절! 완벽한 프리즘 일루전이었어!" ✦`;
+     const id=setTimeout(()=>{if(!stopped)win();}, 700);
+     timers.push(id);
+    }else{
+     document.getElementById("pr-msg").innerText=`✦ 연결 성공! 다음 프리즘 무대로 넘어간다!`;
+     stage++;
+     const id=setTimeout(()=>{if(!stopped)loadStage();}, 1050);
+     timers.push(id);
+    }
+   }
+  }
+ });
+
+ function render(){
+  if(stopped)return;
+  pulse+=0.1;
+  ctx.clearRect(0,0,c.width,c.height);
+  drawVelvetStage(ctx, c.width, c.height);
+
+  for(let r=0;r<lvl.rows;r++){
+   for(let col=0;col<lvl.cols;col++){
+    const x=ox+col*cellSize, y=oy+r*cellSize;
+    const cell=grid[r][col];
+    ctx.fillStyle="#161320";
+    ctx.strokeStyle="#3c344f";
+    ctx.lineWidth=1.5;
+    ctx.fillRect(x+2,y+2,cellSize-4,cellSize-4);
+    ctx.strokeRect(x+2,y+2,cellSize-4,cellSize-4);
+
+    if(cell==="#"){
+     ctx.fillStyle="#2e1123";ctx.strokeStyle="#ff007a";
+     ctx.fillRect(x+6,y+6,cellSize-12,cellSize-12);
+     ctx.strokeRect(x+6,y+6,cellSize-12,cellSize-12);
+     ctx.fillStyle="#ff007a";ctx.font="bold 18px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+     ctx.fillText("✖", x+cellSize/2, y+cellSize/2);
+    }else if(cell==="G"){
+     ctx.fillStyle=solved?"rgba(0,240,255,0.35)":"rgba(255,0,122,0.2)";
+     ctx.beginPath();ctx.arc(x+cellSize/2,y+cellSize/2,22+Math.sin(pulse)*2,0,Math.PI*2);ctx.fill();
+     ctx.font="28px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+     ctx.fillText("🔮", x+cellSize/2, y+cellSize/2);
+    }else if(cell==="/"||cell==="\\"){
+     ctx.fillStyle="rgba(0,240,255,0.08)";
+     ctx.fillRect(x+6,y+6,cellSize-12,cellSize-12);
+     ctx.strokeStyle="#00f0ff";ctx.lineWidth=5;ctx.lineCap="round";
+     ctx.beginPath();
+     if(cell==="/"){
+      ctx.moveTo(x+14, y+cellSize-14);
+      ctx.lineTo(x+cellSize-14, y+14);
+     }else{
+      ctx.moveTo(x+14, y+14);
+      ctx.lineTo(x+cellSize-14, y+cellSize-14);
+     }
+     ctx.stroke();
+    }
+   }
+  }
+
+  ctx.font="26px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillText("🪄", ox-34, oy+lvl.startR*cellSize+cellSize/2);
+
+  const {points, hitGoal}=traceBeam();
+  ctx.save();
+  ctx.strokeStyle=hitGoal?"#ffe600":"#00f0ff";
+  ctx.lineWidth=hitGoal?5:3.5;
+  ctx.shadowColor=hitGoal?"#ffe600":"#00f0ff";
+  ctx.shadowBlur=12;
+  ctx.beginPath();
+  points.forEach((pt,i)=>{if(i===0)ctx.moveTo(pt.x,pt.y);else ctx.lineTo(pt.x,pt.y);});
+  ctx.stroke();
+  ctx.restore();
+
+  rafId=requestAnimationFrame(render);
+ }
+
+ loadStage();
+ rafId=requestAnimationFrame(render);
 }
 
 // =========================================
-// 06 ULTIMATE MAGICIAN : 환상의 실크햇 트릭
+// ACT 06 // 초고교급 마술사의 비밀 : 실크햇 트릭
 // =========================================
 
 function magicianGame(){
@@ -852,23 +1458,15 @@ function magicianGame(){
    <span id="mag-life" class="pink">LIFE : ♥♥♥</span>
   </div>
   <canvas id="magc" width="680" height="320"></canvas>
-  <p id="mag-msg" class="yellow" style="font-weight:900;min-height:24px">"응... 마술쇼 시작할게. 잘 지켜봐!"</p>
+  <p id="mag-msg" class="yellow" style="font-weight:900;min-height:24px">"자, 마지막 하이라이트 쇼다! 눈 떼지 말고 잘 지켜보라고!"</p>
   <button class="bigbtn" onclick="magicianGame()">RESTART SHOW</button>
  `;
 
  const c=document.getElementById("magc");
  const ctx=c.getContext("2d");
 
- let round=1;
- let lives=3;
- let hats=[];
- let targetId=0;
- let phase="IDLE";
- let hoverIdx=-1;
- let particles=[];
- let rafId=0;
- let stopped=false;
- let timers=[];
+ let round=1, lives=3, hats=[], targetId=0, phase="IDLE", hoverIdx=-1;
+ let particles=[], rafId=0, stopped=false, timers=[];
 
  function wait(ms, fn){
   const id=setTimeout(()=>{if(!stopped)fn();},ms);
@@ -917,22 +1515,18 @@ function magicianGame(){
   const startX = c.width/2 - ((count-1)*spacing)/2;
 
   hats = Array.from({length:count}, (_,i)=>({
-   id:i,
-   x:startX + i*spacing,
-   y:205,
-   lift:0,
-   targetLift:62
+   id:i, x:startX + i*spacing, y:205, lift:0, targetLift:62
   }));
 
   targetId = Math.floor(Math.random()*count);
   phase = "REVEAL";
-  setMsg(`"진실의 마법 토끼(🐇)가 어느 모자에 들어가는지 똑똑히 봐 둬!"`, "cyan");
+  setMsg(`"진실의 토끼(🐇)가 어느 실크햇에 들어가는지 똑똑히 봐 둬!"`, "cyan");
   addSparkles(hats[targetId].x, hats[targetId].y+10, "#00f0ff", 22);
 
   wait(1350, ()=>{
    phase="COVER";
    hats.forEach(h=>h.targetLift=0);
-   setMsg(`"자, 이제 섞는다... 눈 떼지 마!"`, "yellow");
+   setMsg(`"자, 화려하게 섞어볼까? 놓치지 마!"`, "yellow");
    wait(500, ()=>runShuffle());
   });
  }
@@ -947,7 +1541,7 @@ function magicianGame(){
    if(stopped)return;
    if(step>=swapsTotal){
     phase="CHOICE";
-    setMsg(`"마법이 끝났어! 진실의 토끼는 어느 모자 아래에 있을까?"`, "pink");
+    setMsg(`"셔플 끝! 과연 진실의 토끼는 어느 모자 아래에 있을까?"`, "pink");
     return;
    }
 
@@ -955,10 +1549,8 @@ function magicianGame(){
    let bIdx=Math.floor(Math.random()*hats.length);
    while(bIdx===aIdx)bIdx=Math.floor(Math.random()*hats.length);
 
-   const hatA=hats[aIdx];
-   const hatB=hats[bIdx];
-   const ax0=hatA.x, bx0=hatB.x;
-   const ay0=205;
+   const hatA=hats[aIdx], hatB=hats[bIdx];
+   const ax0=hatA.x, bx0=hatB.x, ay0=205;
    const arcH=34 + Math.random()*18;
    const t0=performance.now();
 
@@ -996,11 +1588,11 @@ function magicianGame(){
    addSparkles(chosen.x, chosen.y, "#00f0ff", 25);
 
    if(round>=4){
-    setMsg(`✦ "봤지?! 이게 진짜 초고교급 마술사의 마법이야!" ✦`, "cyan");
+    setMsg(`✦ "대성공! 이 화려한 피날레야말로 초고교급 마술사의 무대지!" ✦`, "cyan");
     phase="OVER";
     wait(700, ()=>win());
    }else{
-    setMsg(`✦ 성공! 트릭을 간파했다! 다음 무대로 이동합니다!`, "cyan");
+    setMsg(`✦ 정확해! 트릭을 완벽히 간파했군! 다음 라운드로 가자!`, "cyan");
     round++;
     wait(1400, ()=>setupRound());
    }
@@ -1013,11 +1605,11 @@ function magicianGame(){
 
    if(lives<=0){
     phase="OVER";
-    setMsg(`✖ "아쉽네~ 완전히 속았어!" (라이프 소진 - 다시 도전하세요!)`, "pink");
+    setMsg(`✖ "하하, 완전히 속았군!" (라이프 소진 - 다시 도전하세요!)`, "pink");
     document.getElementById("result").innerHTML=
      `<p class="pink" style="font-weight:900">✖ TRICKED! — RESTART SHOW 버튼으로 다시 도전하세요.</p>`;
    }else{
-    setMsg(`✖ 속았다! 여기가 아니야... (남은 라이프: ${lives}) 다시 집중해!`, "pink");
+    setMsg(`✖ 아깝군, 거기가 아니야! (남은 라이프: ${lives}) 다시 집중해!`, "pink");
     wait(1600, ()=>setupRound());
    }
   }
@@ -1029,9 +1621,7 @@ function magicianGame(){
   const my=(e.clientY-r.top)*(c.height/r.height);
   hoverIdx=-1;
   if(phase==="CHOICE"){
-   hats.forEach((h,i)=>{
-    if(Math.abs(mx-h.x)<48 && my>110 && my<255)hoverIdx=i;
-   });
+   hats.forEach((h,i)=>{if(Math.abs(mx-h.x)<48 && my>110 && my<255)hoverIdx=i;});
   }
   c.style.cursor=hoverIdx!==-1?"pointer":"default";
  });
@@ -1041,32 +1631,25 @@ function magicianGame(){
   const r=c.getBoundingClientRect();
   const mx=(e.clientX-r.left)*(c.width/r.width);
   const my=(e.clientY-r.top)*(c.height/r.height);
-  hats.forEach((h,i)=>{
-   if(Math.abs(mx-h.x)<48 && my>110 && my<255)chooseHat(i);
-  });
+  hats.forEach((h,i)=>{if(Math.abs(mx-h.x)<48 && my>110 && my<255)chooseHat(i);});
  });
 
  function drawSilkHat(h, index){
   h.lift += (h.targetLift - h.lift)*0.18;
-  const hx=h.x;
-  const hy=h.y - h.lift;
+  const hx=h.x, hy=h.y - h.lift;
   const isHover = (phase==="CHOICE" && hoverIdx===index);
 
   ctx.save();
   ctx.strokeStyle = isHover ? "#00f0ff" : "rgba(255,0,122,0.45)";
   ctx.lineWidth = isHover ? 3 : 1.5;
-  ctx.beginPath();
-  ctx.ellipse(hx, 240, 48, 12, 0, 0, Math.PI*2);
-  ctx.stroke();
+  ctx.beginPath();ctx.ellipse(hx, 240, 48, 12, 0, 0, Math.PI*2);ctx.stroke();
   ctx.restore();
 
   if(h.lift > 8){
    if(h.id === targetId){
     ctx.save();
     ctx.fillStyle="rgba(0,240,255,0.2)";
-    ctx.beginPath();
-    ctx.arc(hx, 218, 30, 0, Math.PI*2);
-    ctx.fill();
+    ctx.beginPath();ctx.arc(hx, 218, 30, 0, Math.PI*2);ctx.fill();
 
     ctx.fillStyle="#ffffff";
     ctx.beginPath();ctx.ellipse(hx-10,192,6,16,-0.15,0,Math.PI*2);ctx.fill();
@@ -1083,15 +1666,12 @@ function magicianGame(){
     ctx.beginPath();ctx.arc(hx+6,214,2.8,0,Math.PI*2);ctx.fill();
 
     ctx.fillStyle="#00f0ff";
-    ctx.font="bold 12px sans-serif";
-    ctx.textAlign="center";
+    ctx.font="bold 12px sans-serif";ctx.textAlign="center";
     ctx.fillText("✦ TRUTH ✦", hx, 252);
     ctx.restore();
    }else{
     ctx.save();
-    ctx.fillStyle="#6e6880";
-    ctx.font="bold 12px sans-serif";
-    ctx.textAlign="center";
+    ctx.fillStyle="#6e6880";ctx.font="bold 12px sans-serif";ctx.textAlign="center";
     ctx.fillText("EMPTY...", hx, 232);
     ctx.restore();
    }
@@ -1099,34 +1679,22 @@ function magicianGame(){
 
   ctx.save();
   const grad=ctx.createLinearGradient(hx-32,hy-60,hx+32,hy+20);
-  grad.addColorStop(0,"#2a2438");
-  grad.addColorStop(1,"#0d0b12");
+  grad.addColorStop(0,"#2a2438");grad.addColorStop(1,"#0d0b12");
   ctx.fillStyle=grad;
   ctx.strokeStyle=isHover?"#00f0ff":"#ff007a";
   ctx.lineWidth=isHover?3:2;
 
   ctx.beginPath();
-  ctx.moveTo(hx-28, hy-58);
-  ctx.lineTo(hx+28, hy-58);
-  ctx.lineTo(hx+33, hy+15);
-  ctx.lineTo(hx-33, hy+15);
-  ctx.closePath();
-  ctx.fill();
-  ctx.stroke();
+  ctx.moveTo(hx-28, hy-58);ctx.lineTo(hx+28, hy-58);
+  ctx.lineTo(hx+33, hy+15);ctx.lineTo(hx-33, hy+15);
+  ctx.closePath();ctx.fill();ctx.stroke();
 
-  ctx.fillStyle="#ff007a";
-  ctx.fillRect(hx-32, hy+2, 64, 11);
-
-  ctx.fillStyle="#ffe600";
-  ctx.font="bold 14px sans-serif";
-  ctx.textAlign="center";
+  ctx.fillStyle="#ff007a";ctx.fillRect(hx-32, hy+2, 64, 11);
+  ctx.fillStyle="#ffe600";ctx.font="bold 14px sans-serif";ctx.textAlign="center";
   ctx.fillText("✦", hx, hy-22);
 
   ctx.fillStyle="#181522";
-  ctx.beginPath();
-  ctx.ellipse(hx, hy+16, 48, 10, 0, 0, Math.PI*2);
-  ctx.fill();
-  ctx.stroke();
+  ctx.beginPath();ctx.ellipse(hx, hy+16, 48, 10, 0, 0, Math.PI*2);ctx.fill();ctx.stroke();
 
   if(phase==="CHOICE"){
    ctx.fillStyle=isHover?"#00f0ff":"#f5f5f7";
@@ -1139,19 +1707,7 @@ function magicianGame(){
  function render(){
   if(stopped)return;
   ctx.clearRect(0,0,c.width,c.height);
-
-  const bgGrad=ctx.createRadialGradient(c.width/2,120,30,c.width/2,160,360);
-  bgGrad.addColorStop(0,"rgba(255,0,122,0.22)");
-  bgGrad.addColorStop(1,"rgba(9,9,12,1)");
-  ctx.fillStyle=bgGrad;
-  ctx.fillRect(0,0,c.width,c.height);
-
-  ctx.fillStyle="#3b0822";
-  ctx.fillRect(0,0,34,c.height);
-  ctx.fillRect(c.width-34,0,34,c.height);
-  ctx.fillStyle="#ff007a";
-  ctx.fillRect(34,0,3,c.height);
-  ctx.fillRect(c.width-37,0,3,c.height);
+  drawVelvetStage(ctx, c.width, c.height);
 
   bgCards.forEach(cd=>{
    cd.y -= cd.spd;
@@ -1164,21 +1720,16 @@ function magicianGame(){
    ctx.restore();
   });
 
-  ctx.fillStyle="#181421";
-  ctx.fillRect(37,235,c.width-74,85);
-  ctx.strokeStyle="#ff007a";
-  ctx.lineWidth=2;
-  ctx.beginPath();ctx.moveTo(37,235);ctx.lineTo(c.width-37,235);ctx.stroke();
+  ctx.fillStyle="#181421";ctx.fillRect(28,235,c.width-56,85);
+  ctx.strokeStyle="#ff007a";ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(28,235);ctx.lineTo(c.width-28,235);ctx.stroke();
 
   hats.forEach((h,i)=>drawSilkHat(h,i));
 
   particles.forEach(p=>{
    p.x+=p.vx; p.y+=p.vy; p.vy+=0.08; p.life-=0.025;
-   ctx.save();
-   ctx.globalAlpha=Math.max(0,p.life);
-   ctx.fillStyle=p.color;
-   ctx.fillRect(p.x,p.y,p.size,p.size);
-   ctx.restore();
+   ctx.save();ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.color;
+   ctx.fillRect(p.x,p.y,p.size,p.size);ctx.restore();
   });
   particles=particles.filter(p=>p.life>0);
 
@@ -1207,4 +1758,4 @@ home();
 </html>
 """
 
-components.html(game_html, height=1300, scrolling=True)
+components.html(game_html, height=1350, scrolling=True)
