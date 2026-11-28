@@ -144,7 +144,7 @@ h1{
 .pink{color:var(--pink)}
 .cyan{color:var(--cyan)}
 .yellow{color:var(--yellow)}
-.muted{color:#9d98aa;font-size:14px;line-height:1.6}
+.muted{color:#9d98aa;font-size:13.5px;line-height:1.7}
 
 .badge{
  display:inline-block;
@@ -260,14 +260,14 @@ canvas{
 
 .fragments{
  display:grid;
- grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+ grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
  gap:12px;
 }
 .fragment{
- padding:18px;
+ padding:20px;
  border:1px solid #353042;
  background:#1a1822;
- min-height:175px;
+ min-height:185px;
  position:relative;
  clip-path:polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
 }
@@ -275,15 +275,15 @@ canvas{
  border:2px solid var(--pink);
  background:linear-gradient(160deg,#231826,#17151f);
 }
-.frag-icon{font-size:26px;margin-bottom:6px}
-.fragment h3{font-size:17px;margin-bottom:8px}
+.frag-icon{font-size:24px;margin-bottom:8px}
+.fragment h3{font-size:16px;margin-bottom:10px;letter-spacing:0.5px}
 
 .complete-box{
- background:linear-gradient(120deg, rgba(16,14,24,0.95), rgba(45,12,32,0.9));
+ background:linear-gradient(120deg, rgba(16,14,24,0.96), rgba(38,14,30,0.9));
  border:2px solid var(--cyan);
- padding:20px 22px;
+ padding:22px 24px;
  margin-bottom:16px;
- box-shadow:0 0 24px rgba(0,240,255,0.18);
+ box-shadow:0 0 24px rgba(0,240,255,0.16);
 }
 
 footer{
@@ -297,11 +297,11 @@ footer{
 <div id="app">
 <header>
  <div class="top-meta">
-  <span><span class="rec-dot"></span>MONOPAD // YUUKI'S FILE</span>
+  <span><span class="rec-dot"></span>MONOPAD // SUBJECT : YUUKI</span>
   <span id="header-progress">KOTODAMA : 0 / 6</span>
  </div>
  <div class="logo">YUUKI'S <span class="pink">KOTODAMA</span></div>
- <div class="sub">ULTIMATE MAGICIAN // 초고교급 마술사 기억 아카이브</div>
+ <div class="sub">ULTIMATE MAGICIAN // RECORD ARCHIVE SYSTEM</div>
  <nav>
   <button onclick="home()">MONOPAD HOME</button>
   <button onclick="selectGames()">MAGIC SHOW SELECT</button>
@@ -309,68 +309,68 @@ footer{
  </nav>
 </header>
 <div id="screen"></div>
-<footer>HOPE'S PEAK // ULTIMATE MAGICIAN : YUUKI // KOTODAMA ARCHIVE</footer>
+<footer>HOPE'S PEAK // SUBJECT : YUUKI // ARCHIVE NO. 01-06</footer>
 </div>
 <div class="hazard-bar"></div>
 
 <script>
 // =========================================
-// 유우키의 6개 코토다마 (3인칭 기록 / 이름·직접 고백 비노출)
+// 유우키의 6개 코토다마 (건조 · 현학적 기록 문체)
 // =========================================
 
 const FRAGMENTS=[
  {
-  title:"무대 위의 쇼맨 : 레이디!",
+  title:"시선의 편향 : 페르소나",
   gameTitle:"그랜드 일루전 : 공중 부양",
   tag:"ACT 01 // LEVITATION",
-  desc:"\"레이디! 마술이라도 보여드릴까요!? ♪\" 남자들은 철저히 투명 인간 취급한 채, 유우키는 오늘도 오직 레이디들의 환심과 미소만을 쫓아 화려하게 무대를 누빈다.",
+  desc:"여성을 향한 과잉된 환대와 동성(同性)에 대한 철저한 무시는 도덕적 기호가 아닌 애착 대상의 편중에서 기인한다. 무대 위의 경쾌한 언사는 타자의 시선을 점유하기 위한 피상적 장치에 불과하다.",
   short:"부유 카드 트릭으로 마력 별(✦) 10개 모으기",
-  guide:"SPACE / ↑ / 화면 클릭으로 유우키의 공중 부양 높이를 조절해 장벽을 피하고 마력 별(✦) 10개를 모으세요!",
+  guide:"SPACE / ↑ / 화면 클릭으로 공중 부양 높이를 조절하여 장벽을 회피하고 마력 별(✦) 10개를 수집하십시오.",
   icon:"♠"
  },
  {
-  title:"빛나던 오디션의 기억",
+  title:"익명적 무대와 허구의 유희",
   gameTitle:"속사의 일루전 : 카드 슈팅",
   tag:"ACT 02 // CARD THROWING",
-  desc:"초등학생 때 알게 된 마술의 재능. 가난 때문에 어머니 손에 이끌려 나간 오디션이었지만, 눈앞의 관객들이 자신의 비참한 현실을 모른다는 사실이 유우키를 무척 즐겁게 했다.",
+  desc:"초등기, 궁핍과 모친의 강권으로 오디션에 등단하였으나 무대는 의외의 도피처로 기능하였다. 자신의 실존적 배경을 알지 못하는 청중 앞에서, 조명 아래의 허구적 자아는 과거를 일시 정지시키는 유희였다.",
   short:"25초 안에 날아다니는 표적 12개 명중시키기",
-  guide:"마우스로 조준하고 클릭해 트럼프 카드를 던지세요! (폭탄💣을 맞히면 라이프 감소)",
+  guide:"마우스로 조준하고 클릭해 트럼프 카드를 투척하십시오. (폭탄💣 명중 시 라이프 차감)",
   icon:"🃏"
  },
  {
-  title:"조명이 꺼진 뒤의 괴리",
+  title:"조도(照度)의 낙차와 환멸",
   gameTitle:"마법진 영창 : 4원소의 룬",
   tag:"ACT 03 // MAGIC CIRCLE",
-  desc:"반짝반짝 빛나는 무대 위에서라면 과거를 잊을 수 있었다. 하지만 무대가 끝나고 집에 혼자 남는 순간 찾아오는 괴리감은 서서히 그를 갉아먹어, 중학생 무렵 깊은 우울의 방아쇠가 되었다.",
+  desc:"갈채가 멎고 귀가한 뒤 마주하는 고립된 공간은 무대 위의 광휘와 극단적인 명암의 낙차를 형성하였다. 중등기에 이르러 환상의 기포가 소멸하자, 이 괴리는 곧장 만성적인 우울의 기폭제로 치환되었다.",
   short:"마법진에 빛나는 4원소 룬 순서 기억하기",
-  guide:"마법진의 룬(♠ ♥ ♦ ♣)이 빛나는 순서를 기억해 4단계를 모두 발동시키세요!",
+  guide:"마법진의 룬(♠ ♥ ♦ ♣)이 점등되는 순서를 기억하여 4단계를 모두 발동시키십시오.",
   icon:"✡"
  },
  {
-  title:"인정하지 않는 결핍",
+  title:"모성적 결여의 무의식적 고착",
   gameTitle:"투시의 기적 : 타로 페어",
   tag:"ACT 04 // TAROT PAIRS",
-  desc:"가난과 알코올 중독, 어머니의 학대 속에서도 애정이 고팠기에 무의식중에 '여자의 애정'에 매달리게 된 유우키. 그러나 그는 자신의 결핍을 결코 입 밖으로 꺼내지도, 스스로 인정하지도 않는다.",
+  desc:"빈곤과 알코올 의존증에 잠식된 모친의 폭력 아래서도, 유년기의 주체는 모성적 애정의 획득을 포기하지 못하였다. 여성 전반을 향한 무의식적 갈구는 그 결핍된 원형(原型)을 대리 충족하려는 고착의 산물이다.",
   short:"초반 투시 후 같은 마법 타로 카드 6쌍 찾기",
-  guide:"처음 1.5초 동안 카드가 잠깐 공개됩니다! 기억을 떠올려 6쌍의 카드를 맞추세요.",
+  guide:"초반 1.5초간 공개되는 카드의 배치를 기억하여 동일한 문양 6쌍을 맞추십시오.",
   icon:"🔮"
  },
  {
-  title:"마술사 모드 OFF의 밤",
+  title:"야간의 이면 : 결여의 발현",
   gameTitle:"빛의 굴절 : 수정구 프리즘",
   tag:"ACT 05 // CRYSTAL PRISM",
-  desc:"환상의 거품이 전부 걷힌 뒤, 홀로 남은 밤이면 '마술사 모드'가 꺼진 자리에서 애정을 갈구하듯 서툴게 바르작거리곤 한다. 물론 다음 날이면 언제 그랬냐는 듯 \"레이디!\" 하며 웃어 넘기지만.",
+  desc:"빛이 차단된 심야, '마술사 모드'가 해제된 개인 공간에서는 평소의 여유로운 가면이 소멸하고 애정을 갈구하는 위태로운 몸짓만이 잔존한다. 그러나 본인은 이 상태조차 자신의 일부로 승인하지 않는다.",
   short:"거울(/, \\)을 회전시켜 수정구에 마법 광선 쏘기",
-  guide:"거울 타일을 클릭해 방향을 바꾸고, 마법 광선이 수정구(🔮)에 닿게 하세요! (총 3스테이지)",
+  guide:"거울 타일을 클릭해 방향을 전환하여 마법 광선을 수정구(🔮)에 도달시키십시오. (총 3스테이지)",
   icon:"🪄"
  },
  {
-  title:"이름 없는 곁, 말없는 온기",
+  title:"언어화의 거부와 침묵의 접촉",
   gameTitle:"초고교급 마술사의 비밀",
   tag:"ACT 06 // SILK HAT TRICK",
-  desc:"그가 절대 인정하려 들지 않는 결핍을 전부 알고도 곁에 남아 있는 건, 불미스럽게도 단 한 사람뿐이다. 고등학생이 된 지금도 입으로는 끝내 말하지 않는 대신, 그 사람의 품에 조용히 안겨 있을 뿐이다.",
+  desc:"유우키는 스스로의 결핍을 끝내 언어화하지 않으며 인정 또한 거부한다. 다만 그 결여를 간파한 채 곁에 잔류한 유일한 타자 앞에서만, 고교기 이후 어떠한 발화도 없이 품에 안기는 침묵의 접촉만이 관측된다.",
   short:"셔플되는 실크햇 속 진실의 토끼(🐇) 찾기",
-  guide:"4라운드 동안 빠르게 섞이는 실크햇 사이에서 토끼가 숨은 모자를 찾아내세요!",
+  guide:"4라운드 동안 교차하는 실크햇 사이에서 표적이 숨겨진 모자를 식별하십시오.",
   icon:"🎩"
  }
 ];
@@ -422,7 +422,7 @@ function saveData(){
 }
 
 function resetSave(){
- if(confirm("모노패드에 저장된 유우키의 코토다마 기록을 초기화할까요?")){
+ if(confirm("단말기에 보존된 코토다마 기록을 전부 폐기하시겠습니까?")){
   unlocked=[];
   saveData();
   home();
@@ -449,25 +449,23 @@ function home(){
  document.getElementById("screen").innerHTML=`
  ${allClear ? `
  <div class="complete-box">
-  <div class="badge cyan-bg">ALL KOTODAMA RESTORED // SECRET RECORD</div>
-  <h2 class="cyan" style="margin:6px 0">✦ 유우키의 코토다마(6/6)를 모두 복구했습니다! ✦</h2>
-  <p style="margin:8px 0 10px;line-height:1.7;color:#d6d0e4">
-   그의 결핍은 끝내 본인의 입으로 인정되는 법이 없다.<br>
-   다만 불미스럽게도 그 속내를 알고도 곁에 남아준 단 한 사람에게만, 고등학생이 된 유우키는 아무 말 없이 품에 꼬옥 안겨 있을 뿐이다.
+  <div class="badge cyan-bg">ARCHIVE COMPLETE // 06 OF 06</div>
+  <h2 class="cyan" style="margin:6px 0;font-size:21px;letter-spacing:1px">RECORD 01–06 // 통합 기록 복구 완료</h2>
+  <p style="margin:8px 0 0;line-height:1.75;color:#c9c3d8;font-size:14px">
+   피험자 유우키의 모든 행동 기제(機制)는 결핍의 은폐와 그 역설적 보상 행위로 수렴한다.
+   본인은 해당 결여를 발화하거나 인지적 사실로 수용하기를 일관되게 거부한다.<br>
+   그 이면을 간파하고도 곁에 잔류한 단 한 명의 타자 앞에서만, 고교 시기 이후 어떠한 언어적 인정도 동반하지 않은 채 품에 안기는 침묵의 접촉만이 관측된다.
   </p>
-  <div class="pink" style="font-weight:900">
-   "에이~ 모노패드 기록 같은 건 전부 마술의 착시 현상이에요, 레이디! 자, 다음 마술이라도 보여드릴까요!?"
-  </div>
  </div>` : ""}
 
  <div class="panel">
-  <div class="badge">MONOPAD // YUUKI PROFILE</div>
+  <div class="badge">MONOPAD // SUBJECT : YUUKI</div>
   <h1>초고교급 마술사 유우키 : <span class="pink">코토다마</span></h1>
   <p class="muted">
-   <span class="cyan">"레이디! 마술이라도 보여드릴까요!?"</span><br>
-   여섯 개의 마술 쇼를 돌파해 가면 뒤에 감춰진 유우키의 <span class="pink">코토다마</span>를 전부 모아보세요.
+   과잉된 쇼맨십과 선택적 무관심으로 구축된 피상적 페르소나의 해체 기록.<br>
+   여섯 개의 시퀀스를 통과하여 은폐된 기억의 단편(<span class="cyan">KOTODAMA</span>)을 추출·복구하십시오.
   </p>
-  <p class="yellow" style="font-weight:900">수집한 코토다마 : ${unlocked.length} / ${TOTAL}</p>
+  <p class="yellow" style="font-weight:900">ARCHIVE PROGRESS : ${unlocked.length} / ${TOTAL}</p>
   <button class="bigbtn" onclick="selectGames()">MAGIC SHOW START</button>
   <button onclick="archive()">KOTODAMA ARCHIVE</button>
  </div>
@@ -478,8 +476,8 @@ function home(){
   <div class="fragments">${FRAGMENTS.map((f,i)=>`
    <div class="fragment ${unlocked.includes(i)?'unlocked':''}">
     <div class="frag-icon ${unlocked.includes(i)?'pink':'muted'}">${unlocked.includes(i)?f.icon:"？"}</div>
-    <h3>${unlocked.includes(i)?f.title:"LOCKED KOTODAMA"}</h3>
-    <div class="muted">${unlocked.includes(i)?f.desc:"마술 쇼를 클리어하면 유우키의 기억(코토다마)이 해금됩니다."}</div>
+    <h3>${unlocked.includes(i)?f.title:"LOCKED DATA"}</h3>
+    <div class="muted">${unlocked.includes(i)?f.desc:"데이터 미복구. 해당 시퀀스 통과 시 기록이 추출됩니다."}</div>
    </div>`).join("")}
   </div>
  </div>`;
@@ -493,9 +491,9 @@ function selectGames(){
  cleanupGame();
  document.getElementById("screen").innerHTML=`
  <div class="panel">
-  <div class="badge">MAGIC SHOW PROGRAM</div>
+  <div class="badge">SEQUENCE SELECTION</div>
   <h1>SHOW SELECT</h1>
-  <p class="muted">여섯 가지 마술 쇼를 성공하면 유우키의 과거가 담긴 코토다마가 모노패드에 기록됩니다.</p>
+  <p class="muted">각 시퀀스를 완료할 때마다 대응하는 코토다마 데이터가 아카이브에 동기화됩니다.</p>
   <div class="grid">${FRAGMENTS.map((f,i)=>`
    <div class="gamecard" onclick="startGame(${i})">
     ${unlocked.includes(i)?'<span class="restored-tag">CLEAR!</span>':''}
@@ -518,14 +516,14 @@ function archive(){
   <div class="badge cyan-bg">EVIDENCE FILE</div>
   <h1>YUUKI'S KOTODAMA ARCHIVE</h1>
   <div class="pink" style="font-weight:900">COLLECTED KOTODAMA : ${unlocked.length} / ${TOTAL}</div>
-  <p class="muted">모은 코토다마는 전자학생수첩(브라우저)에 영구 보관됩니다.</p>
+  <p class="muted">추출된 코토다마 데이터는 단말기(브라우저)의 로컬 저장소에 영구 보존됩니다.</p>
  </div>
  <div class="fragments">${FRAGMENTS.map((f,i)=>`
   <div class="fragment ${unlocked.includes(i)?'unlocked':''}">
    <div class="frag-icon ${unlocked.includes(i)?'pink':'muted'}">${unlocked.includes(i)?f.icon:"[ LOCKED ]"}</div>
-   <h3>${unlocked.includes(i)?f.title:"미획득 코토다마"}</h3>
-   <p class="muted">${unlocked.includes(i)?f.desc:"마술 쇼를 클리어하면 코토다마가 해금됩니다."}</p>
-   ${unlocked.includes(i)?'<div class="yellow" style="font-weight:900">✦ KOTODAMA GET</div>':'<div class="muted">LOCKED</div>'}
+   <h3>${unlocked.includes(i)?f.title:"미복구 기록"}</h3>
+   <p class="muted">${unlocked.includes(i)?f.desc:"접근 제한. 대응하는 시퀀스 완료 후 열람 가능합니다."}</p>
+   ${unlocked.includes(i)?'<div class="yellow" style="font-weight:900">✦ DATA RESTORED</div>':'<div class="muted">LOCKED</div>'}
   </div>`).join("")}
  </div>
  <br>
@@ -569,7 +567,7 @@ function win(){
  <div class="result-banner">
   <div class="ronpa-title">✦ 論破! STAGE CLEAR ✦</div>
   <div class="cyan" style="font-weight:900;margin:8px 0;font-size:18px">${f.icon} ${f.gameTitle}</div>
-  <div class="muted" style="margin-bottom:12px">코토다마가 모노패드 아카이브에 저장되었습니다.</div>
+  <div class="muted" style="margin-bottom:12px">해당 시퀀스의 코토다마가 아카이브에 기록되었습니다.</div>
   <button class="bigbtn" onclick="archive()">VIEW KOTODAMA</button>
   <button onclick="selectGames()">NEXT SHOW</button>
  </div>`;
