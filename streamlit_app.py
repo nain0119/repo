@@ -1,5 +1,32 @@
+import base64
+import json
+import mimetypes
+from pathlib import Path
+
 import streamlit as st
 import streamlit.components.v1 as components
+
+# =========================================
+# 유우키 이미지를 코드에 고정으로 넣으려면 아래에 파일 경로 또는 URL을 입력하세요.
+# 예: PORTRAIT_IMAGE = "yuuki.png"  또는  "https://..."
+# 비워 두면 화면에서 직접 클릭해 이미지를 업로드할 수 있습니다.
+# =========================================
+PORTRAIT_IMAGE = ""
+
+
+def get_portrait_src(src: str) -> str:
+    src = (src or "").strip()
+    if not src:
+        return ""
+    if src.startswith(("http://", "https://", "data:")):
+        return src
+    p = Path(src)
+    if p.is_file():
+        mime = mimetypes.guess_type(str(p))[0] or "image/png"
+        b64 = base64.b64encode(p.read_bytes()).decode("ascii")
+        return f"data:{mime};base64,{b64}"
+    return ""
+
 
 st.set_page_config(
     page_title="YUUKI // e-HANDBOOK",
@@ -15,7 +42,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-game_html = r"""
+game_html_template = r"""
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -125,6 +152,12 @@ button:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
  box-shadow:4px 4px 0 var(--pink);
 }
 
+.mini-btn{
+ padding:6px 10px;
+ font-size:11px;
+ letter-spacing:0.5px;
+}
+
 .panel{
  background:var(--panel);
  border:1px solid #322d3f;
@@ -205,22 +238,43 @@ h1{
  display:flex;
  flex-direction:column;
  align-items:center;
- gap:12px;
+ gap:10px;
 }
 .eh-portrait{
  width:100%;
  max-width:220px;
- background:#120f1a;
+ height:235px;
+ background:
+  radial-gradient(circle at 50% 45%, rgba(255,0,122,0.16), transparent 70%),
+  #120f1a;
  border:2px solid var(--cyan);
- padding:8px;
  position:relative;
+ overflow:hidden;
+ cursor:pointer;
+ transition:.18s;
  clip-path:polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
  box-shadow:0 0 18px rgba(0,240,255,0.12);
+ display:flex;align-items:center;justify-content:center;
+}
+.eh-portrait:hover{
+ border-color:var(--pink);
+ box-shadow:0 0 20px rgba(255,0,122,0.3);
+}
+.eh-portrait img{
+ width:100%;height:100%;object-fit:cover;object-position:top center;display:block;
+}
+.eh-portrait-empty{
+ text-align:center;padding:16px;
+ border:1.5px dashed #4d4563;width:86%;height:84%;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
 }
 .eh-portrait-tag{
- position:absolute;top:8px;left:8px;
+ position:absolute;top:8px;left:8px;z-index:2;
  background:var(--pink);color:#09090c;
  font-size:10px;font-weight:900;padding:2px 7px;letter-spacing:1px;
+}
+.eh-img-controls{
+ display:flex;gap:6px;width:100%;max-width:220px;justify-content:center;
 }
 
 .eh-shards-box{
@@ -284,11 +338,11 @@ h1{
  font-size:11px;
  font-weight:900;
  letter-spacing:1.2px;
- padding:11px 14px;
+ padding:13px 14px;
  border-right:2px solid var(--pink);
 }
 .eh-val{
- padding:10px 16px;
+ padding:12px 16px;
  font-size:14.5px;
  font-weight:700;
 }
@@ -491,7 +545,7 @@ const FRAGMENTS=[
   title:"모성적 결여의 무의식적 고착",
   gameTitle:"투시의 기적 : 타로 페어",
   tag:"ACT 04 // TAROT PAIRS",
-  desc:"빈곤과 알코올 의존증에 잠식된 모친의 폭력 아래서도, 유년기의 주체는 모성적 애정의 획득을 포기하지 못하였다. 기숙사 및 자취 생활로 모친과 물리적으로 분리된 현재까지도, 여성 전반을 향한 무의식적 갈구는 결핍된 원형(原型)을 대리 충족하려는 기제로 잔존한다.",
+  desc:"빈곤과 알코올 의존증에 잠식된 모친의 폭력 아래서도, 유년기의 주체는 모성적 애정의 획득을 포기하지 못하였다. 물리적으로 분리된 현재까지도, 여성 전반을 향한 무의식적 갈구는 결핍된 원형(原型)을 대리 충족하려는 기제로 잔존한다.",
   short:"초반 투시 후 같은 마법 타로 카드 6쌍 찾기",
   guide:"초반 1.5초간 공개되는 카드의 배치를 기억하여 동일한 문양 6쌍을 맞추십시오.",
   icon:"🔮"
@@ -518,6 +572,8 @@ const FRAGMENTS=[
 
 const TOTAL = FRAGMENTS.length; // 6
 const SAVE_KEY = "memory_fragments_save_v1";
+const IMAGE_KEY = "yuuki_portrait_v1";
+const DEFAULT_PORTRAIT = __DEFAULT_PORTRAIT__;
 
 function loadSave(){
  try{
@@ -533,6 +589,68 @@ function loadSave(){
 
 let unlocked=loadSave();
 let current=0;
+
+// =========================================
+// 포트레이트 이미지 업로드 / 불러오기
+// =========================================
+function getPortraitSrc(){
+ try{
+  const custom=localStorage.getItem(IMAGE_KEY);
+  if(custom)return custom;
+ }catch(e){}
+ return DEFAULT_PORTRAIT || "";
+}
+
+function hasCustomPortrait(){
+ try{
+  return !!localStorage.getItem(IMAGE_KEY);
+ }catch(e){
+  return false;
+ }
+}
+
+function triggerPortraitUpload(){
+ const inp=document.getElementById("portrait-input");
+ if(inp)inp.click();
+}
+
+function handlePortraitChange(e){
+ const file=e.target.files && e.target.files[0];
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=ev=>{
+  const img=new Image();
+  img.onload=()=>{
+   const maxSide=520;
+   let w=img.width, h=img.height;
+   if(w>maxSide||h>maxSide){
+    const ratio=Math.min(maxSide/w, maxSide/h);
+    w=Math.round(w*ratio);
+    h=Math.round(h*ratio);
+   }
+   const cv=document.createElement("canvas");
+   cv.width=w; cv.height=h;
+   const ctx=cv.getContext("2d");
+   ctx.drawImage(img,0,0,w,h);
+   const dataUrl=cv.toDataURL("image/webp", 0.92);
+   try{
+    localStorage.setItem(IMAGE_KEY, dataUrl);
+   }catch(err){
+    alert("이미지 용량이 커서 브라우저 저장에 실패했습니다.");
+    return;
+   }
+   home();
+  };
+  img.src=ev.target.result;
+ };
+ reader.readAsDataURL(file);
+}
+
+function removePortrait(e){
+ if(e)e.stopPropagation();
+ try{localStorage.removeItem(IMAGE_KEY);}catch(err){}
+ home();
+}
 
 // =========================================
 // CLEANUP MANAGER
@@ -578,64 +696,6 @@ function unlock(i){
  }
 }
 
-// 유우키 전자학생수첩용 SVG 포트레이트
-const YUUKI_PORTRAIT_SVG = `
-<svg viewBox="0 0 180 190" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;background:#161121">
- <defs>
-  <radialGradient id="spot" cx="50%" cy="45%" r="60%">
-   <stop offset="0%" stop-color="rgba(255,0,122,0.32)"/>
-   <stop offset="100%" stop-color="#0e0c14"/>
-  </radialGradient>
-  <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse">
-   <circle cx="2" cy="2" r="1" fill="rgba(0,240,255,0.16)"/>
-  </pattern>
- </defs>
- <rect width="180" height="190" fill="url(#spot)"/>
- <rect width="180" height="190" fill="url(#dots)"/>
-
- <!-- 장식 트럼프 문양 -->
- <text x="150" y="34" fill="#ff007a" font-size="18" font-family="serif" opacity="0.5">♠</text>
- <text x="16" y="168" fill="#00f0ff" font-size="16" font-family="serif" opacity="0.45">♦</text>
-
- <!-- 연미복 어깨 & 망토 -->
- <path d="M 24 190 L 42 146 Q 90 132 138 146 L 156 190 Z" fill="#13111c" stroke="#534a6b" stroke-width="2"/>
- <path d="M 38 148 Q 28 170 24 190 L 48 190 Z" fill="#8f0046"/>
- <path d="M 142 148 Q 152 170 156 190 L 132 190 Z" fill="#8f0046"/>
-
- <!-- 흰 셔츠 & 핑크 나비넥타이 -->
- <polygon points="71,142 109,142 90,180" fill="#f5f5f7"/>
- <polygon points="75,146 90,152 75,158" fill="#ff007a"/>
- <polygon points="105,146 90,152 105,158" fill="#ff007a"/>
- <circle cx="90" cy="152" r="3" fill="#ffe600"/>
-
- <!-- 목 & 얼굴 -->
- <rect x="81" y="122" width="18" height="22" fill="#f2ddd4"/>
- <path d="M 64 78 L 64 106 Q 66 127 90 132 Q 114 127 116 106 L 116 78 Z" fill="#f7e7e0" stroke="#2d2638" stroke-width="1.5"/>
-
- <!-- 앞머리 & 옆머리 -->
- <path d="M 59 86 Q 60 66 90 64 Q 120 66 121 86 L 117 104 Q 113 84 105 80 L 101 94 L 93 78 L 84 95 L 78 79 Q 68 85 63 104 Z" fill="#1c1926" stroke="#3f3952" stroke-width="1"/>
-
- <!-- 눈 & 모노클 -->
- <ellipse cx="77" cy="99" rx="4.5" ry="2.8" fill="#181520"/>
- <ellipse cx="103" cy="99" rx="4.5" ry="2.8" fill="#181520"/>
- <circle cx="77" cy="99" r="1.4" fill="#00f0ff"/>
- <circle cx="103" cy="99" r="1.4" fill="#00f0ff"/>
- <circle cx="103" cy="99" r="9.5" fill="rgba(0,240,255,0.12)" stroke="#ffe600" stroke-width="1.6"/>
- <path d="M 112 102 Q 117 120 112 142" fill="none" stroke="#ffe600" stroke-width="1.1" stroke-dasharray="2,2"/>
-
- <!-- 여유로운 입매 -->
- <path d="M 83 117 Q 91 120 98 115" fill="none" stroke="#855a60" stroke-width="1.8" stroke-linecap="round"/>
-
- <!-- 실크햇 (살짝 기울어진 탑햇) -->
- <g transform="rotate(-5 90 58)">
-  <rect x="57" y="14" width="66" height="50" rx="2" fill="#111018" stroke="#00f0ff" stroke-width="1.8"/>
-  <rect x="57" y="51" width="66" height="11" fill="#ff007a"/>
-  <text x="90" y="60" text-anchor="middle" fill="#ffe600" font-size="11" font-weight="bold">✦</text>
-  <ellipse cx="90" cy="65" rx="50" ry="8.5" fill="#191624" stroke="#ff007a" stroke-width="1.8"/>
- </g>
-</svg>
-`;
-
 // =========================================
 // HOME (전자학생수첩 통신부 인터페이스)
 // =========================================
@@ -644,6 +704,8 @@ function home(){
  cleanupGame();
  updateHeaderCounter();
  const allClear = unlocked.length === TOTAL;
+ const portraitSrc = getPortraitSrc();
+ const isCustomImg = hasCustomPortrait();
 
  const shardsHtml = FRAGMENTS.map((_, i) => `
   <div class="eh-shard ${unlocked.includes(i) ? 'active' : ''}" title="KOTODAMA 0${i+1}">◆</div>
@@ -679,10 +741,23 @@ function home(){
 
   <div class="eh-body">
    <div class="eh-left">
-    <div class="eh-portrait">
+    <div class="eh-portrait" onclick="triggerPortraitUpload()" title="클릭하여 이미지 변경">
      <span class="eh-portrait-tag">FILE NO.01</span>
-     ${YUUKI_PORTRAIT_SVG}
+     ${portraitSrc
+      ? `<img src="${portraitSrc}" alt="유우키 포트레이트">`
+      : `<div class="eh-portrait-empty">
+          <div class="pink" style="font-size:28px">🎩</div>
+          <div class="cyan" style="font-size:11px;font-weight:900;letter-spacing:1.5px">NO IMAGE</div>
+          <div class="muted" style="font-size:11px;line-height:1.4">클릭하여<br>이미지 업로드</div>
+         </div>`
+     }
     </div>
+    <input type="file" id="portrait-input" accept="image/*" style="display:none" onchange="handlePortraitChange(event)">
+    <div class="eh-img-controls">
+     <button class="mini-btn" onclick="triggerPortraitUpload()">UPLOAD IMAGE</button>
+     ${isCustomImg ? `<button class="mini-btn" style="border-color:#ff004c;color:#ff85a8" onclick="removePortrait(event)">RESET IMG</button>` : ""}
+    </div>
+
     <div class="eh-shards-box">
      <div class="eh-shards-lbl">KOTODAMA SHARDS (${unlocked.length} / ${TOTAL})</div>
      <div class="eh-shards">${shardsHtml}</div>
@@ -708,10 +783,6 @@ function home(){
       <div class="eh-row">
        <div class="eh-lbl">싫어하는 것 / DISLIKES</div>
        <div class="eh-val">남자</div>
-      </div>
-      <div class="eh-row">
-       <div class="eh-lbl">거주 형태 / RESIDENCE</div>
-       <div class="eh-val muted" style="color:#d6d0e4">기숙사 / 단독 거주</div>
       </div>
       <div class="eh-row">
        <div class="eh-lbl">통신부 기록 / STATUS</div>
@@ -1515,7 +1586,7 @@ function tarotGame(){
 }
 
 // =========================================
-// ACT 05 // 빛의 굴절 : 수정구 프리즘 (파티클 이펙트 포함)
+// ACT 05 // 빛의 굴절 : 수정구 프리즘
 // =========================================
 
 function prismGame(){
@@ -2047,5 +2118,10 @@ home();
 </body>
 </html>
 """
+
+game_html = game_html_template.replace(
+    "__DEFAULT_PORTRAIT__",
+    json.dumps(get_portrait_src(PORTRAIT_IMAGE))
+)
 
 components.html(game_html, height=1450, scrolling=True)
