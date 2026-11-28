@@ -2,7 +2,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 st.set_page_config(
-    page_title="YUUKI // KOTODAMA ARCHIVE",
+    page_title="YUUKI // e-HANDBOOK",
     page_icon="🎩",
     layout="wide"
 )
@@ -159,31 +159,145 @@ h1{
 }
 .badge.cyan-bg{background:var(--cyan)}
 
-/* Monopad Profile Table */
-.profile-grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
- gap:8px;
- margin:14px 0 18px;
+/* =========================================
+   전자학생수첩 통신부 (e-HANDBOOK REPORT CARD)
+========================================= */
+.eh-shell{
+ background:linear-gradient(160deg,#1a1822,#0d0c12);
+ border:3px solid #4b445e;
+ border-radius:12px;
+ overflow:hidden;
+ margin:16px 0;
+ box-shadow:0 14px 36px rgba(0,0,0,0.6), inset 0 0 24px rgba(0,240,255,0.06);
 }
-.prof-item{
- background:#1b1824;
- border:1px solid #352f44;
- border-left:3px solid var(--cyan);
- padding:10px 14px;
+.eh-topbar{
+ background:linear-gradient(90deg,#241f30,#171420);
+ border-bottom:3px solid var(--pink);
+ padding:10px 18px;
  display:flex;
- flex-direction:column;
- gap:3px;
-}
-.prof-k{
- font-size:10px;
+ justify-content:space-between;
+ align-items:center;
+ font-size:11px;
  font-weight:900;
  letter-spacing:2px;
- color:#857f96;
 }
-.prof-v{
- font-size:15px;
+.eh-topbar-left{display:flex;align-items:center;gap:10px;color:var(--cyan)}
+.eh-topbar-right{display:flex;align-items:center;gap:12px;color:#b8b2c6}
+.eh-battery{
+ display:inline-flex;align-items:center;gap:2px;
+ border:1.5px solid #8c85a0;padding:2px 3px;border-radius:2px;
+}
+.eh-bat-cell{width:5px;height:8px;background:var(--cyan)}
+
+.eh-body{
+ display:grid;
+ grid-template-columns:230px 1fr;
+ gap:24px;
+ padding:22px;
+ background:
+  repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 4px);
+}
+@media(max-width:740px){
+ .eh-body{grid-template-columns:1fr}
+}
+
+.eh-left{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:12px;
+}
+.eh-portrait{
+ width:100%;
+ max-width:220px;
+ background:#120f1a;
+ border:2px solid var(--cyan);
+ padding:8px;
+ position:relative;
+ clip-path:polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+ box-shadow:0 0 18px rgba(0,240,255,0.12);
+}
+.eh-portrait-tag{
+ position:absolute;top:8px;left:8px;
+ background:var(--pink);color:#09090c;
+ font-size:10px;font-weight:900;padding:2px 7px;letter-spacing:1px;
+}
+
+.eh-shards-box{
+ width:100%;max-width:220px;
+ background:#171420;
+ border:1px solid #39324a;
+ padding:10px 12px;
+ text-align:center;
+}
+.eh-shards-lbl{
+ font-size:10px;font-weight:900;letter-spacing:2px;color:#8d879e;margin-bottom:6px;
+}
+.eh-shards{
+ display:flex;justify-content:center;gap:8px;
+}
+.eh-shard{
+ font-size:20px;
+ color:#352f45;
+ transition:.25s;
+ user-select:none;
+}
+.eh-shard.active{
+ color:var(--cyan);
+ text-shadow:0 0 10px var(--cyan), 0 0 18px var(--pink);
+ transform:scale(1.12);
+}
+
+.eh-right{display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.eh-nameplate{
+ background:linear-gradient(90deg, rgba(255,0,122,0.25), rgba(255,0,122,0.04));
+ border-left:6px solid var(--pink);
+ padding:12px 16px;
+ clip-path:polygon(0 0, 100% 0, calc(100% - 16px) 100%, 0 100%);
+ display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;
+}
+.eh-name-main{
+ font-family:'Black Han Sans','Noto Sans KR',sans-serif;
+ font-size:30px;letter-spacing:2px;line-height:1;
+}
+.eh-name-sub{
+ font-size:12px;font-weight:900;letter-spacing:2px;color:var(--cyan);
+}
+
+.eh-table{
+ border-top:2px solid #3b344d;
+ border-bottom:2px solid #3b344d;
+}
+.eh-row{
+ display:grid;
+ grid-template-columns:165px 1fr;
+ border-bottom:1px solid #282336;
+ align-items:center;
+}
+.eh-row:last-child{border-bottom:none}
+@media(max-width:520px){
+ .eh-row{grid-template-columns:125px 1fr}
+}
+.eh-lbl{
+ background:#201b2c;
+ color:#b9b2ca;
+ font-size:11px;
  font-weight:900;
+ letter-spacing:1.2px;
+ padding:11px 14px;
+ border-right:2px solid var(--pink);
+}
+.eh-val{
+ padding:10px 16px;
+ font-size:14.5px;
+ font-weight:700;
+}
+
+.eh-actions{
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+}
+.eh-note{
+ font-size:12px;color:#8c869c;line-height:1.5;
 }
 
 .grid{
@@ -324,19 +438,19 @@ footer{
 <div id="app">
 <header>
  <div class="top-meta">
-  <span><span class="rec-dot"></span>MONOPAD // SUBJECT : YUUKI</span>
+  <span><span class="rec-dot"></span>e-HANDBOOK // SUBJECT : YUUKI</span>
   <span id="header-progress">KOTODAMA : 0 / 6</span>
  </div>
  <div class="logo">YUUKI'S <span class="pink">KOTODAMA</span></div>
  <div class="sub">ULTIMATE MAGICIAN // RECORD ARCHIVE SYSTEM</div>
  <nav>
-  <button onclick="home()">MONOPAD HOME</button>
+  <button onclick="home()">REPORT CARD</button>
   <button onclick="selectGames()">MAGIC SHOW SELECT</button>
   <button onclick="archive()">KOTODAMA ARCHIVE</button>
  </nav>
 </header>
 <div id="screen"></div>
-<footer>HOPE'S PEAK // SUBJECT : YUUKI // ARCHIVE NO. 01-06</footer>
+<footer>HOPE'S PEAK // e-HANDBOOK SYSTEM // ARCHIVE NO. 01-06</footer>
 </div>
 <div class="hazard-bar"></div>
 
@@ -464,14 +578,76 @@ function unlock(i){
  }
 }
 
+// 유우키 전자학생수첩용 SVG 포트레이트
+const YUUKI_PORTRAIT_SVG = `
+<svg viewBox="0 0 180 190" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;background:#161121">
+ <defs>
+  <radialGradient id="spot" cx="50%" cy="45%" r="60%">
+   <stop offset="0%" stop-color="rgba(255,0,122,0.32)"/>
+   <stop offset="100%" stop-color="#0e0c14"/>
+  </radialGradient>
+  <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse">
+   <circle cx="2" cy="2" r="1" fill="rgba(0,240,255,0.16)"/>
+  </pattern>
+ </defs>
+ <rect width="180" height="190" fill="url(#spot)"/>
+ <rect width="180" height="190" fill="url(#dots)"/>
+
+ <!-- 장식 트럼프 문양 -->
+ <text x="150" y="34" fill="#ff007a" font-size="18" font-family="serif" opacity="0.5">♠</text>
+ <text x="16" y="168" fill="#00f0ff" font-size="16" font-family="serif" opacity="0.45">♦</text>
+
+ <!-- 연미복 어깨 & 망토 -->
+ <path d="M 24 190 L 42 146 Q 90 132 138 146 L 156 190 Z" fill="#13111c" stroke="#534a6b" stroke-width="2"/>
+ <path d="M 38 148 Q 28 170 24 190 L 48 190 Z" fill="#8f0046"/>
+ <path d="M 142 148 Q 152 170 156 190 L 132 190 Z" fill="#8f0046"/>
+
+ <!-- 흰 셔츠 & 핑크 나비넥타이 -->
+ <polygon points="71,142 109,142 90,180" fill="#f5f5f7"/>
+ <polygon points="75,146 90,152 75,158" fill="#ff007a"/>
+ <polygon points="105,146 90,152 105,158" fill="#ff007a"/>
+ <circle cx="90" cy="152" r="3" fill="#ffe600"/>
+
+ <!-- 목 & 얼굴 -->
+ <rect x="81" y="122" width="18" height="22" fill="#f2ddd4"/>
+ <path d="M 64 78 L 64 106 Q 66 127 90 132 Q 114 127 116 106 L 116 78 Z" fill="#f7e7e0" stroke="#2d2638" stroke-width="1.5"/>
+
+ <!-- 앞머리 & 옆머리 -->
+ <path d="M 59 86 Q 60 66 90 64 Q 120 66 121 86 L 117 104 Q 113 84 105 80 L 101 94 L 93 78 L 84 95 L 78 79 Q 68 85 63 104 Z" fill="#1c1926" stroke="#3f3952" stroke-width="1"/>
+
+ <!-- 눈 & 모노클 -->
+ <ellipse cx="77" cy="99" rx="4.5" ry="2.8" fill="#181520"/>
+ <ellipse cx="103" cy="99" rx="4.5" ry="2.8" fill="#181520"/>
+ <circle cx="77" cy="99" r="1.4" fill="#00f0ff"/>
+ <circle cx="103" cy="99" r="1.4" fill="#00f0ff"/>
+ <circle cx="103" cy="99" r="9.5" fill="rgba(0,240,255,0.12)" stroke="#ffe600" stroke-width="1.6"/>
+ <path d="M 112 102 Q 117 120 112 142" fill="none" stroke="#ffe600" stroke-width="1.1" stroke-dasharray="2,2"/>
+
+ <!-- 여유로운 입매 -->
+ <path d="M 83 117 Q 91 120 98 115" fill="none" stroke="#855a60" stroke-width="1.8" stroke-linecap="round"/>
+
+ <!-- 실크햇 (살짝 기울어진 탑햇) -->
+ <g transform="rotate(-5 90 58)">
+  <rect x="57" y="14" width="66" height="50" rx="2" fill="#111018" stroke="#00f0ff" stroke-width="1.8"/>
+  <rect x="57" y="51" width="66" height="11" fill="#ff007a"/>
+  <text x="90" y="60" text-anchor="middle" fill="#ffe600" font-size="11" font-weight="bold">✦</text>
+  <ellipse cx="90" cy="65" rx="50" ry="8.5" fill="#191624" stroke="#ff007a" stroke-width="1.8"/>
+ </g>
+</svg>
+`;
+
 // =========================================
-// HOME
+// HOME (전자학생수첩 통신부 인터페이스)
 // =========================================
 
 function home(){
  cleanupGame();
  updateHeaderCounter();
  const allClear = unlocked.length === TOTAL;
+
+ const shardsHtml = FRAGMENTS.map((_, i) => `
+  <div class="eh-shard ${unlocked.includes(i) ? 'active' : ''}" title="KOTODAMA 0${i+1}">◆</div>
+ `).join("");
 
  document.getElementById("screen").innerHTML=`
  ${allClear ? `
@@ -485,27 +661,81 @@ function home(){
   </p>
  </div>` : ""}
 
- <div class="panel">
-  <div class="badge">MONOPAD // SUBJECT PROFILE</div>
-  <h1>초고교급 마술사 유우키 : <span class="pink">코토다마</span></h1>
-  <div class="profile-grid">
-   <div class="prof-item"><span class="prof-k">NAME</span><span class="prof-v">유우키 (YUUKI)</span></div>
-   <div class="prof-item"><span class="prof-k">ULTIMATE</span><span class="prof-v pink">초고교급 마술사</span></div>
-   <div class="prof-item"><span class="prof-k">LIKES</span><span class="prof-v cyan">여자</span></div>
-   <div class="prof-item"><span class="prof-k">DISLIKES</span><span class="prof-v muted">남자</span></div>
+ <div class="eh-shell">
+  <div class="eh-topbar">
+   <div class="eh-topbar-left">
+    <span class="rec-dot"></span>
+    <span>e-HANDBOOK // 통신부 (REPORT CARD)</span>
+   </div>
+   <div class="eh-topbar-right">
+    <span>SIGNAL ▂▄▆█</span>
+    <span class="eh-battery">
+     <span class="eh-bat-cell"></span>
+     <span class="eh-bat-cell"></span>
+     <span class="eh-bat-cell"></span>
+    </span>
+   </div>
   </div>
-  <p class="muted">
-   과잉된 쇼맨십과 선택적 무관심으로 구축된 피상적 페르소나의 해체 기록.<br>
-   여섯 개의 시퀀스를 통과하여 은폐된 기억의 단편(<span class="cyan">KOTODAMA</span>)을 추출·복구하십시오.
-  </p>
-  <p class="yellow" style="font-weight:900">ARCHIVE PROGRESS : ${unlocked.length} / ${TOTAL}</p>
-  <button class="bigbtn" onclick="selectGames()">MAGIC SHOW START</button>
-  <button onclick="archive()">KOTODAMA ARCHIVE</button>
+
+  <div class="eh-body">
+   <div class="eh-left">
+    <div class="eh-portrait">
+     <span class="eh-portrait-tag">FILE NO.01</span>
+     ${YUUKI_PORTRAIT_SVG}
+    </div>
+    <div class="eh-shards-box">
+     <div class="eh-shards-lbl">KOTODAMA SHARDS (${unlocked.length} / ${TOTAL})</div>
+     <div class="eh-shards">${shardsHtml}</div>
+    </div>
+   </div>
+
+   <div class="eh-right">
+    <div>
+     <div class="eh-nameplate">
+      <span class="eh-name-main">유우키 <span class="pink" style="font-size:20px">YUUKI</span></span>
+      <span class="eh-name-sub">초고교급 마술사</span>
+     </div>
+
+     <div class="eh-table">
+      <div class="eh-row">
+       <div class="eh-lbl">재능 / TALENT</div>
+       <div class="eh-val pink">초고교급 마술사</div>
+      </div>
+      <div class="eh-row">
+       <div class="eh-lbl">좋아하는 것 / LIKES</div>
+       <div class="eh-val cyan">여자</div>
+      </div>
+      <div class="eh-row">
+       <div class="eh-lbl">싫어하는 것 / DISLIKES</div>
+       <div class="eh-val">남자</div>
+      </div>
+      <div class="eh-row">
+       <div class="eh-lbl">거주 형태 / RESIDENCE</div>
+       <div class="eh-val muted" style="color:#d6d0e4">기숙사 / 단독 거주</div>
+      </div>
+      <div class="eh-row">
+       <div class="eh-lbl">통신부 기록 / STATUS</div>
+       <div class="eh-val yellow">${unlocked.length} / ${TOTAL} RESTORED</div>
+      </div>
+     </div>
+    </div>
+
+    <div class="eh-actions">
+     <div class="eh-note">
+      여섯 개의 시퀀스를 통과하여 통신부에 은폐된 코토다마 기록을 추출하십시오.
+     </div>
+     <div>
+      <button class="bigbtn" onclick="selectGames()">MAGIC SHOW START</button>
+      <button onclick="archive()">KOTODAMA ARCHIVE</button>
+     </div>
+    </div>
+   </div>
+  </div>
  </div>
 
  <div class="panel">
   <div class="badge cyan-bg">EVIDENCE // KOTODAMA</div>
-  <h2>COLLECTED KOTODAMA</h2>
+  <h2>REPORT CARD SUMMARY</h2>
   <div class="fragments">${FRAGMENTS.map((f,i)=>`
    <div class="fragment ${unlocked.includes(i)?'unlocked':''}">
     <div class="frag-icon ${unlocked.includes(i)?'pink':'muted'}">${unlocked.includes(i)?f.icon:"？"}</div>
@@ -526,7 +756,7 @@ function selectGames(){
  <div class="panel">
   <div class="badge">SEQUENCE SELECTION</div>
   <h1>SHOW SELECT</h1>
-  <p class="muted">각 시퀀스를 완료할 때마다 대응하는 코토다마 데이터가 아카이브에 동기화됩니다.</p>
+  <p class="muted">각 시퀀스를 완료할 때마다 대응하는 코토다마 데이터가 전자학생수첩 통신부에 동기화됩니다.</p>
   <div class="grid">${FRAGMENTS.map((f,i)=>`
    <div class="gamecard" onclick="startGame(${i})">
     ${unlocked.includes(i)?'<span class="restored-tag">CLEAR!</span>':''}
@@ -549,7 +779,7 @@ function archive(){
   <div class="badge cyan-bg">EVIDENCE FILE</div>
   <h1>YUUKI'S KOTODAMA ARCHIVE</h1>
   <div class="pink" style="font-weight:900">COLLECTED KOTODAMA : ${unlocked.length} / ${TOTAL}</div>
-  <p class="muted">추출된 코토다마 데이터는 단말기(브라우저)의 로컬 저장소에 영구 보존됩니다.</p>
+  <p class="muted">추출된 코토다마 데이터는 전자학생수첩(브라우저)의 로컬 저장소에 영구 보존됩니다.</p>
  </div>
  <div class="fragments">${FRAGMENTS.map((f,i)=>`
   <div class="fragment ${unlocked.includes(i)?'unlocked':''}">
@@ -561,7 +791,7 @@ function archive(){
  </div>
  <br>
  <button class="bigbtn" onclick="selectGames()">SHOW SELECT</button>
- <button onclick="home()">MONOPAD HOME</button>
+ <button onclick="home()">REPORT CARD</button>
  <button onclick="resetSave()" style="background:#901634;border-color:#ff004c;color:#fff">DATA RESET</button>`;
 }
 
@@ -600,7 +830,7 @@ function win(){
  <div class="result-banner">
   <div class="ronpa-title">✦ 論破! STAGE CLEAR ✦</div>
   <div class="cyan" style="font-weight:900;margin:8px 0;font-size:18px">${f.icon} ${f.gameTitle}</div>
-  <div class="muted" style="margin-bottom:12px">해당 시퀀스의 코토다마가 아카이브에 기록되었습니다.</div>
+  <div class="muted" style="margin-bottom:12px">해당 시퀀스의 코토다마가 전자학생수첩에 기록되었습니다.</div>
   <button class="bigbtn" onclick="archive()">VIEW KOTODAMA</button>
   <button onclick="selectGames()">NEXT SHOW</button>
  </div>`;
@@ -1285,7 +1515,7 @@ function tarotGame(){
 }
 
 // =========================================
-// ACT 05 // 빛의 굴절 : 수정구 프리즘 (파티클 이펙트 추가)
+// ACT 05 // 빛의 굴절 : 수정구 프리즘 (파티클 이펙트 포함)
 // =========================================
 
 function prismGame(){
@@ -1818,4 +2048,4 @@ home();
 </html>
 """
 
-components.html(game_html, height=1420, scrolling=True)
+components.html(game_html, height=1450, scrolling=True)
