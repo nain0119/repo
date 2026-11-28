@@ -46,7 +46,6 @@ body{
  overflow-x:hidden;
 }
 
-/* Danganronpa Hazard Stripe */
 .hazard-bar{
  height:10px;
  width:100%;
@@ -161,11 +160,10 @@ h1{
  transform:skewX(-12deg);
 }
 .badge.cyan-bg{background:var(--cyan)}
-.badge.yellow-bg{background:var(--yellow)}
 
 .grid{
  display:grid;
- grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
  gap:14px;
 }
 .gamecard{
@@ -268,7 +266,7 @@ canvas{
 
 .fragments{
  display:grid;
- grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
  gap:12px;
 }
 .fragment{
@@ -304,8 +302,8 @@ footer{
 <div id="app">
 <header>
  <div class="top-meta">
-  <span><span class="rec-dot"></span>MONOPAD OS // VER 2.7</span>
-  <span id="header-progress">KOTODAMA : 0 / 7</span>
+  <span><span class="rec-dot"></span>MONOPAD OS // VER 2.6</span>
+  <span id="header-progress">KOTODAMA : 0 / 6</span>
  </div>
  <div class="logo">MEMORY <span class="pink">FRAGMENTS</span></div>
  <div class="sub">ULTIMATE RECOLLECTION // TRUTH ARCHIVE SYSTEM</div>
@@ -316,13 +314,13 @@ footer{
  </nav>
 </header>
 <div id="screen"></div>
-<footer>HOPE'S PEAK ARCHIVE // RECORD NO. 01 ~ 07 // NO MORE DESPAIR</footer>
+<footer>MEMORY FRAGMENTS // RECORD NO. 06 // NO MORE DESPAIR</footer>
 </div>
 <div class="hazard-bar"></div>
 
 <script>
 // =========================================
-// MEMORY FRAGMENTS DATA (01 ~ 07)
+// MEMORY FRAGMENTS DATA (총 6개 : 01 ~ 06)
 // =========================================
 
 const FRAGMENTS=[
@@ -351,16 +349,8 @@ const FRAGMENTS=[
   icon:"▣"
  },
  {
-  title:"파편 수집",
-  tag:"RECORD 04 // CATCH",
-  desc:"무너지는 학원 속에서 흩어진 희망의 파편을 하나도 놓치지 말고 받아내라.",
-  short:"파편 받아내기",
-  guide:"떨어지는 기억의 파편을 20개 수집하세요.",
-  icon:"✦"
- },
- {
   title:"잃어버린 짝",
-  tag:"RECORD 05 // MEMORY",
+  tag:"RECORD 04 // MEMORY",
   desc:"거짓 속에 감춰진 진실의 페어. 같은 문양의 기억이 두 개씩 존재한다.",
   short:"카드 짝맞추기",
   guide:"뒤집힌 카드 중 같은 문양 6쌍을 모두 찾으세요.",
@@ -368,7 +358,7 @@ const FRAGMENTS=[
  },
  {
   title:"오류 정정",
-  tag:"RECORD 06 // PUZZLE",
+  tag:"RECORD 05 // PUZZLE",
   desc:"뒤틀린 아카이브 데이터를 올바른 순서로 복원하여 진실에 도달한다.",
   short:"숫자 정렬하기",
   guide:"숫자 타일을 1부터 15까지 순서대로 정렬하세요.",
@@ -376,7 +366,7 @@ const FRAGMENTS=[
  },
  {
   title:"초고교급 마술사의 비밀",
-  tag:"RECORD 07 // ULTIMATE MAGICIAN",
+  tag:"RECORD 06 // ULTIMATE MAGICIAN",
   desc:"\"트릭 따위가 아니야, 진짜 마법이라고!\" 화려한 실크햇 속에 숨겨진 진실의 토끼를 찾아내라.",
   short:"마술사의 모자 트릭 간파하기",
   guide:"셔플되는 실크햇 사이에서 마법의 토끼(🐇)가 숨은 모자를 4라운드 동안 간파하세요!",
@@ -385,7 +375,7 @@ const FRAGMENTS=[
  }
 ];
 
-const TOTAL = FRAGMENTS.length;
+const TOTAL = FRAGMENTS.length; // 6
 const SAVE_KEY = "memory_fragments_save_v1";
 
 function loadSave(){
@@ -404,7 +394,7 @@ let unlocked=loadSave();
 let current=0;
 
 // =========================================
-// CLEANUP MANAGER (타이머/루프/이벤트 누수 방지)
+// CLEANUP MANAGER
 // =========================================
 let cleanups=[];
 function registerCleanup(fn){cleanups.push(fn);}
@@ -460,14 +450,14 @@ function home(){
  ${allClear ? `
  <div class="complete-box">
   <div class="badge cyan-bg">ALL TRUTH RESTORED</div>
-  <h2 class="cyan" style="margin:6px 0">✦ 모든 기억의 파편(7/7)을 복구했습니다! ✦</h2>
-  <div class="muted">절망의 기록을 넘어, 초고교급 마술사를 포함한 모든 아카이브가 완성되었습니다.</div>
+  <h2 class="cyan" style="margin:6px 0">✦ 모든 기억의 파편(6/6)을 복구했습니다! ✦</h2>
+  <div class="muted">초고교급 마술사의 비밀을 포함한 여섯 개의 아카이브가 모두 완성되었습니다.</div>
  </div>` : ""}
 
  <div class="panel">
   <div class="badge">WELCOME TO MONOPAD</div>
   <h1>기억의 파편 : <span class="pink">재구축</span></h1>
-  <p class="muted">일곱 개의 게임을 돌파하여 사라진 <span class="cyan">말탄환(KOTODAMA)</span>을 수집하세요.</p>
+  <p class="muted">여섯 개의 게임을 돌파하여 사라진 <span class="cyan">말탄환(KOTODAMA)</span>을 수집하세요.</p>
   <p class="yellow" style="font-weight:900">현재 복구된 기록 : ${unlocked.length} / ${TOTAL}</p>
   <button class="bigbtn" onclick="selectGames()">GAME START</button>
   <button onclick="archive()">ARCHIVE</button>
@@ -496,7 +486,7 @@ function selectGames(){
  <div class="panel">
   <div class="badge">TRUTH SELECTION</div>
   <h1>GAME SELECT</h1>
-  <p class="muted">원하는 기록을 선택해 클리어하면 해당 말탄환이 아카이브에 저장됩니다.</p>
+  <p class="muted">각 게임을 클리어하면 기억의 파편(총 6개)이 복구됩니다.</p>
   <div class="grid">${FRAGMENTS.map((f,i)=>`
    <div class="gamecard ${f.special?'special':''}" onclick="startGame(${i})">
     ${unlocked.includes(i)?'<span class="restored-tag">RESTORED</span>':''}
@@ -558,10 +548,9 @@ function startGame(i){
  if(i===0)runner();
  if(i===1)reaction();
  if(i===2)sequence();
- if(i===3)catchGame();
- if(i===4)memory();
- if(i===5)puzzle();
- if(i===6)magicianGame();
+ if(i===3)memory();
+ if(i===4)puzzle();
+ if(i===5)magicianGame();
 }
 
 function win(){
@@ -608,7 +597,6 @@ function runner(){
   if(dead)return;
   ctx.clearRect(0,0,c.width,c.height);
 
-  // grid bg
   ctx.strokeStyle="rgba(255,0,122,0.12)";
   for(let gx=0;gx<c.width;gx+=40){ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,c.height);ctx.stroke();}
 
@@ -619,7 +607,6 @@ function runner(){
   player.y+=player.vy;
   if(player.y>ground){player.y=ground;player.vy=0;}
 
-  // player
   ctx.fillStyle="#00f0ff";
   ctx.fillRect(player.x,player.y,player.w,player.h);
   ctx.fillStyle="#09090c";
@@ -763,71 +750,7 @@ function sequence(){
 }
 
 // =========================================
-// 04 CATCH
-// =========================================
-
-function catchGame(){
- cleanupGame();
- document.getElementById("result").innerHTML="";
- let a=document.getElementById("gamearea");
- a.innerHTML=`<p class="cyan">마우스 / 터치 / 방향키로 20개의 파편을 받아내세요.</p>
- <canvas id="catchc" width="420" height="300"></canvas>
- <p id="catchscore" class="yellow" style="font-weight:900">0 / 20</p>
- <button onclick="catchGame()" class="bigbtn">RESTART</button>`;
-
- let c=document.getElementById("catchc"),ctx=c.getContext("2d");
- let basket={x:175,w:70},items=[],score=0,rafId=0,stopped=false,keys={};
-
- c.onmousemove=e=>{
-  let r=c.getBoundingClientRect();
-  basket.x=(e.clientX-r.left)*(c.width/r.width)-basket.w/2;
- };
- c.ontouchmove=e=>{
-  e.preventDefault();
-  let r=c.getBoundingClientRect();
-  basket.x=(e.touches[0].clientX-r.left)*(c.width/r.width)-basket.w/2;
- };
- function kd(e){keys[e.code]=true;}
- function ku(e){keys[e.code]=false;}
- window.addEventListener("keydown",kd);
- window.addEventListener("keyup",ku);
- registerCleanup(()=>{
-  stopped=true;cancelAnimationFrame(rafId);
-  window.removeEventListener("keydown",kd);
-  window.removeEventListener("keyup",ku);
- });
-
- function tick(){
-  if(stopped)return;
-  if(keys["ArrowLeft"])basket.x-=6;
-  if(keys["ArrowRight"])basket.x+=6;
-  basket.x=Math.max(0,Math.min(c.width-basket.w,basket.x));
-
-  ctx.clearRect(0,0,c.width,c.height);
-  ctx.fillStyle="#00f0ff";
-  ctx.fillRect(basket.x,265,basket.w,14);
-
-  if(Math.random()<0.045)items.push({x:10+Math.random()*(c.width-20),y:0});
-  items.forEach(o=>o.y+=3.2);
-
-  ctx.fillStyle="#ff007a";
-  items.forEach(o=>{
-   ctx.fillRect(o.x-6,o.y-6,12,12);
-   if(o.y>=258&&o.y<=280&&o.x>=basket.x&&o.x<=basket.x+basket.w){
-    score++;o.y=400;
-   }
-  });
-  items=items.filter(o=>o.y<300);
-
-  document.getElementById("catchscore").innerText=score+" / 20";
-  if(score>=20){stopped=true;win();return;}
-  rafId=requestAnimationFrame(tick);
- }
- rafId=requestAnimationFrame(tick);
-}
-
-// =========================================
-// 05 MEMORY
+// 04 MEMORY
 // =========================================
 
 function memory(){
@@ -870,7 +793,7 @@ function memory(){
 }
 
 // =========================================
-// 06 PUZZLE
+// 05 PUZZLE
 // =========================================
 
 function puzzle(){
@@ -916,7 +839,7 @@ function puzzle(){
 }
 
 // =========================================
-// 07 ULTIMATE MAGICIAN : 환상의 실크햇 트릭
+// 06 ULTIMATE MAGICIAN : 환상의 실크햇 트릭
 // =========================================
 
 function magicianGame(){
@@ -936,11 +859,11 @@ function magicianGame(){
  const c=document.getElementById("magc");
  const ctx=c.getContext("2d");
 
- let round=1;          // 1 ~ 4
+ let round=1;
  let lives=3;
  let hats=[];
  let targetId=0;
- let phase="IDLE";     // REVEAL, COVER, SHUFFLE, CHOICE, RESULT, OVER
+ let phase="IDLE";
  let hoverIdx=-1;
  let particles=[];
  let rafId=0;
@@ -957,13 +880,11 @@ function magicianGame(){
   timers.forEach(clearTimeout);
  });
 
- // 배경의 장식용 트럼프 카드
  const bgCards=Array.from({length:10},(_,i)=>({
   x:Math.random()*680,
   y:Math.random()*320,
   suit:["♠","♥","♦","♣"][i%4],
-  spd:0.4+Math.random()*0.6,
-  rot:Math.random()*Math.PI*2
+  spd:0.4+Math.random()*0.6
  }));
 
  function addSparkles(x,y,color,count=18){
@@ -997,12 +918,10 @@ function magicianGame(){
 
   hats = Array.from({length:count}, (_,i)=>({
    id:i,
-   slot:i,
    x:startX + i*spacing,
    y:205,
-   lift:0,        // 모자가 들린 높이 (0~65)
-   targetLift:62,
-   isSelected:false
+   lift:0,
+   targetLift:62
   }));
 
   targetId = Math.floor(Math.random()*count);
@@ -1032,7 +951,6 @@ function magicianGame(){
     return;
    }
 
-   // 서로 다른 두 모자 선택
    let aIdx=Math.floor(Math.random()*hats.length);
    let bIdx=Math.floor(Math.random()*hats.length);
    while(bIdx===aIdx)bIdx=Math.floor(Math.random()*hats.length);
@@ -1089,7 +1007,6 @@ function magicianGame(){
   }else{
    lives--;
    updateHUD();
-   // 진짜 위치도 함께 공개
    const realHat=hats.find(h=>h.id===targetId);
    realHat.targetLift=65;
    addSparkles(chosen.x, chosen.y, "#ff007a", 20);
@@ -1135,7 +1052,6 @@ function magicianGame(){
   const hy=h.y - h.lift;
   const isHover = (phase==="CHOICE" && hoverIdx===index);
 
-  // 바닥 그림자 & 마법진
   ctx.save();
   ctx.strokeStyle = isHover ? "#00f0ff" : "rgba(255,0,122,0.45)";
   ctx.lineWidth = isHover ? 3 : 1.5;
@@ -1144,31 +1060,28 @@ function magicianGame(){
   ctx.stroke();
   ctx.restore();
 
-  // 숨겨진 토끼(또는 빈 공간) 그리기
   if(h.lift > 8){
    if(h.id === targetId){
-    // 진실의 마법 토끼 (🐇 + 빛)
     ctx.save();
     ctx.fillStyle="rgba(0,240,255,0.2)";
     ctx.beginPath();
     ctx.arc(hx, 218, 30, 0, Math.PI*2);
     ctx.fill();
 
-    // 토끼 귀
     ctx.fillStyle="#ffffff";
     ctx.beginPath();ctx.ellipse(hx-10,192,6,16,-0.15,0,Math.PI*2);ctx.fill();
     ctx.beginPath();ctx.ellipse(hx+10,192,6,16,0.15,0,Math.PI*2);ctx.fill();
     ctx.fillStyle="#ff007a";
     ctx.beginPath();ctx.ellipse(hx-10,193,3,10,-0.15,0,Math.PI*2);ctx.fill();
     ctx.beginPath();ctx.ellipse(hx+10,193,3,10,0.15,0,Math.PI*2);ctx.fill();
-    // 토끼 얼굴
+
     ctx.fillStyle="#ffffff";
     ctx.beginPath();ctx.arc(hx,216,18,0,Math.PI*2);ctx.fill();
-    // 눈
+
     ctx.fillStyle="#ff007a";
     ctx.beginPath();ctx.arc(hx-6,214,2.8,0,Math.PI*2);ctx.fill();
     ctx.beginPath();ctx.arc(hx+6,214,2.8,0,Math.PI*2);ctx.fill();
-    // 라벨
+
     ctx.fillStyle="#00f0ff";
     ctx.font="bold 12px sans-serif";
     ctx.textAlign="center";
@@ -1184,9 +1097,7 @@ function magicianGame(){
    }
   }
 
-  // 실크햇 본체
   ctx.save();
-  // 모자 기둥
   const grad=ctx.createLinearGradient(hx-32,hy-60,hx+32,hy+20);
   grad.addColorStop(0,"#2a2438");
   grad.addColorStop(1,"#0d0b12");
@@ -1203,24 +1114,20 @@ function magicianGame(){
   ctx.fill();
   ctx.stroke();
 
-  // 리본 띠
   ctx.fillStyle="#ff007a";
   ctx.fillRect(hx-32, hy+2, 64, 11);
 
-  // 마술사 별 장식
   ctx.fillStyle="#ffe600";
   ctx.font="bold 14px sans-serif";
   ctx.textAlign="center";
   ctx.fillText("✦", hx, hy-22);
 
-  // 모자 챙
   ctx.fillStyle="#181522";
   ctx.beginPath();
   ctx.ellipse(hx, hy+16, 48, 10, 0, 0, Math.PI*2);
   ctx.fill();
   ctx.stroke();
 
-  // 선택 번호 표시
   if(phase==="CHOICE"){
    ctx.fillStyle=isHover?"#00f0ff":"#f5f5f7";
    ctx.font="900 13px sans-serif";
@@ -1233,14 +1140,12 @@ function magicianGame(){
   if(stopped)return;
   ctx.clearRect(0,0,c.width,c.height);
 
-  // 무대 커튼 & 스포트라이트
   const bgGrad=ctx.createRadialGradient(c.width/2,120,30,c.width/2,160,360);
   bgGrad.addColorStop(0,"rgba(255,0,122,0.22)");
   bgGrad.addColorStop(1,"rgba(9,9,12,1)");
   ctx.fillStyle=bgGrad;
   ctx.fillRect(0,0,c.width,c.height);
 
-  // 커튼 장식
   ctx.fillStyle="#3b0822";
   ctx.fillRect(0,0,34,c.height);
   ctx.fillRect(c.width-34,0,34,c.height);
@@ -1248,7 +1153,6 @@ function magicianGame(){
   ctx.fillRect(34,0,3,c.height);
   ctx.fillRect(c.width-37,0,3,c.height);
 
-  // 떠다니는 트럼프 문양
   bgCards.forEach(cd=>{
    cd.y -= cd.spd;
    if(cd.y < -20){cd.y=c.height+20;cd.x=50+Math.random()*(c.width-100);}
@@ -1260,17 +1164,14 @@ function magicianGame(){
    ctx.restore();
   });
 
-  // 무대 바닥
   ctx.fillStyle="#181421";
   ctx.fillRect(37,235,c.width-74,85);
   ctx.strokeStyle="#ff007a";
   ctx.lineWidth=2;
   ctx.beginPath();ctx.moveTo(37,235);ctx.lineTo(c.width-37,235);ctx.stroke();
 
-  // 모자 그리기
   hats.forEach((h,i)=>drawSilkHat(h,i));
 
-  // 파티클
   particles.forEach(p=>{
    p.x+=p.vx; p.y+=p.vy; p.vy+=0.08; p.life-=0.025;
    ctx.save();
@@ -1284,7 +1185,6 @@ function magicianGame(){
   rafId=requestAnimationFrame(render);
  }
 
- // 키보드 1~4로도 모자 선택 가능
  function onMagKey(e){
   if(phase!=="CHOICE")return;
   const num=parseInt(e.key,10);
