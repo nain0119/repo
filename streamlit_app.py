@@ -6,11 +6,7 @@ from pathlib import Path
 import streamlit as st
 import streamlit.components.v1 as components
 
-# =========================================
-# 여기에 app.py와 같은 폴더에 넣은 이미지 파일 이름을 적으세요!
-# 예: PORTRAIT_IMAGE = "yuuki.png"
-# =========================================
-PORTRAIT_IMAGE = ""
+PORTRAIT_IMAGE = "yuuki.png"
 
 BASE_DIR = Path(__file__).resolve().parent
 
