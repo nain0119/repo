@@ -11,13 +11,8 @@ st.set_page_config(
 st.markdown("""
 <style>
 #MainMenu, footer, header {visibility:hidden;}
-.stApp {
-    background:#111114;
-}
-.block-container {
-    padding:0 !important;
-    max-width:100% !important;
-}
+.stApp {background:#111114;}
+.block-container {padding:0 !important;max-width:100% !important;}
 </style>
 """, unsafe_allow_html=True)
 
@@ -70,7 +65,6 @@ h1{font-size:26px}
  cursor:pointer;min-height:150px;
 }
 .gamecard:hover{border:1px solid var(--pink);transform:translateY(-2px)}
-.gamecard.locked{opacity:.65}
 .cardnum{font-size:12px;color:var(--pink);letter-spacing:2px}
 .cardtitle{font-size:19px;font-weight:bold;margin:12px 0}
 .carddesc{font-size:13px;color:#aaa;line-height:1.6}
@@ -132,6 +126,11 @@ footer{color:#666;text-align:center;padding:30px;font-size:11px}
 </div>
 
 <script>
+
+// =========================================
+// MEMORY FRAGMENTS
+// =========================================
+
 const FRAGMENTS=[
  {title:"잔존 기록",desc:"멈추지 않는 발걸음. 그곳에는 아직 기록이 남아 있다.",icon:"▰"},
  {title:"순간 포착",desc:"찰나의 순간을 붙잡는다. 놓친 것은 되돌아오지 않는다.",icon:"◉"},
@@ -141,16 +140,60 @@ const FRAGMENTS=[
  {title:"오류 정정",desc:"잘못된 순서를 바로잡아 원래의 기록을 복구한다.",icon:"⌘"}
 ];
 
-let unlocked=[];
+// =========================================
+// PERMANENT SAVE SYSTEM
+// =========================================
+
+const SAVE_KEY="memory_fragments_save_v1";
+
+function loadSave(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(SAVE_KEY));
+  if(saved&&Array.isArray(saved.unlocked)){
+   return saved.unlocked.filter(x=>Number.isInteger(x)&&x>=0&&x<6);
+  }
+ }catch(e){
+  console.log("Save load failed",e);
+ }
+ return [];
+}
+
+let unlocked=loadSave();
 let current=0;
 let gameActive=false;
+
+function saveData(){
+ try{
+  localStorage.setItem(SAVE_KEY,JSON.stringify({
+   unlocked:unlocked,
+   updatedAt:new Date().toISOString()
+  }));
+ }catch(e){
+  console.log("Save failed",e);
+  alert("저장에 실패했어. 브라우저 저장소 접근이 제한됐을 수 있어.");
+ }
+}
+
+function resetSave(){
+ if(confirm("모든 기억의 파편 기록을 초기화할까?")){
+  unlocked=[];
+  saveData();
+  home();
+ }
+}
 
 function unlock(i){
  if(!unlocked.includes(i)){
   unlocked.push(i);
   unlocked.sort();
+  saveData();
  }
 }
+
+// =========================================
+// HOME
+// =========================================
+
 function home(){
  document.getElementById("screen").innerHTML=`
  <div class="panel">
@@ -171,6 +214,11 @@ function home(){
  </div>`).join("")}</div>
  </div>`;
 }
+
+// =========================================
+// GAME SELECT
+// =========================================
+
 function selectGames(){
  document.getElementById("screen").innerHTML=`
  <h1>GAME SELECT</h1>
@@ -182,11 +230,17 @@ function selectGames(){
  <div class="carddesc">${["장애물 피하기","표적 클릭하기","순서 기억하기","파편 잡기","카드 짝맞추기","숫자 정렬하기"][i]}</div>
  </div>`).join("")}</div>`;
 }
+
+// =========================================
+// ARCHIVE
+// =========================================
+
 function archive(){
  document.getElementById("screen").innerHTML=`
  <div class="panel">
  <h1>ARCHIVE</h1>
  <div class="pink">RESTORED DATA : ${unlocked.length}/6</div>
+ <p class="muted">저장된 기록은 브라우저에 보관됩니다.</p>
  </div>
  <div class="fragments">${FRAGMENTS.map((f,i)=>`
  <div class="fragment ${unlocked.includes(i)?'unlocked':''}">
@@ -195,11 +249,20 @@ function archive(){
  <p class="muted">${unlocked.includes(i)?f.desc:"이 기록은 잠겨 있습니다."}</p>
  ${unlocked.includes(i)?'<div class="yellow">RESTORED</div>':'<div>LOCKED</div>'}
  </div>`).join("")}</div>
- <button onclick="selectGames()">BACK TO GAME SELECT</button>`;
+ <br>
+ <button onclick="selectGames()">GAME SELECT</button>
+ <button onclick="home()">HOME</button>
+ <button onclick="resetSave()" style="background:#aa263e;color:white">DATA RESET</button>`;
 }
+
+// =========================================
+// GAME START
+// =========================================
+
 function startGame(i){
  current=i;
  gameActive=false;
+
  const s=document.getElementById("screen");
  s.innerHTML=`<div class="panel">
  <div class="pink">RECORD 0${i+1}</div>
@@ -210,6 +273,7 @@ function startGame(i){
  <button onclick="selectGames()">GAME SELECT</button>
  <button onclick="archive()">ARCHIVE</button>
  </div>`;
+
  if(i===0)runner();
  if(i===1)reaction();
  if(i===2)sequence();
@@ -217,6 +281,7 @@ function startGame(i){
  if(i===4)memory();
  if(i===5)puzzle();
 }
+
 function win(){
  unlock(current);
  document.getElementById("result").innerHTML=
@@ -227,193 +292,337 @@ function win(){
  gameActive=false;
 }
 
+// =========================================
 // 01 RUNNER
+// =========================================
+
 function runner(){
  const a=document.getElementById("gamearea");
  a.innerHTML=`<p>SPACE / ↑ / 클릭 : 점프</p>
  <canvas id="c" width="700" height="220"></canvas>
  <p id="score">SCORE : 0 / 150</p>
  <button class="bigbtn" onclick="runner()">RESTART</button>`;
+
  const c=document.getElementById("c"),ctx=c.getContext("2d");
  let player={x:60,y:170,w:25,h:30,vy:0};
  let obs=[],score=0,dead=false,ground=170;
+
  function jump(){if(player.y>=ground)player.vy=-10;}
  c.addEventListener("click",jump);
- function key(e){if(e.code==="Space"||e.code==="ArrowUp"){e.preventDefault();jump();}}
+
+ function key(e){
+  if(e.code==="Space"||e.code==="ArrowUp"){
+   e.preventDefault();jump();
+  }
+ }
  window.addEventListener("keydown",key);
+
  function tick(){
   if(dead)return;
+
   ctx.clearRect(0,0,c.width,c.height);
-  ctx.fillStyle="#ff4c91";ctx.fillRect(0,ground+30,c.width,2);
-  player.vy+=0.5;player.y+=player.vy;
-  if(player.y>ground){player.y=ground;player.vy=0;}
-  ctx.fillStyle="#ff4c91";ctx.fillRect(player.x,player.y,player.w,player.h);
-  if(Math.random()<0.025)obs.push({x:700,w:18,h:25+Math.random()*30});
+  ctx.fillStyle="#ff4c91";
+  ctx.fillRect(0,ground+30,c.width,2);
+
+  player.vy+=0.5;
+  player.y+=player.vy;
+
+  if(player.y>ground){
+   player.y=ground;player.vy=0;
+  }
+
+  ctx.fillStyle="#ff4c91";
+  ctx.fillRect(player.x,player.y,player.w,player.h);
+
+  if(Math.random()<0.025)
+   obs.push({x:700,w:18,h:25+Math.random()*30});
+
   obs.forEach(o=>o.x-=5);
   obs=obs.filter(o=>o.x>-30);
+
   ctx.fillStyle="#ffe56b";
+
   obs.forEach(o=>{
    ctx.fillRect(o.x,ground+30-o.h,o.w,o.h);
-   if(player.x+player.w>o.x&&player.x<o.x+o.w&&player.y+player.h>ground+30-o.h){
+
+   if(player.x+player.w>o.x&&player.x<o.x+o.w&&
+      player.y+player.h>ground+30-o.h){
     dead=true;
     document.getElementById("score").innerText="GAME OVER : "+score;
+
     if(score>=150)win();
-    else document.getElementById("result").innerHTML=`<p class="pink">FAILED — 다시 도전해봐.</p>`;
+    else document.getElementById("result").innerHTML=
+     `<p class="pink">FAILED — 다시 도전해봐.</p>`;
    }
   });
+
+  if(dead)return;
+
   score++;
   document.getElementById("score").innerText="SCORE : "+score+" / 150";
-  if(score>=150){dead=true;win();return;}
+
+  if(score>=150){
+   dead=true;win();return;
+  }
+
   requestAnimationFrame(tick);
  }
  tick();
 }
 
+// =========================================
 // 02 REACTION
+// =========================================
+
 function reaction(){
  let a=document.getElementById("gamearea");
+
  a.innerHTML=`<p>15초 동안 나타나는 표적을 10개 맞히세요.</p>
  <div id="reactbox" style="height:230px;position:relative;background:#242228;overflow:hidden"></div>
  <p id="rscore">0 / 10</p>
+ <p id="rtime">TIME : 15</p>
  <button onclick="reaction()" class="bigbtn">RESTART</button>`;
+
  let box=document.getElementById("reactbox"),score=0,time=15;
  let target;
+
  function spawn(){
   if(target)target.remove();
+
   target=document.createElement("button");
   target.innerText="✦";
-  target.style.cssText=`position:absolute;left:${Math.random()*80+5}%;top:${Math.random()*70+5}%;background:#ff4c91;color:#111;font-size:20px;width:45px;height:45px;border-radius:50%`;
+  target.style.cssText=
+   `position:absolute;left:${Math.random()*80+5}%;top:${Math.random()*70+5}%;background:#ff4c91;color:#111;font-size:20px;width:45px;height:45px;border-radius:50%`;
+
   target.onclick=()=>{
-   score++;document.getElementById("rscore").innerText=score+" / 10";
-   if(score>=10){clearInterval(timer);win();}
-   else spawn();
+   score++;
+   document.getElementById("rscore").innerText=score+" / 10";
+
+   if(score>=10){
+    clearInterval(timer);win();
+   }else spawn();
   };
+
   box.appendChild(target);
  }
+
  spawn();
+
  let timer=setInterval(()=>{
   time--;
-  if(time<=0){clearInterval(timer);if(score>=10)win();else document.getElementById("result").innerHTML="<p class=pink>TIME OUT</p>";}
+  document.getElementById("rtime").innerText="TIME : "+time;
+
+  if(time<=0){
+   clearInterval(timer);
+   if(score>=10)win();
+   else document.getElementById("result").innerHTML="<p class=pink>TIME OUT</p>";
+  }
  },1000);
 }
 
+// =========================================
 // 03 SEQUENCE
+// =========================================
+
 function sequence(){
  let a=document.getElementById("gamearea");
+
  a.innerHTML=`<p>점등되는 순서를 기억하세요. 5단계를 성공하면 클리어.</p>
  <div id="seq" class="grid" style="grid-template-columns:repeat(2,1fr);max-width:300px;margin:auto">
  ${["A","B","C","D"].map(x=>`<button style="height:90px;font-size:25px" onclick="seqClick('${x}')">${x}</button>`).join("")}
- </div><p id="seqstatus">준비...</p><button onclick="sequence()" class="bigbtn">RESTART</button>`;
+ </div>
+ <p id="seqstatus">준비...</p>
+ <button onclick="sequence()" class="bigbtn">RESTART</button>`;
+
  let pattern=[],step=0,level=1,showing=false;
+
  window.seqClick=(x)=>{
   if(showing)return;
+
   if(x!==pattern[step]){
    document.getElementById("seqstatus").innerText="실패! 다시 시작하세요.";
    sequence();return;
   }
+
   step++;
+
   if(step===pattern.length){
    if(level===5){win();return;}
+
    level++;step=0;
    document.getElementById("seqstatus").innerText="성공! 다음 단계.";
    setTimeout(next,700);
   }
  };
+
  function next(){
   pattern.push(["A","B","C","D"][Math.floor(Math.random()*4)]);
   showing=true;
+
   document.getElementById("seqstatus").innerText="순서를 확인하세요!";
+
   let buttons=[...document.querySelectorAll("#seq button")];
   let idx=0;
+
   let t=setInterval(()=>{
    buttons.forEach(b=>b.style.background="#242228");
-   if(idx>=pattern.length){clearInterval(t);showing=false;document.getElementById("seqstatus").innerText="입력하세요! ("+level+"/5)";return;}
+
+   if(idx>=pattern.length){
+    clearInterval(t);
+    showing=false;
+    document.getElementById("seqstatus").innerText="입력하세요! ("+level+"/5)";
+    return;
+   }
+
    let b=buttons.find(b=>b.innerText===pattern[idx]);
-   b.style.background="#ff4c91";idx++;
+   b.style.background="#ff4c91";
+   idx++;
   },600);
  }
+
  next();
 }
 
+// =========================================
 // 04 CATCH
+// =========================================
+
 function catchGame(){
  let a=document.getElementById("gamearea");
+
  a.innerHTML=`<p>20개의 파편을 잡으면 클리어.</p>
  <canvas id="catchc" width="400" height="300"></canvas>
- <p id="catchscore">0 / 20</p><button onclick="catchGame()" class="bigbtn">RESTART</button>`;
+ <p id="catchscore">0 / 20</p>
+ <button onclick="catchGame()" class="bigbtn">RESTART</button>`;
+
  let c=document.getElementById("catchc"),ctx=c.getContext("2d");
  let basket={x:170,w:60},items=[],score=0;
- c.onmousemove=e=>{let r=c.getBoundingClientRect();basket.x=(e.clientX-r.left)*(c.width/r.width)-basket.w/2;};
- c.ontouchmove=e=>{e.preventDefault();let r=c.getBoundingClientRect();basket.x=(e.touches[0].clientX-r.left)*(c.width/r.width)-basket.w/2;};
+
+ c.onmousemove=e=>{
+  let r=c.getBoundingClientRect();
+  basket.x=(e.clientX-r.left)*(c.width/r.width)-basket.w/2;
+ };
+
+ c.ontouchmove=e=>{
+  e.preventDefault();
+  let r=c.getBoundingClientRect();
+  basket.x=(e.touches[0].clientX-r.left)*(c.width/r.width)-basket.w/2;
+ };
+
  function tick(){
   ctx.clearRect(0,0,c.width,c.height);
-  ctx.fillStyle="#ff4c91";ctx.fillRect(basket.x,265,basket.w,15);
+
+  ctx.fillStyle="#ff4c91";
+  ctx.fillRect(basket.x,265,basket.w,15);
+
   if(Math.random()<0.04)items.push({x:Math.random()*380,y:0});
+
   items.forEach(o=>o.y+=3);
   ctx.fillStyle="#ffe56b";
+
   items.forEach(o=>{
    ctx.fillRect(o.x,o.y,10,10);
+
    if(o.y>=255&&o.x>=basket.x&&o.x<=basket.x+basket.w){
     score++;o.y=400;
    }
   });
+
   items=items.filter(o=>o.y<300);
+
   document.getElementById("catchscore").innerText=score+" / 20";
+
   if(score>=20){win();return;}
+
   requestAnimationFrame(tick);
  }
+
  tick();
 }
 
+// =========================================
 // 05 MEMORY
+// =========================================
+
 function memory(){
  let a=document.getElementById("gamearea");
  let symbols=["✦","♣","♥","◆","♠","☼"];
  let cards=[...symbols,...symbols].sort(()=>Math.random()-0.5);
+
  a.innerHTML=`<p>짝이 맞는 카드 6쌍을 모두 찾아주세요.</p>
  <div id="memgrid" class="grid" style="grid-template-columns:repeat(4,1fr)"></div>
- <p id="memstatus">짝 : 0 / 6</p><button class="bigbtn" onclick="memory()">RESTART</button>`;
+ <p id="memstatus">짝 : 0 / 6</p>
+ <button class="bigbtn" onclick="memory()">RESTART</button>`;
+
  let grid=document.getElementById("memgrid"),first=null,lock=false,matched=0;
+
  cards.forEach((x,i)=>{
   let b=document.createElement("div");
   b.className="card";b.innerText="?";
+
   b.onclick=()=>{
    if(lock||b.classList.contains("matched")||b===first)return;
+
    b.innerText=x;b.classList.add("open");
-   if(!first){first=b;return;}
+
+   if(!first){
+    first=b;return;
+   }
+
    if(first.innerText===b.innerText){
-    first.classList.add("matched");b.classList.add("matched");
+    first.classList.add("matched");
+    b.classList.add("matched");
     first=null;matched++;
+
     document.getElementById("memstatus").innerText="짝 : "+matched+" / 6";
+
     if(matched===6)win();
    }else{
     lock=true;let f=first;first=null;
-    setTimeout(()=>{f.innerText="?";b.innerText="?";f.classList.remove("open");b.classList.remove("open");lock=false;},700);
+
+    setTimeout(()=>{
+     f.innerText="?";b.innerText="?";
+     f.classList.remove("open");
+     b.classList.remove("open");
+     lock=false;
+    },700);
    }
   };
+
   grid.appendChild(b);
  });
 }
 
+// =========================================
 // 06 PUZZLE
+// =========================================
+
 function puzzle(){
  let a=document.getElementById("gamearea");
+
  a.innerHTML=`<p>숫자 타일을 1부터 15까지 순서대로 배열하세요.</p>
- <div id="puzzle"></div><p id="pstatus">정렬하세요!</p>
+ <div id="puzzle"></div>
+ <p id="pstatus">정렬하세요!</p>
  <button class="bigbtn" onclick="puzzle()">RESTART</button>`;
+
  let arr=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,0];
- // Shuffle by valid moves
+
+ // Valid shuffle
  for(let n=0;n<1000;n++){
   let z=arr.indexOf(0),opts=[];
   if(z%4>0)opts.push(z-1);
   if(z%4<3)opts.push(z+1);
   if(z>3)opts.push(z-4);
   if(z<12)opts.push(z+4);
+
   let k=opts[Math.floor(Math.random()*opts.length)];
   [arr[z],arr[k]]=[arr[k],arr[z]];
  }
+
  function draw(){
-  let p=document.getElementById("puzzle");p.innerHTML="";
+  let p=document.getElementById("puzzle");
+  p.innerHTML="";
+
   arr.forEach((x,i)=>{
    let b=document.createElement("div");
    b.className="tile"+(x===0?" empty":"");
@@ -422,17 +631,28 @@ function puzzle(){
    p.appendChild(b);
   });
  }
+
  function move(i){
   let z=arr.indexOf(0);
-  if(Math.abs(z-i)===1&&Math.floor(z/4)===Math.floor(i/4)||Math.abs(z-i)===4){
+
+  if((Math.abs(z-i)===1&&Math.floor(z/4)===Math.floor(i/4))||
+     Math.abs(z-i)===4){
    [arr[z],arr[i]]=[arr[i],arr[z]];
    draw();
+
    if(arr.every((x,j)=>x===((j+1)%16)))win();
   }
  }
+
  draw();
 }
+
+// =========================================
+// INIT
+// =========================================
+
 home();
+
 </script>
 </body>
 </html>
