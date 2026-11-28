@@ -7,25 +7,43 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 # =========================================
-# 여기에 유우키 이미지 파일 경로 또는 URL을 넣으면 기본 일러스트 대신 표시됩니다.
+# 여기에 app.py와 같은 폴더에 넣은 이미지 파일 이름을 적으세요!
 # 예: PORTRAIT_IMAGE = "yuuki.png"
-#     PORTRAIT_IMAGE = "https://..."
 # =========================================
 PORTRAIT_IMAGE = ""
 
+BASE_DIR = Path(__file__).resolve().parent
 
-def get_portrait_src(src: str) -> str:
+
+def get_portrait_src(src: str):
     src = (src or "").strip()
     if not src:
-        return ""
+        return "", ""
     if src.startswith(("http://", "https://", "data:")):
-        return src
-    p = Path(src)
-    if p.is_file():
-        mime = mimetypes.guess_type(str(p))[0] or "image/png"
-        b64 = base64.b64encode(p.read_bytes()).decode("ascii")
-        return f"data:{mime};base64,{b64}"
-    return ""
+        return src, ""
+
+    candidates = [BASE_DIR / src, Path(src)]
+    target = next((p for p in candidates if p.is_file()), None)
+
+    img_exts = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".jfif", ".bmp"}
+    files = [f for f in BASE_DIR.iterdir() if f.is_file() and f.suffix.lower() in img_exts]
+
+    if target is None:
+        wanted_name = Path(src).name.lower()
+        wanted_stem = Path(src).stem.lower()
+        target = next((f for f in files if f.name.lower() == wanted_name), None)
+        if target is None:
+            target = next((f for f in files if f.stem.lower() == wanted_stem), None)
+
+    if target is not None:
+        mime = mimetypes.guess_type(str(target))[0]
+        if not mime:
+            mime = "image/jpeg" if target.suffix.lower() == ".jfif" else "image/png"
+        b64 = base64.b64encode(target.read_bytes()).decode("ascii")
+        return f"data:{mime};base64,{b64}", ""
+
+    found_names = [f.name for f in files]
+    return "", f"이미지 '{src}'를 찾지 못했습니다. | 현재 app.py 폴더: {BASE_DIR} | 폴더 내 이미지 파일: {found_names}"
 
 
 st.set_page_config(
@@ -41,6 +59,10 @@ st.markdown("""
 .block-container {padding:0 !important;max-width:100% !important;}
 </style>
 """, unsafe_allow_html=True)
+
+portrait_src, portrait_err = get_portrait_src(PORTRAIT_IMAGE)
+if portrait_err:
+    st.warning(portrait_err)
 
 game_html_template = r"""
 <!DOCTYPE html>
@@ -566,7 +588,7 @@ function loadSave(){
 let unlocked=loadSave();
 let current=0;
 
-// 기본 내장 포트레이트 SVG (PORTRAIT_SRC 미지정 시 표시)
+// 기본 내장 포트레이트 SVG
 const DEFAULT_PORTRAIT_SVG = `
 <svg viewBox="0 0 180 190" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;background:#161121">
  <defs>
@@ -2063,7 +2085,7 @@ home();
 
 game_html = game_html_template.replace(
     "__PORTRAIT_SRC__",
-    json.dumps(get_portrait_src(PORTRAIT_IMAGE))
+    json.dumps(portrait_src)
 )
 
 components.html(game_html, height=1450, scrolling=True)
