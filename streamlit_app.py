@@ -159,6 +159,33 @@ h1{
 }
 .badge.cyan-bg{background:var(--cyan)}
 
+/* Monopad Profile Table */
+.profile-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+ gap:8px;
+ margin:14px 0 18px;
+}
+.prof-item{
+ background:#1b1824;
+ border:1px solid #352f44;
+ border-left:3px solid var(--cyan);
+ padding:10px 14px;
+ display:flex;
+ flex-direction:column;
+ gap:3px;
+}
+.prof-k{
+ font-size:10px;
+ font-weight:900;
+ letter-spacing:2px;
+ color:#857f96;
+}
+.prof-v{
+ font-size:15px;
+ font-weight:900;
+}
+
 .grid{
  display:grid;
  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
@@ -329,19 +356,19 @@ const FRAGMENTS=[
   icon:"♠"
  },
  {
-  title:"익명적 무대와 허구의 유희",
+  title:"익명적 무대와 유일한 재능",
   gameTitle:"속사의 일루전 : 카드 슈팅",
   tag:"ACT 02 // CARD THROWING",
-  desc:"초등기, 궁핍과 모친의 강권으로 오디션에 등단하였으나 무대는 의외의 도피처로 기능하였다. 자신의 실존적 배경을 알지 못하는 청중 앞에서, 조명 아래의 허구적 자아는 과거를 일시 정지시키는 유희였다.",
+  desc:"초등기, 궁핍과 모친의 강권으로 등단한 오디션 무대는 자신의 실존적 배경을 알지 못하는 청중 앞에서 과거를 일시 유예하는 도피처로 기능하였다. 이후 환상이 걷힌 뒤에도 마술을 지속한 이유는 단순하다—주체에게 허용된 유일한 재능이 그것뿐이었기 때문이다.",
   short:"25초 안에 날아다니는 표적 12개 명중시키기",
   guide:"마우스로 조준하고 클릭해 트럼프 카드를 투척하십시오. (폭탄💣 명중 시 라이프 차감)",
   icon:"🃏"
  },
  {
-  title:"조도(照度)의 낙차와 환멸",
+  title:"습관화에 따른 조도(照度)의 낙차",
   gameTitle:"마법진 영창 : 4원소의 룬",
   tag:"ACT 03 // MAGIC CIRCLE",
-  desc:"갈채가 멎고 귀가한 뒤 마주하는 고립된 공간은 무대 위의 광휘와 극단적인 명암의 낙차를 형성하였다. 중등기에 이르러 환상의 기포가 소멸하자, 이 괴리는 곧장 만성적인 우울의 기폭제로 치환되었다.",
+  desc:"연령의 증가와 함께 무대의 광휘에 익숙해지자, 과거를 마비시키던 환상의 기포는 자연히 소멸하였다. 갈채가 멎고 홀로 남은 공간으로 회귀할 때마다 발생하는 극단적인 명암의 낙차는 중등기 이후 만성적인 우울로 고착되었다.",
   short:"마법진에 빛나는 4원소 룬 순서 기억하기",
   guide:"마법진의 룬(♠ ♥ ♦ ♣)이 점등되는 순서를 기억하여 4단계를 모두 발동시키십시오.",
   icon:"✡"
@@ -350,25 +377,25 @@ const FRAGMENTS=[
   title:"모성적 결여의 무의식적 고착",
   gameTitle:"투시의 기적 : 타로 페어",
   tag:"ACT 04 // TAROT PAIRS",
-  desc:"빈곤과 알코올 의존증에 잠식된 모친의 폭력 아래서도, 유년기의 주체는 모성적 애정의 획득을 포기하지 못하였다. 여성 전반을 향한 무의식적 갈구는 그 결핍된 원형(原型)을 대리 충족하려는 고착의 산물이다.",
+  desc:"빈곤과 알코올 의존증에 잠식된 모친의 폭력 아래서도, 유년기의 주체는 모성적 애정의 획득을 포기하지 못하였다. 기숙사 및 자취 생활로 모친과 물리적으로 분리된 현재까지도, 여성 전반을 향한 무의식적 갈구는 결핍된 원형(原型)을 대리 충족하려는 기제로 잔존한다.",
   short:"초반 투시 후 같은 마법 타로 카드 6쌍 찾기",
   guide:"초반 1.5초간 공개되는 카드의 배치를 기억하여 동일한 문양 6쌍을 맞추십시오.",
   icon:"🔮"
  },
  {
-  title:"야간의 이면 : 결여의 발현",
+  title:"야간의 이면 : 통제 해제",
   gameTitle:"빛의 굴절 : 수정구 프리즘",
   tag:"ACT 05 // CRYSTAL PRISM",
-  desc:"빛이 차단된 심야, '마술사 모드'가 해제된 개인 공간에서는 평소의 여유로운 가면이 소멸하고 애정을 갈구하는 위태로운 몸짓만이 잔존한다. 그러나 본인은 이 상태조차 자신의 일부로 승인하지 않는다.",
+  desc:"빛이 차단된 심야, 혼자 남은 공간에서 '마술사 모드'가 해제되면 평소의 여유로운 페르소나는 소멸하고 애정을 갈구하는 불안정한 정동(情動) 반응만이 잔존한다. 그러나 본인은 이 이면조차 자신의 결여로 승인하기를 철저히 거부한다.",
   short:"거울(/, \\)을 회전시켜 수정구에 마법 광선 쏘기",
   guide:"거울 타일을 클릭해 방향을 전환하여 마법 광선을 수정구(🔮)에 도달시키십시오. (총 3스테이지)",
   icon:"🪄"
  },
  {
-  title:"언어화의 거부와 침묵의 접촉",
+  title:"모순된 의구심과 침묵의 연인",
   gameTitle:"초고교급 마술사의 비밀",
   tag:"ACT 06 // SILK HAT TRICK",
-  desc:"유우키는 스스로의 결핍을 끝내 언어화하지 않으며 인정 또한 거부한다. 다만 그 결여를 간파한 채 곁에 잔류한 유일한 타자 앞에서만, 고교기 이후 어떠한 발화도 없이 품에 안기는 침묵의 접촉만이 관측된다.",
+  desc:"원래라면 동성이라는 이유만으로 배제되었을 터이나, 그의 '재능'을 사랑한다고 고백한 단 한 명의 타자만은 예외로 남았다. 주체는 표면적으로 이를 일축하면서도 내면으로는 그 호의의 진실성을 의심한 채 밀어내지 못한다. 고교기 이후 성립한 침묵의 연인 관계 속에서, 유우키는 어떠한 언어적 인정도 없이 그 품에 안기는 행위만을 반복한다.",
   short:"셔플되는 실크햇 속 진실의 토끼(🐇) 찾기",
   guide:"4라운드 동안 교차하는 실크햇 사이에서 표적이 숨겨진 모자를 식별하십시오.",
   icon:"🎩"
@@ -454,13 +481,19 @@ function home(){
   <p style="margin:8px 0 0;line-height:1.75;color:#c9c3d8;font-size:14px">
    피험자 유우키의 모든 행동 기제(機制)는 결핍의 은폐와 그 역설적 보상 행위로 수렴한다.
    본인은 해당 결여를 발화하거나 인지적 사실로 수용하기를 일관되게 거부한다.<br>
-   그 이면을 간파하고도 곁에 잔류한 단 한 명의 타자 앞에서만, 고교 시기 이후 어떠한 언어적 인정도 동반하지 않은 채 품에 안기는 침묵의 접촉만이 관측된다.
+   그의 재능을 사랑한다 선언한 유일한 동성 타자 앞에서조차 표면적으로는 냉소를 유지하나, 내면의 의구심과 갈망이 교차한 끝에 형성된 침묵의 연인 관계 속에서 고교 시기 이후 말없이 품에 안기는 행위만이 유일한 예외로 관측된다.
   </p>
  </div>` : ""}
 
  <div class="panel">
-  <div class="badge">MONOPAD // SUBJECT : YUUKI</div>
+  <div class="badge">MONOPAD // SUBJECT PROFILE</div>
   <h1>초고교급 마술사 유우키 : <span class="pink">코토다마</span></h1>
+  <div class="profile-grid">
+   <div class="prof-item"><span class="prof-k">NAME</span><span class="prof-v">유우키 (YUUKI)</span></div>
+   <div class="prof-item"><span class="prof-k">ULTIMATE</span><span class="prof-v pink">초고교급 마술사</span></div>
+   <div class="prof-item"><span class="prof-k">LIKES</span><span class="prof-v cyan">여자</span></div>
+   <div class="prof-item"><span class="prof-k">DISLIKES</span><span class="prof-v muted">남자</span></div>
+  </div>
   <p class="muted">
    과잉된 쇼맨십과 선택적 무관심으로 구축된 피상적 페르소나의 해체 기록.<br>
    여섯 개의 시퀀스를 통과하여 은폐된 기억의 단편(<span class="cyan">KOTODAMA</span>)을 추출·복구하십시오.
@@ -1252,7 +1285,7 @@ function tarotGame(){
 }
 
 // =========================================
-// ACT 05 // 빛의 굴절 : 수정구 프리즘
+// ACT 05 // 빛의 굴절 : 수정구 프리즘 (파티클 이펙트 추가)
 // =========================================
 
 function prismGame(){
@@ -1270,7 +1303,7 @@ function prismGame(){
  `;
 
  const c=document.getElementById("prc"), ctx=c.getContext("2d");
- let stage=1, stopped=false, solved=false, rafId=0, pulse=0, timers=[];
+ let stage=1, stopped=false, solved=false, rafId=0, pulse=0, timers=[], particles=[];
 
  registerCleanup(()=>{stopped=true;cancelAnimationFrame(rafId);timers.forEach(clearTimeout);});
 
@@ -1305,6 +1338,19 @@ function prismGame(){
  let lvl, grid;
  const cellSize=64;
  let ox=0, oy=0;
+
+ function spawnCrystalBurst(gx, gy){
+  const cols=["#00f0ff","#ffe600","#ff007a","#ffffff"];
+  for(let i=0;i<36;i++){
+   const ang=Math.random()*Math.PI*2;
+   const spd=1.8+Math.random()*4.8;
+   particles.push({
+    x:gx, y:gy,
+    vx:Math.cos(ang)*spd, vy:Math.sin(ang)*spd,
+    life:1, color:cols[i%cols.length], size:3+Math.random()*4
+   });
+  }
+ }
 
  function loadStage(){
   solved=false;
@@ -1368,14 +1414,15 @@ function prismGame(){
    const res=traceBeam();
    if(res.hitGoal){
     solved=true;
+    spawnCrystalBurst(ox+lvl.goalC*cellSize+cellSize/2, oy+lvl.goalR*cellSize+cellSize/2);
     if(stage>=3){
      document.getElementById("pr-msg").innerText=`✦ "와아~ 완벽한 일루미네이션이죠? 제 무대는 언제나 이렇게 눈부셔야 하거든요~♪" ✦`;
-     const id=setTimeout(()=>{if(!stopped)win();}, 750);
+     const id=setTimeout(()=>{if(!stopped)win();}, 900);
      timers.push(id);
     }else{
      document.getElementById("pr-msg").innerText=`✦ 연결 성공이에요, 레이디! 다음 프리즘 무대로 넘어가 볼까요?`;
      stage++;
-     const id=setTimeout(()=>{if(!stopped)loadStage();}, 1050);
+     const id=setTimeout(()=>{if(!stopped)loadStage();}, 1100);
      timers.push(id);
     }
    }
@@ -1405,8 +1452,8 @@ function prismGame(){
      ctx.fillStyle="#ff007a";ctx.font="bold 18px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
      ctx.fillText("✖", x+cellSize/2, y+cellSize/2);
     }else if(cell==="G"){
-     ctx.fillStyle=solved?"rgba(0,240,255,0.35)":"rgba(255,0,122,0.2)";
-     ctx.beginPath();ctx.arc(x+cellSize/2,y+cellSize/2,22+Math.sin(pulse)*2,0,Math.PI*2);ctx.fill();
+     ctx.fillStyle=solved?"rgba(255,230,0,0.42)":"rgba(255,0,122,0.2)";
+     ctx.beginPath();ctx.arc(x+cellSize/2,y+cellSize/2,(solved?27:22)+Math.sin(pulse)*2,0,Math.PI*2);ctx.fill();
      ctx.font="28px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
      ctx.fillText("🔮", x+cellSize/2, y+cellSize/2);
     }else if(cell==="/"||cell==="\\"){
@@ -1439,6 +1486,16 @@ function prismGame(){
   points.forEach((pt,i)=>{if(i===0)ctx.moveTo(pt.x,pt.y);else ctx.lineTo(pt.x,pt.y);});
   ctx.stroke();
   ctx.restore();
+
+  particles.forEach(pt=>{
+   pt.x+=pt.vx; pt.y+=pt.vy; pt.life-=0.028;
+   ctx.save();
+   ctx.globalAlpha=Math.max(0,pt.life);
+   ctx.fillStyle=pt.color;
+   ctx.fillRect(pt.x,pt.y,pt.size,pt.size);
+   ctx.restore();
+  });
+  particles=particles.filter(pt=>pt.life>0);
 
   rafId=requestAnimationFrame(render);
  }
@@ -1761,4 +1818,4 @@ home();
 </html>
 """
 
-components.html(game_html, height=1380, scrolling=True)
+components.html(game_html, height=1420, scrolling=True)
